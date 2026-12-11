@@ -503,27 +503,42 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
             )}
 
             {/* Host Row */}
-            <div className="flex items-center gap-4 py-6 border-b border-[#EBEBEB]">
-              <div
-                className="relative w-11 h-11 rounded-full text-white font-semibold text-[18px] flex items-center justify-center shrink-0"
-                style={{ backgroundColor: room.hostColor }}
+            <div className="flex flex-wrap items-center justify-between gap-4 py-6 border-b border-[#EBEBEB]">
+              <div className="flex items-center gap-4">
+                <div
+                  className="relative w-11 h-11 rounded-full text-white font-semibold text-[18px] flex items-center justify-center shrink-0"
+                  style={{ backgroundColor: room.hostColor }}
+                >
+                  {room.hostInitials}
+                  {room.isSuperhost && (
+                    <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#FF385C] border-2 border-white flex items-center justify-center">
+                      <Award className="w-2.5 h-2.5 text-white" />
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <div className="text-[16px] font-semibold text-[#222222]">
+                    Hosted by {room.hostName}
+                  </div>
+                  <div className="text-[14px] text-[#6A6A6A]">
+                    {room.isSuperhost ? "Superhost · " : ""}
+                    {room.hostYears} years hosting
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  window.openAirbnbLiveChat?.(
+                    `Hi! I'm interested in booking "${room.fullTitle}" (${formatReadableDate(checkIn)} – ${formatReadableDate(checkOut ?? checkIn + 2)}, ${totalGuests} guest${totalGuests > 1 ? "s" : ""}).`
+                  )
+                }
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#222222] text-[13px] font-semibold text-[#222222] hover:bg-[#F7F7F7] transition-colors cursor-pointer"
               >
-                {room.hostInitials}
-                {room.isSuperhost && (
-                  <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#FF385C] border-2 border-white flex items-center justify-center">
-                    <Award className="w-2.5 h-2.5 text-white" />
-                  </span>
-                )}
-              </div>
-              <div>
-                <div className="text-[16px] font-semibold text-[#222222]">
-                  Hosted by {room.hostName}
-                </div>
-                <div className="text-[14px] text-[#6A6A6A]">
-                  {room.isSuperhost ? "Superhost · " : ""}
-                  {room.hostYears} years hosting
-                </div>
-              </div>
+                <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+                <span>Message host</span>
+              </button>
             </div>
 
             {/* Listing Highlights */}
@@ -795,6 +810,19 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                 className="w-full h-[48px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 text-white text-[16px] font-semibold transition-opacity cursor-pointer disabled:opacity-60"
               >
                 {reserving ? "Booking..." : "Reserve"}
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  window.openAirbnbLiveChat?.(
+                    `Hi! I have a question before booking "${room.fullTitle}" (${formatReadableDate(checkIn)} – ${formatReadableDate(checkOut ?? checkIn + 2)}).`
+                  )
+                }
+                className="w-full mt-2.5 h-[42px] rounded-full border border-[#DDDDDD] hover:border-[#222222] text-[#222222] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+                <span>Chat with us before booking</span>
               </button>
 
               <p className="text-center text-[14px] text-[#222222] mt-3.5">
