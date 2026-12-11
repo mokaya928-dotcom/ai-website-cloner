@@ -40,9 +40,14 @@ interface ChatMessage {
   time: string;
 }
 
+const DEFAULT_TAWK_PROPERTY_ID = "6b1c6dd61e9aa04404b587a7";
+const DEFAULT_TAWK_WIDGET_ID = "1k9jgq4ej";
+
 function parseTawkConfig(): { propertyId: string; widgetId: string } | null {
-  const rawProperty = process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID?.trim() || "";
-  const rawWidget = process.env.NEXT_PUBLIC_TAWK_WIDGET_ID?.trim() || "";
+  const rawProperty =
+    process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID?.trim() || DEFAULT_TAWK_PROPERTY_ID;
+  const rawWidget =
+    process.env.NEXT_PUBLIC_TAWK_WIDGET_ID?.trim() || DEFAULT_TAWK_WIDGET_ID;
 
   if (!rawProperty) return null;
 
@@ -100,6 +105,7 @@ export function TawkChat() {
   const listEndRef = useRef<HTMLDivElement>(null);
   const msgSeqRef = useRef(1);
   const tawkReadyRef = useRef(false);
+  const pendingOpenRef = useRef<string | null>(null);
   const latestContextRef = useRef({
     pathname: pathname || "/",
     currencyCode: currency.code,
@@ -145,16 +151,36 @@ export function TawkChat() {
     window.Tawk_API.onLoad = () => {
       tawkReadyRef.current = true;
       syncAttributes();
+      if (pendingOpenRef.current !== null) {
+        const queued = pendingOpenRef.current;
+        pendingOpenRef.current = null;
+        if (queued && window.Tawk_API?.addEvent) {
+          window.Tawk_API.addEvent(
+            "booking-inquiry",
+            {
+              inquiry: queued.slice(0, 240),
+              page: latestContextRef.current.pathname,
+            },
+            () => {}
+          );
+        }
+        window.Tawk_API?.maximize?.();
+      }
     };
 
     if (!document.getElementById("tawk-chat-script")) {
-      const s = document.createElement("script");
-      s.id = "tawk-chat-script";
-      s.async = true;
-      s.src = `https://embed.tawk.to/${TAWK_CONFIG.propertyId}/${TAWK_CONFIG.widgetId}`;
-      s.charset = "UTF-8";
-      s.setAttribute("crossorigin", "*");
-      document.head.appendChild(s);
+      const s1 = document.createElement("script");
+      const s0 = document.getElementsByTagName("script")[0];
+      s1.id = "tawk-chat-script";
+      s1.async = true;
+      s1.src = `https://embed.tawk.to/${TAWK_CONFIG.propertyId}/${TAWK_CONFIG.widgetId}`;
+      s1.charset = "UTF-8";
+      s1.setAttribute("crossorigin", "*");
+      if (s0?.parentNode) {
+        s0.parentNode.insertBefore(s1, s0);
+      } else {
+        document.head.appendChild(s1);
+      }
     }
   }, []);
 
@@ -178,6 +204,10 @@ export function TawkChat() {
   useEffect(() => {
     window.openAirbnbLiveChat = (prefillMessage?: string) => {
       if (TAWK_CONFIG && window.Tawk_API) {
+        if (!tawkReadyRef.current) {
+          pendingOpenRef.current = prefillMessage ?? "";
+          return;
+        }
         if (prefillMessage && window.Tawk_API.addEvent) {
           window.Tawk_API.addEvent(
             "booking-inquiry",
