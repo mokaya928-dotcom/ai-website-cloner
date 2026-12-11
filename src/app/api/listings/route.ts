@@ -72,6 +72,23 @@ export async function GET(request: NextRequest) {
   }
 
   const bounds = parseBounds(searchParams);
+  const numOrUndef = (k: string) => {
+    const v = searchParams.get(k);
+    if (!v) return undefined;
+    const n = Number(v);
+    return Number.isNaN(n) ? undefined : n;
+  };
+  const minPrice = numOrUndef("minPrice");
+  const maxPrice = numOrUndef("maxPrice");
+  const bedrooms = numOrUndef("bedrooms");
+  const beds = numOrUndef("beds");
+  const baths = numOrUndef("baths");
+  const guestFavoriteOnly = searchParams.get("guestFavorite") === "true";
+  const propertyType = searchParams.get("propertyType") ?? undefined;
+  const rawAmenities = searchParams.get("amenities");
+  const amenities = rawAmenities
+    ? rawAmenities.split(",").map((s) => s.trim()).filter(Boolean)
+    : undefined;
 
   let geoFocus: { label: string; lat: number; lng: number } | undefined;
   if (latParam && lngParam && query) {
@@ -87,10 +104,27 @@ export async function GET(request: NextRequest) {
     query,
     bounds,
     geoFocus,
+    minPrice,
+    maxPrice,
+    bedrooms,
+    beds,
+    baths,
+    guestFavoriteOnly,
+    propertyType,
+    amenities,
   });
 
   // If user searched any US town/city/ZIP not in the 16 pre-scraped hubs, geocode it live!
-  if (sections.length === 0 && query && !bounds && !geoFocus) {
+  if (
+    sections.length === 0 &&
+    query &&
+    !bounds &&
+    !geoFocus &&
+    !minPrice &&
+    !maxPrice &&
+    !bedrooms &&
+    !propertyType
+  ) {
     const resolved = await geocodeUsQuery(query);
     if (resolved) {
       sections = getListingSections({

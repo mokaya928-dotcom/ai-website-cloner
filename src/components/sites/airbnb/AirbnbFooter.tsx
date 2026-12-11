@@ -189,33 +189,27 @@ export function AirbnbFooter({ currency, onOpenCurrency }: AirbnbFooterProps) {
             </button>
 
             <div className="flex items-center gap-5">
-              <a
-                href="https://www.facebook.com/airbnb"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Navigate to Facebook"
+              <Link
+                href="/info/newsroom"
+                aria-label="Airbnb Newsroom & Facebook updates"
                 className="text-[#222222] hover:opacity-70 transition-opacity"
               >
                 <FacebookIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="https://twitter.com/airbnb"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Navigate to Twitter"
+              </Link>
+              <Link
+                href="/info/newsroom"
+                aria-label="Airbnb Newsroom & X updates"
                 className="text-[#222222] hover:opacity-70 transition-opacity"
               >
                 <XIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="https://instagram.com/airbnb"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Navigate to Instagram"
+              </Link>
+              <Link
+                href="/info/newsroom"
+                aria-label="Airbnb Newsroom & Instagram updates"
                 className="text-[#222222] hover:opacity-70 transition-opacity"
               >
                 <InstagramIcon className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

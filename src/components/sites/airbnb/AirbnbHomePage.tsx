@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { List, Map as MapIcon } from "lucide-react";
+import { List, Map as MapIcon, SlidersHorizontal } from "lucide-react";
 import { AirbnbHeader, type SearchState } from "./AirbnbHeader";
 import { ListingCarousel } from "./ListingCarousel";
 import { ListingCard } from "./ListingCard";
@@ -13,11 +13,15 @@ import {
   BecomeHostModal,
   LanguageCurrencyModal,
 } from "./AirbnbModals";
-import { CURRENCIES } from "@/lib/airbnb/currency";
+import {
+  DEFAULT_FILTERS,
+  FiltersModal,
+  countActiveFilters,
+  type ListingFilters,
+} from "./FiltersModal";
+import { useAirbnbStore } from "./AirbnbStoreProvider";
 import type { MapBounds } from "@/lib/airbnb/listings";
 import type {
-  CurrencyOption,
-  ListingItem,
   ListingSection,
   NavCategoryId,
 } from "@/types/airbnb";
@@ -35,11 +39,21 @@ interface AirbnbHomePageProps {
 }
 
 export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
+  const {
+    currency,
+    setCurrency,
+    wishlistedItems,
+    wishlistedIds,
+    toggleWishlist: toggleWishlistItem,
+  } = useAirbnbStore();
+
   const [activeCategory, setActiveCategory] = useState<NavCategoryId>("all");
   const [search, setSearch] = useState<SearchState>(INITIAL_SEARCH);
   const [appliedQuery, setAppliedQuery] = useState("");
   const [appliedCoords, setAppliedCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [mapBounds, setMapBounds] = useState<MapBounds | null>(null);
+  const [filters, setFilters] = useState<ListingFilters>(DEFAULT_FILTERS);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [showMap, setShowMap] = useState(false);
   const [hoveredListingId, setHoveredListingId] = useState<string | null>(null);
 
@@ -48,10 +62,6 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
   const [isLoadingListings, setIsLoadingListings] = useState(false);
   const [listingsError, setListingsError] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
-  const [currency, setCurrency] = useState<CurrencyOption>(CURRENCIES[0]);
-  const [wishlistedItems, setWishlistedItems] = useState<
-    Record<string, ListingItem>
-  >({});
   const [mobileTab, setMobileTab] = useState<"explore" | "wishlists">("explore");
 
   const [authOpen, setAuthOpen] = useState(false);
@@ -59,6 +69,7 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
   const [hostOpen, setHostOpen] = useState(false);
 
   const hasMountedRef = useRef(false);
+  const activeFilterCount = countActiveFilters(filters);
 
   useEffect(() => {
     if (!hasMountedRef.current) {
@@ -90,6 +101,16 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
           params.set("east", String(mapBounds.east));
           params.set("west", String(mapBounds.west));
         }
+        if (filters.minPrice > 0) params.set("minPrice", String(filters.minPrice));
+        if (filters.maxPrice < 10000) params.set("maxPrice", String(filters.maxPrice));
+        if (filters.bedrooms > 0) params.set("bedrooms", String(filters.bedrooms));
+        if (filters.beds > 0) params.set("beds", String(filters.beds));
+        if (filters.baths > 0) params.set("baths", String(filters.baths));
+        if (filters.guestFavoriteOnly) params.set("guestFavorite", "true");
+        if (filters.propertyType) params.set("propertyType", filters.propertyType);
+        if (filters.amenities.length > 0) {
+          params.set("amenities", filters.amenities.join(","));
+        }
 
         const qs = params.toString();
         const response = await fetch(
@@ -118,26 +139,14 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
     void loadFilteredListings();
 
     return () => controller.abort();
-  }, [activeCategory, appliedQuery, appliedCoords, mapBounds, reloadNonce]);
+  }, [activeCategory, appliedQuery, appliedCoords, mapBounds, filters, reloadNonce]);
 
-  const toggleWishlist = (id: string) => {
-    setWishlistedItems((prev) => {
-      if (prev[id]) {
-        const next = { ...prev };
-        delete next[id];
-        return next;
-      }
-
-      const found =
-        visibleSections.flatMap((s) => s.listings).find((l) => l.id === id) ??
-        initialSections.flatMap((s) => s.listings).find((l) => l.id === id);
-
-      if (!found) {
-        return prev;
-      }
-
-      return { ...prev, [id]: found };
-    });
+  const toggleWishlistById = (id: string) => {
+    const found =
+      visibleSections.flatMap((s) => s.listings).find((l) => l.id === id) ??
+      initialSections.flatMap((s) => s.listings).find((l) => l.id === id) ??
+      wishlistedItems[id];
+    if (found) toggleWishlistItem(found);
   };
 
   const handleResetAll = () => {
@@ -146,6 +155,7 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
     setAppliedQuery("");
     setAppliedCoords(null);
     setMapBounds(null);
+    setFilters(DEFAULT_FILTERS);
     setShowMap(false);
     setMobileTab("explore");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -165,11 +175,6 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
       setShowMap(true);
     }
   };
-
-  const wishlistedIds = useMemo(
-    () => new Set(Object.keys(wishlistedItems)),
-    [wishlistedItems]
-  );
 
   const wishlistedListings = useMemo(
     () => Object.values(wishlistedItems),
@@ -207,7 +212,7 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div>
                   <h1 className="text-[15px] font-semibold text-[#222222]">
-                    {flatVisibleListings.length} USA home
+                    {flatVisibleListings.length} USA stay
                     {flatVisibleListings.length === 1 ? "" : "s"}
                     {appliedQuery ? ` in ${appliedQuery}` : ""}
                     {mapBounds ? " in map area" : ""}
@@ -216,19 +221,40 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
                     Hover a listing to highlight it on the map, or click any price pin.
                   </p>
                 </div>
-                {(appliedQuery || mapBounds) && (
+                <div className="flex items-center gap-2.5">
                   <button
                     type="button"
-                    onClick={() => {
-                      setAppliedQuery("");
-                      setMapBounds(null);
-                      setSearch((s) => ({ ...s, destination: "" }));
-                    }}
-                    className="text-[13px] font-semibold underline text-[#222222] cursor-pointer"
+                    onClick={() => setFiltersOpen(true)}
+                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-[12px] border text-[13px] font-semibold transition-colors cursor-pointer ${
+                      activeFilterCount > 0
+                        ? "border-[#222222] bg-[#F7F7F7]"
+                        : "border-[#DDDDDD] hover:border-[#222222]"
+                    }`}
                   >
-                    Show all USA
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    <span>Filters</span>
+                    {activeFilterCount > 0 && (
+                      <span className="w-5 h-5 rounded-full bg-[#222222] text-white text-[11px] flex items-center justify-center">
+                        {activeFilterCount}
+                      </span>
+                    )}
                   </button>
-                )}
+                  {(appliedQuery || mapBounds || activeFilterCount > 0) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAppliedQuery("");
+                        setAppliedCoords(null);
+                        setMapBounds(null);
+                        setFilters(DEFAULT_FILTERS);
+                        setSearch((s) => ({ ...s, destination: "" }));
+                      }}
+                      className="text-[13px] font-semibold underline text-[#222222] cursor-pointer"
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
               </div>
 
               {/* Mobile inline map */}
@@ -238,7 +264,7 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
                   currency={currency}
                   hoveredId={hoveredListingId}
                   wishlistedIds={wishlistedIds}
-                  onToggleWishlist={toggleWishlist}
+                  onToggleWishlist={toggleWishlistById}
                   onSearchArea={(b) => setMapBounds(b)}
                 />
               </div>
@@ -255,7 +281,7 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
                         listing={listing}
                         currency={currency}
                         isWishlisted={wishlistedIds.has(listing.id)}
-                        onToggleWishlist={toggleWishlist}
+                        onToggleWishlist={toggleWishlistById}
                       />
                     </div>
                   ))}
@@ -263,21 +289,17 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
               ) : (
                 <div className="py-16 text-center">
                   <h2 className="text-[18px] font-semibold text-[#222222] mb-2">
-                    No homes found in this area
+                    No places match these filters
                   </h2>
                   <p className="text-[14px] text-[#6A6A6A] mb-5">
-                    Zoom out on the map or clear your search filter to see all 128 USA homes.
+                    Try adjusting your price range, rooms, or zooming out on the map.
                   </p>
                   <button
                     type="button"
-                    onClick={() => {
-                      setAppliedQuery("");
-                      setMapBounds(null);
-                      setSearch((s) => ({ ...s, destination: "" }));
-                    }}
+                    onClick={handleResetAll}
                     className="px-5 py-2.5 rounded-[8px] border border-[#222222] text-[14px] font-semibold cursor-pointer"
                   >
-                    Reset map &amp; filters
+                    Clear all filters
                   </button>
                 </div>
               )}
@@ -290,7 +312,7 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
                 currency={currency}
                 hoveredId={hoveredListingId}
                 wishlistedIds={wishlistedIds}
-                onToggleWishlist={toggleWishlist}
+                onToggleWishlist={toggleWishlistById}
                 onSearchArea={(b) => setMapBounds(b)}
               />
             </div>
@@ -300,33 +322,68 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
         /* ================= DEFAULT CAROUSELS HOMEPAGE VIEW ================= */
         <main
           aria-busy={isLoadingListings}
-          className="flex-1 w-full pt-6 min-[744px]:pt-8 pb-6 space-y-8 min-[744px]:space-y-9"
+          className="flex-1 w-full pt-5 min-[744px]:pt-6 pb-6 space-y-8 min-[744px]:space-y-9"
         >
-          {/* Active Search Filter Banner */}
-          {appliedQuery && (
-            <div className="px-6 min-[950px]:px-10 min-[1200px]:px-12 flex items-center justify-between gap-4">
-              <p className="text-[14px] text-[#6A6A6A]">
-                Showing {flatVisibleListings.length} USA stays matching{" "}
-                <span className="font-semibold text-[#222222]">&ldquo;{appliedQuery}&rdquo;</span>
-              </p>
-              <div className="flex items-center gap-4">
+          {/* Compact Utility Filter Bar */}
+          {mobileTab !== "wishlists" && (
+            <div className="px-6 min-[950px]:px-10 min-[1200px]:px-12 flex flex-wrap items-center justify-between gap-3">
+              <div className="text-[13px] text-[#6A6A6A]">
+                {appliedQuery ? (
+                  <>
+                    Showing{" "}
+                    <span className="font-semibold text-[#222222]">
+                      {flatVisibleListings.length}
+                    </span>{" "}
+                    USA stays for{" "}
+                    <span className="font-semibold text-[#222222]">
+                      &ldquo;{appliedQuery}&rdquo;
+                    </span>
+                  </>
+                ) : activeFilterCount > 0 ? (
+                  <>
+                    Filtered to{" "}
+                    <span className="font-semibold text-[#222222]">
+                      {flatVisibleListings.length}
+                    </span>{" "}
+                    matching USA stays
+                  </>
+                ) : (
+                  <>
+                    Explore{" "}
+                    <span className="font-semibold text-[#222222]">
+                      {flatVisibleListings.length}
+                    </span>{" "}
+                    top-rated USA stays · All fees included
+                  </>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                {(appliedQuery || activeFilterCount > 0) && (
+                  <button
+                    type="button"
+                    onClick={handleResetAll}
+                    className="text-[13px] font-semibold underline text-[#222222] cursor-pointer"
+                  >
+                    Clear all
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => setShowMap(true)}
-                  className="text-[14px] font-semibold underline text-[#FF385C] cursor-pointer"
+                  onClick={() => setFiltersOpen(true)}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-[12px] border text-[13px] font-semibold transition-colors cursor-pointer ${
+                    activeFilterCount > 0
+                      ? "border-[#222222] bg-[#F7F7F7]"
+                      : "border-[#DDDDDD] hover:border-[#222222]"
+                  }`}
                 >
-                  View on map
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAppliedQuery("");
-                    setMapBounds(null);
-                    setSearch((s) => ({ ...s, destination: "" }));
-                  }}
-                  className="text-[14px] font-semibold underline text-[#222222] cursor-pointer"
-                >
-                  Clear filter
+                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                  <span>Filters</span>
+                  {activeFilterCount > 0 && (
+                    <span className="w-5 h-5 rounded-full bg-[#222222] text-white text-[11px] flex items-center justify-center">
+                      {activeFilterCount}
+                    </span>
+                  )}
                 </button>
               </div>
             </div>
@@ -373,7 +430,7 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
                       listing={listing}
                       currency={currency}
                       isWishlisted={true}
-                      onToggleWishlist={toggleWishlist}
+                      onToggleWishlist={toggleWishlistById}
                     />
                   ))}
                 </div>
@@ -386,16 +443,16 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
                 section={section}
                 currency={currency}
                 wishlistedIds={wishlistedIds}
-                onToggleWishlist={toggleWishlist}
+                onToggleWishlist={toggleWishlistById}
               />
             ))
           ) : (
             <div className="px-6 min-[950px]:px-10 min-[1200px]:px-12 py-16 text-center">
               <h2 className="text-[20px] font-semibold text-[#222222] mb-2">
-                No exact matches for &ldquo;{appliedQuery}&rdquo;
+                No exact matches found
               </h2>
               <p className="text-[14px] text-[#6A6A6A] mb-6">
-                Try searching for Los Angeles, New York, San Francisco, Miami Beach, Lake Tahoe, Austin, Nashville, Chicago, Seattle, Boston, San Diego, Honolulu, Scottsdale, Aspen, New Orleans, or Savannah.
+                Try adjusting your filters or searching another US city.
               </p>
               <button
                 type="button"
@@ -445,6 +502,13 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
         onOpenAuth={() => setAuthOpen(true)}
       />
 
+      <FiltersModal
+        open={filtersOpen}
+        filters={filters}
+        matchCount={flatVisibleListings.length}
+        onApply={setFilters}
+        onClose={() => setFiltersOpen(false)}
+      />
       <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
       <LanguageCurrencyModal
         open={currencyOpen}

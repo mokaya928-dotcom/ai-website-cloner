@@ -49,9 +49,9 @@ import {
   COMPACT_SEARCH_ICON,
   HOST_FIGURINE_ICON,
 } from "@/data/airbnb/catalog";
-import { CURRENCIES, formatPrice } from "@/lib/airbnb/currency";
+import { formatPrice } from "@/lib/airbnb/currency";
+import { useAirbnbStore, type SavedTrip } from "./AirbnbStoreProvider";
 import type {
-  CurrencyOption,
   ListingItem,
   RoomDetail,
 } from "@/types/airbnb";
@@ -114,9 +114,9 @@ function LaurelIcon({ flip = false }: { flip?: boolean }) {
 }
 
 export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
-  const [currency, setCurrency] = useState<CurrencyOption>(CURRENCIES[0]);
-  const [saved, setSaved] = useState(false);
-  const [wishlistedRelated, setWishlistedRelated] = useState<Set<string>>(() => new Set());
+  const { currency, setCurrency, wishlistedIds, toggleWishlist, addTrip } =
+    useAirbnbStore();
+  const saved = wishlistedIds.has(room.id);
   const [shareCopied, setShareCopied] = useState(false);
 
   // Dates & guests synced between calendar and reservation card
@@ -131,7 +131,8 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
   const [showStickyNav, setShowStickyNav] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [amenitiesModalOpen, setAmenitiesModalOpen] = useState(false);
-  const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [bookingConfirmed, setBookingConfirmed] = useState<SavedTrip | null>(null);
+  const [reserving, setReserving] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
@@ -167,12 +168,37 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
   };
 
   const toggleRelatedWishlist = (id: string) => {
-    setWishlistedRelated((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+    const found = relatedListings.find((l) => l.id === id);
+    if (found) toggleWishlist(found);
+  };
+
+  const handleReserve = async () => {
+    setReserving(true);
+    try {
+      const totalUsd = Math.max(1, Math.round(totalKes / 129));
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          roomId: room.id,
+          roomTitle: room.fullTitle,
+          roomImage: room.photos[0],
+          city: `${room.city}, ${room.country}`,
+          checkInLabel: formatReadableDate(checkIn),
+          checkOutLabel: formatReadableDate(checkOut ?? checkIn + 2),
+          nights,
+          guests: totalGuests,
+          totalUsd,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { booking: SavedTrip };
+        addTrip(data.booking);
+        setBookingConfirmed(data.booking);
+      }
+    } finally {
+      setReserving(false);
+    }
   };
 
   return (
@@ -320,10 +346,11 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setBookingConfirmed(true)}
-                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[14px] font-semibold cursor-pointer"
+                  disabled={reserving}
+                  onClick={() => void handleReserve()}
+                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[14px] font-semibold cursor-pointer disabled:opacity-60"
                 >
-                  Reserve
+                  {reserving ? "Booking..." : "Reserve"}
                 </button>
               </div>
             </div>
@@ -368,7 +395,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
             </button>
             <button
               type="button"
-              onClick={() => setSaved((s) => !s)}
+              onClick={() => toggleWishlist(room)}
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[8px] hover:bg-[#F7F7F7] text-[14px] font-medium underline cursor-pointer"
             >
               <Heart
@@ -763,10 +790,11 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               {/* Pink Gradient Reserve Button */}
               <button
                 type="button"
-                onClick={() => setBookingConfirmed(true)}
-                className="w-full h-[48px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 text-white text-[16px] font-semibold transition-opacity cursor-pointer"
+                disabled={reserving}
+                onClick={() => void handleReserve()}
+                className="w-full h-[48px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 text-white text-[16px] font-semibold transition-opacity cursor-pointer disabled:opacity-60"
               >
-                Reserve
+                {reserving ? "Booking..." : "Reserve"}
               </button>
 
               <p className="text-center text-[14px] text-[#222222] mt-3.5">
@@ -875,13 +903,13 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {relatedListings.map((item) => (
-              <ListingCard
-                key={item.id}
-                listing={item}
-                currency={currency}
-                isWishlisted={wishlistedRelated.has(item.id)}
-                onToggleWishlist={toggleRelatedWishlist}
-              />
+                <ListingCard
+                  key={item.id}
+                  listing={item}
+                  currency={currency}
+                  isWishlisted={wishlistedIds.has(item.id)}
+                  onToggleWishlist={toggleRelatedWishlist}
+                />
             ))}
           </div>
         </section>
@@ -899,10 +927,11 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
         </div>
         <button
           type="button"
-          onClick={() => setBookingConfirmed(true)}
-          className="px-7 py-3 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[15px] font-semibold cursor-pointer"
+          disabled={reserving}
+          onClick={() => void handleReserve()}
+          className="px-7 py-3 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[15px] font-semibold cursor-pointer disabled:opacity-60"
         >
-          Reserve
+          {reserving ? "Booking..." : "Reserve"}
         </button>
       </div>
 
@@ -990,11 +1019,11 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
         </div>
       )}
 
-      {/* In-App Reservation Confirmation Modal */}
+      {/* In-App Reservation Confirmation Modal (persisted to /trips) */}
       {bookingConfirmed && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
-          onClick={() => setBookingConfirmed(false)}
+          className="fixed inset-0 z-[700] bg-black/50 flex items-center justify-center p-4"
+          onClick={() => setBookingConfirmed(null)}
         >
           <div
             role="dialog"
@@ -1004,11 +1033,11 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
           >
             <div className="flex items-center justify-between pb-4 border-b border-[#EBEBEB]">
               <h3 className="text-[18px] font-semibold text-[#222222]">
-                Confirm your trip
+                Trip Confirmed ({bookingConfirmed.confirmationCode})
               </h3>
               <button
                 type="button"
-                onClick={() => setBookingConfirmed(false)}
+                onClick={() => setBookingConfirmed(null)}
                 className="w-8 h-8 rounded-full hover:bg-[#F7F7F7] flex items-center justify-center cursor-pointer"
               >
                 <CloseIcon className="w-3.5 h-3.5" />
@@ -1038,13 +1067,13 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               <div className="flex justify-between">
                 <span className="text-[#6A6A6A]">Dates</span>
                 <span className="font-medium">
-                  {formatReadableDate(checkIn)} – {formatReadableDate(checkOut ?? checkIn + 2)}
+                  {bookingConfirmed.checkInLabel} – {bookingConfirmed.checkOutLabel}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#6A6A6A]">Guests</span>
                 <span className="font-medium">
-                  {totalGuests} guest{totalGuests > 1 ? "s" : ""}
+                  {bookingConfirmed.guests} guest{bookingConfirmed.guests > 1 ? "s" : ""}
                 </span>
               </div>
               <div className="flex justify-between pt-2 border-t border-[#EBEBEB] text-[15px] font-semibold">
@@ -1053,17 +1082,25 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               </div>
             </div>
 
-            <div className="rounded-[10px] bg-[#F7F7F7] px-4 py-3 text-[13px] text-[#6A6A6A] mb-5">
-              Reservation request saved locally in this clone preview — no real charge was made.
+            <div className="rounded-[10px] bg-[#F2FBF4] border border-[#B7E4C7] px-4 py-3 text-[13px] text-[#1B4332] mb-5">
+              Saved to your Trips via <code className="font-mono">/api/bookings</code> — persists across refreshes.
             </div>
 
-            <button
-              type="button"
-              onClick={() => setBookingConfirmed(false)}
-              className="w-full h-[46px] rounded-full bg-[#222222] text-white text-[15px] font-semibold hover:opacity-90 cursor-pointer"
-            >
-              Done
-            </button>
+            <div className="flex items-center gap-3">
+              <Link
+                href="/trips"
+                className="flex-1 h-[46px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[15px] font-semibold flex items-center justify-center hover:opacity-95"
+              >
+                View in Trips
+              </Link>
+              <button
+                type="button"
+                onClick={() => setBookingConfirmed(null)}
+                className="px-6 h-[46px] rounded-full border border-[#222222] text-[#222222] text-[15px] font-semibold hover:bg-[#F7F7F7] cursor-pointer"
+              >
+                Done
+              </button>
+            </div>
           </div>
         </div>
       )}

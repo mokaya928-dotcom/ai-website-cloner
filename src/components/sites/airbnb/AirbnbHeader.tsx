@@ -20,6 +20,7 @@ import {
   NAV_CATEGORIES,
   SUGGESTED_DESTINATIONS,
 } from "@/data/airbnb/catalog";
+import { useAirbnbStore } from "./AirbnbStoreProvider";
 import type { LocationSuggestion, NavCategoryId } from "@/types/airbnb";
 
 export interface GuestCounts {
@@ -79,6 +80,7 @@ export function AirbnbHeader({
   onOpenHost,
   onResetAll,
 }: AirbnbHeaderProps) {
+  const { user, wishlistedIds, trips, signOut } = useAirbnbStore();
   const [isScrolled, setIsScrolled] = useState(false);
   const [forceExpanded, setForceExpanded] = useState(false);
   const [activePanel, setActivePanel] = useState<ActivePanel>(null);
@@ -388,6 +390,35 @@ export function AirbnbHeader({
                   role="menu"
                   className="absolute right-0 top-[52px] w-[264px] bg-white rounded-[16px] shadow-[0_6px_24px_rgba(0,0,0,0.12),0_0_0_1px_rgba(0,0,0,0.06)] py-2.5 z-50 text-[#222222]"
                 >
+                  <Link
+                    href="/wishlists"
+                    onClick={() => setMenuOpen(false)}
+                    role="menuitem"
+                    className="w-full flex items-center justify-between px-5 py-2.5 text-[14px] font-medium hover:bg-[#F7F7F7]"
+                  >
+                    <span>Wishlists</span>
+                    {wishlistedIds.size > 0 && (
+                      <span className="px-2 py-0.5 rounded-full bg-[#FF385C] text-white text-[11px] font-semibold">
+                        {wishlistedIds.size}
+                      </span>
+                    )}
+                  </Link>
+                  <Link
+                    href="/trips"
+                    onClick={() => setMenuOpen(false)}
+                    role="menuitem"
+                    className="w-full flex items-center justify-between px-5 py-2.5 text-[14px] font-medium hover:bg-[#F7F7F7]"
+                  >
+                    <span>Trips</span>
+                    {trips.length > 0 && (
+                      <span className="px-2 py-0.5 rounded-full bg-[#222222] text-white text-[11px] font-semibold">
+                        {trips.length}
+                      </span>
+                    )}
+                  </Link>
+
+                  <div className="my-2 border-t border-[#EBEBEB]" />
+
                   <button
                     type="button"
                     role="menuitem"
@@ -464,17 +495,31 @@ export function AirbnbHeader({
 
                   <div className="my-2 border-t border-[#EBEBEB]" />
 
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      onOpenAuth();
-                    }}
-                    className="w-full text-left px-5 py-2.5 text-[14px] hover:bg-[#F7F7F7] cursor-pointer"
-                  >
-                    Log in or sign up
-                  </button>
+                  {user ? (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        signOut();
+                      }}
+                      className="w-full text-left px-5 py-2.5 text-[14px] font-medium text-[#C13515] hover:bg-[#F7F7F7] cursor-pointer"
+                    >
+                      Log out ({user.name})
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        onOpenAuth();
+                      }}
+                      className="w-full text-left px-5 py-2.5 text-[14px] hover:bg-[#F7F7F7] cursor-pointer"
+                    >
+                      Log in or sign up
+                    </button>
+                  )}
                 </div>
               )}
             </div>

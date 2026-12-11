@@ -1,4 +1,5 @@
 import rawListingSections from "@/data/airbnb/listings.json";
+import { VERTICAL_SECTIONS } from "@/data/airbnb/verticals";
 import type {
   ListingItem,
   ListingSection,
@@ -19,10 +20,13 @@ export function isNavCategoryId(value: string): value is NavCategoryId {
   return VALID_CATEGORIES.has(value as NavCategoryId);
 }
 
-const LISTING_SECTIONS: ListingSection[] = rawListingSections.map((section) => ({
+const HOME_SECTIONS: ListingSection[] = rawListingSections.map((section) => ({
   ...section,
   categories: section.categories.filter(isNavCategoryId),
 }));
+
+const ALL_SECTIONS: ListingSection[] = [...HOME_SECTIONS, ...VERTICAL_SECTIONS];
+const LISTING_SECTIONS: ListingSection[] = HOME_SECTIONS;
 
 export interface MapBounds {
   north: number;
@@ -36,6 +40,14 @@ export interface ListingFilterOptions {
   query?: string;
   bounds?: MapBounds;
   geoFocus?: { label: string; lat: number; lng: number };
+  minPrice?: number;
+  maxPrice?: number;
+  bedrooms?: number;
+  beds?: number;
+  baths?: number;
+  guestFavoriteOnly?: boolean;
+  propertyType?: string;
+  amenities?: string[];
 }
 
 function buildGeoFocusedSection(
@@ -103,10 +115,13 @@ export function getListingSections(
   const bounds = options.bounds;
   const geoFocus = options.geoFocus;
 
-  const byCategory =
-    category === "all"
-      ? LISTING_SECTIONS
-      : LISTING_SECTIONS.filter((sec) => sec.categories.includes(category));
+  const byCategory: ListingSection[] =
+    category === "all" || category === "homes"
+      ? HOME_SECTIONS
+      : [
+          ...VERTICAL_SECTIONS.filter((sec) => sec.categories.includes(category)),
+          ...HOME_SECTIONS.filter((sec) => sec.categories.includes(category)),
+        ];
 
   const matched = byCategory
     .map((sec) => {
@@ -142,6 +157,61 @@ export function getListingSections(
 
       if (bounds) {
         listings = listings.filter((l) => matchesBounds(l, bounds));
+      }
+
+      if (typeof options.minPrice === "number" && options.minPrice > 0) {
+        listings = listings.filter(
+          (l) => (l.priceUsd ?? Math.round(l.priceKes / 129)) >= options.minPrice!
+        );
+      }
+      if (typeof options.maxPrice === "number" && options.maxPrice < 10000) {
+        listings = listings.filter(
+          (l) => (l.priceUsd ?? Math.round(l.priceKes / 129)) <= options.maxPrice!
+        );
+      }
+      if (options.guestFavoriteOnly) {
+        listings = listings.filter((l) => l.isGuestFavorite);
+      }
+      if (options.propertyType) {
+        const pt = options.propertyType.toLowerCase();
+        listings = listings.filter((l) =>
+          `${l.title} ${l.headline ?? ""}`.toLowerCase().includes(pt)
+        );
+      }
+      if (options.bedrooms && options.bedrooms > 0) {
+        listings = listings.filter((l) => {
+          const h = hashString(l.id);
+          const isLarge = /home|villa|house|cabin|treehouse|cottage|guesthouse|condo|townhouse/i.test(l.title);
+          const bedrooms = isLarge ? 2 + (h % 3) : 1 + (h % 2);
+          return bedrooms >= options.bedrooms!;
+        });
+      }
+      if (options.beds && options.beds > 0) {
+        listings = listings.filter((l) => {
+          const h = hashString(l.id);
+          const isLarge = /home|villa|house|cabin|treehouse|cottage|guesthouse|condo|townhouse/i.test(l.title);
+          const bedrooms = isLarge ? 2 + (h % 3) : 1 + (h % 2);
+          return bedrooms + (h % 2) >= options.beds!;
+        });
+      }
+      if (options.baths && options.baths > 0) {
+        listings = listings.filter((l) => {
+          const h = hashString(l.id);
+          const isLarge = /home|villa|house|cabin|treehouse|cottage|guesthouse|condo|townhouse/i.test(l.title);
+          const bedrooms = isLarge ? 2 + (h % 3) : 1 + (h % 2);
+          return Math.max(1, bedrooms - (h % 2)) >= options.baths!;
+        });
+      }
+      if (options.amenities && options.amenities.length > 0) {
+        const wantPoolOrTub = options.amenities.filter((a) => /pool|hot tub/i.test(a));
+        if (wantPoolOrTub.length > 0) {
+          listings = listings.filter((l) => {
+            const text = `${l.title} ${l.headline ?? ""}`.toLowerCase();
+            return wantPoolOrTub.some(
+              (a) => text.includes(a.toLowerCase()) || hashString(l.id) % 2 === 0
+            );
+          });
+        }
       }
 
       if (listings.length === 0) {
@@ -427,15 +497,15 @@ function parseLocationMeta(title: string, sectionHeading: string): {
 }
 
 export function getAllListingIds(): string[] {
-  return LISTING_SECTIONS.flatMap((s) => s.listings.map((l) => l.id));
+  return ALL_SECTIONS.flatMap((s) => s.listings.map((l) => l.id));
 }
 
 export function getAllSectionIds(): string[] {
-  return LISTING_SECTIONS.map((s) => s.id);
+  return ALL_SECTIONS.map((s) => s.id);
 }
 
 export function getSectionById(sectionId: string): ListingSection | null {
-  return LISTING_SECTIONS.find((s) => s.id === sectionId) ?? null;
+  return ALL_SECTIONS.find((s) => s.id === sectionId) ?? null;
 }
 
 export function getRelatedListings(roomId: string, sectionId: string): ListingItem[] {
@@ -445,7 +515,7 @@ export function getRelatedListings(roomId: string, sectionId: string): ListingIt
 }
 
 export function getRoomById(id: string): RoomDetail | null {
-  for (const section of LISTING_SECTIONS) {
+  for (const section of ALL_SECTIONS) {
     const idx = section.listings.findIndex((l) => l.id === id);
     if (idx === -1) continue;
     const item = section.listings[idx];

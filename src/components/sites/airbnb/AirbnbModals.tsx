@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CloseIcon } from "./icons";
 import { HOST_FIGURINE_ICON } from "@/data/airbnb/catalog";
 import { CURRENCIES } from "@/lib/airbnb/currency";
+import { useAirbnbStore } from "./AirbnbStoreProvider";
 import type { CurrencyOption } from "@/types/airbnb";
 
 interface AuthModalProps {
@@ -13,14 +14,15 @@ interface AuthModalProps {
 }
 
 export function AuthModal({ open, onClose }: AuthModalProps) {
+  const { user, signIn, signOut } = useAirbnbStore();
+  const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [submitted, setSubmitted] = useState(false);
 
   if (!open) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[700] bg-black/50 flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
@@ -40,41 +42,72 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
             <CloseIcon className="w-3.5 h-3.5" />
           </button>
           <span className="text-[16px] font-semibold text-[#222222]">
-            Log in or sign up
+            {user ? "Your account" : "Log in or sign up"}
           </span>
         </div>
 
         <div className="p-6">
           <h2 className="text-[22px] font-semibold text-[#222222] mb-5">
-            Welcome to Airbnb
+            {user ? `Welcome back, ${user.name}` : "Welcome to Airbnb"}
           </h2>
 
-          {submitted ? (
-            <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F7F7F7] p-5 text-[14px] text-[#222222]">
-              <p className="font-semibold mb-1">Signed in locally</p>
+          {user ? (
+            <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F7F7F7] p-5 text-[14px] text-[#222222] space-y-3">
+              <p className="font-semibold">Signed in as {user.name}</p>
               <p className="text-[#6A6A6A]">
-                Your session preferences and wishlists stay right inside this app. Explore any USA listing or submit inquiries via our built-in backend.
+                Contact: {user.contact}. Your wishlists, currency preference, and booked trips are saved automatically in this browser.
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSubmitted(false);
-                  onClose();
-                }}
-                className="mt-4 px-5 py-2.5 rounded-[8px] bg-[#222222] text-white font-semibold cursor-pointer"
-              >
-                Got it
-              </button>
+              <div className="flex items-center gap-3 pt-2">
+                <Link
+                  href="/trips"
+                  onClick={onClose}
+                  className="px-4 py-2.5 rounded-[8px] bg-[#222222] text-white font-semibold"
+                >
+                  View Trips
+                </Link>
+                <Link
+                  href="/wishlists"
+                  onClick={onClose}
+                  className="px-4 py-2.5 rounded-[8px] border border-[#222222] font-semibold"
+                >
+                  View Wishlists
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    signOut();
+                    onClose();
+                  }}
+                  className="ml-auto text-[14px] font-semibold text-[#C13515] hover:underline cursor-pointer"
+                >
+                  Log out
+                </button>
+              </div>
             </div>
           ) : (
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                setSubmitted(true);
+                signIn({
+                  name: name.trim() || "Traveler",
+                  contact: phone.trim() || "+1 (555) 010-2026",
+                });
+                onClose();
               }}
               className="space-y-4"
             >
               <div className="rounded-[8px] border border-[#B0B0B0] overflow-hidden">
+                <div className="px-3.5 py-2.5 border-b border-[#B0B0B0]">
+                  <div className="text-[12px] text-[#6A6A6A]">Your name</div>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Alex Morgan"
+                    className="w-full text-[15px] text-[#222222] placeholder:text-[#6A6A6A] focus:outline-none mt-0.5"
+                  />
+                </div>
                 <div className="px-3.5 py-2.5 border-b border-[#B0B0B0]">
                   <div className="text-[12px] text-[#6A6A6A]">Country/Region</div>
                   <div className="text-[15px] text-[#222222]">United States (+1)</div>
@@ -84,13 +117,13 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Phone number"
+                    placeholder="Phone number or email"
                     className="w-full text-[15px] text-[#222222] placeholder:text-[#6A6A6A] focus:outline-none"
                   />
                 </div>
               </div>
               <p className="text-[12px] leading-[16px] text-[#6A6A6A]">
-                We&apos;ll call or text you to confirm your number. Standard message and data rates apply.
+                Your session, wishlists, and booked trips stay saved locally across pages and refreshes.
               </p>
               <button
                 type="submit"
