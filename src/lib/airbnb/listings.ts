@@ -187,15 +187,15 @@ export function getRoomById(id: string): RoomDetail | null {
     const adj = ADJECTIVES[(h >> 2) % ADJECTIVES.length];
 
     const isLarge =
-      /home|villa|house|cabin|treehouse|cottage|guesthouse|condo/i.test(propertyType);
+      /home|villa|house|cabin|treehouse|cottage|guesthouse|condo|townhouse/i.test(propertyType);
     const bedrooms = isLarge ? 2 + (h % 3) : 1 + (h % 2);
     const beds = bedrooms + (h % 2);
     const guests = bedrooms * 2 + (h % 2);
     const baths = Math.max(1, bedrooms - (h % 2));
-    const reviewCount = 24 + (h % 140);
+    const reviewCount = item.reviewCount ?? (24 + (h % 140));
 
-    // Build 5-photo gallery from local verified listing photos in the same section
-    const photos: string[] = [item.image];
+    // Build 5-photo HD gallery starting with this listing's real HD photo(s)
+    const photos: string[] = item.photos && item.photos.length > 0 ? [...item.photos] : [item.image];
     for (
       let offset = 1;
       photos.length < 5 && offset < section.listings.length + 5;
@@ -207,9 +207,11 @@ export function getRoomById(id: string): RoomDetail | null {
       }
     }
 
-    const fullTitle = item.title.includes(" in ")
-      ? `${adj} ${item.title}`
-      : item.title;
+    const fullTitle = item.headline
+      ? item.headline
+      : item.title.includes(" in ")
+        ? `${adj} ${item.title}`
+        : item.title;
 
     return {
       ...item,

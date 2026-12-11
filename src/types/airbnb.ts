@@ -15,11 +15,15 @@ export interface NavCategory {
 export interface ListingItem {
   id: string;
   title: string;
+  headline?: string;
+  priceUsd?: number;
   priceKes: number;
   nights: string;
   rating: string;
+  reviewCount?: number;
   isGuestFavorite: boolean;
   image: string;
+  photos?: string[];
   href: string;
 }
 

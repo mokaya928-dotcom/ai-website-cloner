@@ -11,91 +11,131 @@
     "listings": [
       {
         "id": "us-0-0",
-        "title": "Samesun Venice Beach Hostel",
-        "priceUsd": 481,
-        "priceKes": 62049,
+        "title": "Home in Beverly Hills",
+        "headline": "Maravilla Mirador By Alora Reserve",
+        "priceUsd": 4140,
+        "priceKes": 534060,
         "nights": "for 2 nights",
-        "rating": "4.69",
-        "isGuestFavorite": false,
+        "rating": "5.0",
+        "reviewCount": 10,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-0-0.webp",
-        "href": "https://www.airbnb.com/rooms/1742153346331575226?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_5e07bd14-8a8f-41d1-ac79-cacd97a8717a_0_1742153346331575226_0&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
+        "photos": [
+          "/sites/airbnb/listings/us-0-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1759004460362606990?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_1759004460362606990_0&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
       },
       {
         "id": "us-0-1",
-        "title": "The Godfrey Hotel Hollywood",
-        "priceUsd": 251,
-        "priceKes": 32379,
+        "title": "Guest suite in Los Angeles",
+        "headline": "Historic Sunset Strip Suite w/ Pool & Jacuzzi",
+        "priceUsd": 1800,
+        "priceKes": 232200,
         "nights": "for 2 nights",
-        "rating": "4.74",
-        "isGuestFavorite": false,
+        "rating": "5.0",
+        "reviewCount": 29,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-0-1.webp",
-        "href": "https://www.airbnb.com/rooms/1770600087966581160?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_5e07bd14-8a8f-41d1-ac79-cacd97a8717a_0_1770600087966581160_1&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
+        "photos": [
+          "/sites/airbnb/listings/us-0-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1665418728997760012?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_1665418728997760012_1&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
       },
       {
         "id": "us-0-2",
-        "title": "The Biltmore Los Angeles",
-        "priceUsd": 557,
-        "priceKes": 71853,
+        "title": "Home in West Hollywood",
+        "headline": "Modern Balinese Zen Spa Retreat in Hollywood Hills",
+        "priceUsd": 2050,
+        "priceKes": 264450,
         "nights": "for 2 nights",
-        "rating": "4.59",
-        "isGuestFavorite": false,
+        "rating": "4.98",
+        "reviewCount": 193,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-0-2.webp",
-        "href": "https://www.airbnb.com/rooms/1101502039846947341?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_5e07bd14-8a8f-41d1-ac79-cacd97a8717a_0_1101502039846947341_2&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
+        "photos": [
+          "/sites/airbnb/listings/us-0-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/27929213?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_27929213_2&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
       },
       {
         "id": "us-0-3",
-        "title": "Sonesta Los Angeles Airport LAX",
-        "priceUsd": 253,
-        "priceKes": 32637,
+        "title": "Home in Santa Monica",
+        "headline": "Bright & Charming Beach House Steps from Ocean",
+        "priceUsd": 2468,
+        "priceKes": 318372,
         "nights": "for 2 nights",
-        "rating": "4.59",
-        "isGuestFavorite": false,
+        "rating": "4.95",
+        "reviewCount": 253,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-0-3.webp",
-        "href": "https://www.airbnb.com/rooms/1396259429304442081?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_5e07bd14-8a8f-41d1-ac79-cacd97a8717a_0_1396259429304442081_3&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
+        "photos": [
+          "/sites/airbnb/listings/us-0-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/21296775?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_21296775_3&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
       },
       {
         "id": "us-0-4",
-        "title": "Hotel Xilo Glendale",
-        "priceUsd": 345,
-        "priceKes": 44505,
+        "title": "Villa in Los Angeles",
+        "headline": "Architectural Masterpiece–7,649 Sqft Estate w/Pool",
+        "priceUsd": 3692,
+        "priceKes": 476268,
         "nights": "for 2 nights",
-        "rating": "4.24",
-        "isGuestFavorite": false,
+        "rating": "4.97",
+        "reviewCount": 31,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-0-4.webp",
-        "href": "https://www.airbnb.com/rooms/1152191677163619649?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_56bb3fc7-1f91-4fb5-8e06-b164b576a663_1152191677163619649_0&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
+        "photos": [
+          "/sites/airbnb/listings/us-0-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1528450916945680390?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_1528450916945680390_4&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
       },
       {
         "id": "us-0-5",
-        "title": "Royal Palace Westwood Hotel",
-        "priceUsd": 272,
-        "priceKes": 35088,
+        "title": "Home in Los Angeles",
+        "headline": "The Easton Residence",
+        "priceUsd": 2142,
+        "priceKes": 276318,
         "nights": "for 2 nights",
-        "rating": "4.86",
+        "rating": "4.94",
+        "reviewCount": 32,
         "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/us-0-5.webp",
-        "href": "https://www.airbnb.com/rooms/1758294801804452751?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_56bb3fc7-1f91-4fb5-8e06-b164b576a663_1758294801804452751_1&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
+        "image": "/sites/airbnb/listings/us-0-5.jpg",
+        "photos": [
+          "/sites/airbnb/listings/us-0-5.jpg"
+        ],
+        "href": "https://www.airbnb.com/rooms/1334380777191411961?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_1334380777191411961_5&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
       },
       {
         "id": "us-0-6",
-        "title": "Le Parc at Melrose",
-        "priceUsd": 406,
-        "priceKes": 52374,
+        "title": "Home in Los Angeles",
+        "headline": "Hollywood Hills/Sunset Strip Marmont Retreat",
+        "priceUsd": 2850,
+        "priceKes": 367650,
         "nights": "for 2 nights",
-        "rating": "4.81",
-        "isGuestFavorite": false,
+        "rating": "5.0",
+        "reviewCount": 208,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-0-6.webp",
-        "href": "https://www.airbnb.com/rooms/1087045234450663419?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_56bb3fc7-1f91-4fb5-8e06-b164b576a663_1087045234450663419_2&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
+        "photos": [
+          "/sites/airbnb/listings/us-0-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/862417519676079908?check_in=2026-12-19&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_69030497-2f87-4b2b-9661-604098ebf101_862417519676079908_0&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
       },
       {
         "id": "us-0-7",
-        "title": "Lexen Hotel-North Hollywood Near Universal",
-        "priceUsd": 253,
-        "priceKes": 32637,
+        "title": "Home in Los Angeles",
+        "headline": "Hollywood Hills Home! City/OceanViews Pool & Sauna",
+        "priceUsd": 4097,
+        "priceKes": 528513,
         "nights": "for 2 nights",
-        "rating": "4.77",
-        "isGuestFavorite": false,
+        "rating": "4.93",
+        "reviewCount": 395,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-0-7.webp",
-        "href": "https://www.airbnb.com/rooms/1765437756884837321?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_56bb3fc7-1f91-4fb5-8e06-b164b576a663_1765437756884837321_3&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
+        "photos": [
+          "/sites/airbnb/listings/us-0-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/34419282?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_69030497-2f87-4b2b-9661-604098ebf101_34419282_1&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
       }
     ]
   },
@@ -111,91 +151,129 @@
     "listings": [
       {
         "id": "us-1-0",
-        "title": "Now Now NoHo: Hotel for Solo Travelers",
-        "priceUsd": 449,
-        "priceKes": 57921,
+        "title": "Apartment in New York City",
+        "headline": "Madison Square Studio at Return Policy Broadway",
+        "priceUsd": 1276,
+        "priceKes": 164604,
         "nights": "for 2 nights",
-        "rating": "4.92",
+        "rating": "4.88",
+        "reviewCount": 170,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-1-0.webp",
-        "href": "https://www.airbnb.com/rooms/1790611717676371397?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_fdb5d7d5-7eed-4306-aaf7-3921dfbd1840_0_1790611717676371397_0&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+        "photos": [
+          "/sites/airbnb/listings/us-1-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1700214503482327282?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1700214503482327282_0&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
       },
       {
         "id": "us-1-1",
-        "title": "Pod 39",
-        "priceUsd": 108,
-        "priceKes": 13932,
+        "title": "Apartment in New York City",
+        "headline": "NoMad Studio Near Broadway & Madison Square",
+        "priceUsd": 1273,
+        "priceKes": 164217,
         "nights": "for 2 nights",
-        "rating": "4.77",
-        "isGuestFavorite": false,
+        "rating": "4.8",
+        "reviewCount": 117,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-1-1.webp",
-        "href": "https://www.airbnb.com/rooms/1249885513565135493?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_fdb5d7d5-7eed-4306-aaf7-3921dfbd1840_0_1249885513565135493_1&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+        "photos": [
+          "/sites/airbnb/listings/us-1-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1700215229837198552?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1700215229837198552_1&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
       },
       {
         "id": "us-1-2",
-        "title": "Room in West New York",
-        "priceUsd": 273,
-        "priceKes": 35217,
+        "title": "Apartment in New York City",
+        "headline": "Mint House 70 Pine by Kasa | Deluxe Studio King",
+        "priceUsd": 1154,
+        "priceKes": 148866,
         "nights": "for 2 nights",
-        "rating": "4.93",
+        "rating": "4.92",
+        "reviewCount": 368,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-1-2.webp",
-        "href": "https://www.airbnb.com/rooms/1705360005272831740?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_fdb5d7d5-7eed-4306-aaf7-3921dfbd1840_0_1705360005272831740_2&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+        "photos": [
+          "/sites/airbnb/listings/us-1-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/836143712015846264?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_836143712015846264_2&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
       },
       {
         "id": "us-1-3",
-        "title": "Room in Bronx",
-        "priceUsd": 171,
-        "priceKes": 22059,
+        "title": "Apartment in New York City",
+        "headline": "17John: Deluxe King Studio Apartment",
+        "priceUsd": 1386,
+        "priceKes": 178794,
         "nights": "for 2 nights",
-        "rating": "4.77",
-        "isGuestFavorite": false,
+        "rating": "4.87",
+        "reviewCount": 422,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-1-3.webp",
-        "href": "https://www.airbnb.com/rooms/1359702695327440866?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_fdb5d7d5-7eed-4306-aaf7-3921dfbd1840_0_1359702695327440866_3&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+        "photos": [
+          "/sites/airbnb/listings/us-1-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1305094445506176270?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1305094445506176270_3&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
       },
       {
         "id": "us-1-4",
-        "title": "Nesva Hotel",
-        "priceUsd": 118,
-        "priceKes": 15222,
+        "title": "Apartment in New York City",
+        "headline": "New Listing: 2BR Near Subway with Washer/Dryer",
+        "priceUsd": 984,
+        "priceKes": 126936,
         "nights": "for 2 nights",
-        "rating": "4.65",
-        "isGuestFavorite": false,
+        "rating": "4.94",
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-1-4.webp",
-        "href": "https://www.airbnb.com/rooms/1680334994926342747?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_b33022fb-5832-416e-9bf1-1fc13e9226a5_1680334994926342747_0&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+        "photos": [
+          "/sites/airbnb/listings/us-1-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1818758723225596687?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1818758723225596687_4&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
       },
       {
         "id": "us-1-5",
-        "title": "Arlo NoMad",
-        "priceUsd": 164,
-        "priceKes": 21156,
+        "title": "Apartment in New York City",
+        "headline": "New Listing: Historic 2BR with Backyard & Washer",
+        "priceUsd": 978,
+        "priceKes": 126162,
         "nights": "for 2 nights",
-        "rating": "4.86",
+        "rating": "4.94",
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-1-5.webp",
-        "href": "https://www.airbnb.com/rooms/1342397129207892343?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_b33022fb-5832-416e-9bf1-1fc13e9226a5_1342397129207892343_1&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+        "photos": [
+          "/sites/airbnb/listings/us-1-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1818730315721965542?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1818730315721965542_5&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
       },
       {
         "id": "us-1-6",
-        "title": "Radio City Apartments",
-        "priceUsd": 192,
-        "priceKes": 24768,
+        "title": "Apartment in New York City",
+        "headline": "Luxury 2 Bed 2 Bath Apt | Designer Decor & Views",
+        "priceUsd": 3129,
+        "priceKes": 403641,
         "nights": "for 2 nights",
-        "rating": "4.8",
-        "isGuestFavorite": false,
+        "rating": "4.99",
+        "reviewCount": 67,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-1-6.webp",
-        "href": "https://www.airbnb.com/rooms/1558123678183808059?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_b33022fb-5832-416e-9bf1-1fc13e9226a5_1558123678183808059_2&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+        "photos": [
+          "/sites/airbnb/listings/us-1-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1386611894099973399?check_in=2026-12-17&check_out=2026-12-19&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_76a3b8dc-20f2-4226-a60c-a7ec5d9fbee5_1386611894099973399_0&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
       },
       {
         "id": "us-1-7",
-        "title": "Pod Times Square Hotel",
-        "priceUsd": 128,
-        "priceKes": 16512,
+        "title": "Apartment in New York City",
+        "headline": "Luxury NYC Skyline Views APT - Heart of NYC",
+        "priceUsd": 12996,
+        "priceKes": 1676484,
         "nights": "for 2 nights",
-        "rating": "4.69",
-        "isGuestFavorite": false,
+        "rating": "4.96",
+        "reviewCount": 68,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-1-7.webp",
-        "href": "https://www.airbnb.com/rooms/1267449405198185516?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_b33022fb-5832-416e-9bf1-1fc13e9226a5_1267449405198185516_3&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+        "photos": [
+          "/sites/airbnb/listings/us-1-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1348081441771732943?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_76a3b8dc-20f2-4226-a60c-a7ec5d9fbee5_1348081441771732943_1&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
       }
     ]
   },
@@ -211,91 +289,131 @@
     "listings": [
       {
         "id": "us-2-0",
-        "title": "Hotel Breakwater South Beach",
-        "priceUsd": 533,
-        "priceKes": 68757,
+        "title": "Apartment in Ocean Front",
+        "headline": "Ocean View Sorrento Fontainebleau Miami Beach Unit",
+        "priceUsd": 1100,
+        "priceKes": 141900,
         "nights": "for 2 nights",
-        "rating": "4.92",
+        "rating": "4.93",
+        "reviewCount": 287,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-2-0.webp",
-        "href": "https://www.airbnb.com/rooms/1818361037666202325?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_157e369a-d2c2-4556-94e8-48f5f90490ba_0_1818361037666202325_0&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+        "photos": [
+          "/sites/airbnb/listings/us-2-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/9505163?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_9505163_0&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
       },
       {
         "id": "us-2-1",
-        "title": "Apartment in North Beach",
-        "priceUsd": 315,
-        "priceKes": 40635,
+        "title": "Apartment in Ocean Front",
+        "headline": "Oceanfront at Sorrento Fontainebleau Miami Beach",
+        "priceUsd": 1100,
+        "priceKes": 141900,
         "nights": "for 2 nights",
-        "rating": "4.73",
-        "isGuestFavorite": false,
+        "rating": "4.85",
+        "reviewCount": 117,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-2-1.webp",
-        "href": "https://www.airbnb.com/rooms/33686063?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_157e369a-d2c2-4556-94e8-48f5f90490ba_0_33686063_1&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+        "photos": [
+          "/sites/airbnb/listings/us-2-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1117561283559279287?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_1117561283559279287_1&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
       },
       {
         "id": "us-2-2",
         "title": "Apartment in South Beach",
-        "priceUsd": 369,
-        "priceKes": 47601,
+        "headline": "New 4BR Retreat | Walk to Beach & Quiet Area",
+        "priceUsd": 1151,
+        "priceKes": 148479,
         "nights": "for 2 nights",
-        "rating": "4.66",
-        "isGuestFavorite": false,
+        "rating": "4.98",
+        "reviewCount": 107,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-2-2.webp",
-        "href": "https://www.airbnb.com/rooms/1084109351127890192?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_157e369a-d2c2-4556-94e8-48f5f90490ba_0_1084109351127890192_2&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+        "photos": [
+          "/sites/airbnb/listings/us-2-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1562264622036892342?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_1562264622036892342_2&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
       },
       {
         "id": "us-2-3",
-        "title": "The Abbey Hotel Miami by M11 Collection",
-        "priceUsd": 441,
-        "priceKes": 56889,
+        "title": "Apartment in Ocean Front",
+        "headline": "Ocean View at Tresor Fontainebleau Miami Beach",
+        "priceUsd": 1100,
+        "priceKes": 141900,
         "nights": "for 2 nights",
-        "rating": "4.71",
-        "isGuestFavorite": false,
+        "rating": "4.85",
+        "reviewCount": 62,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-2-3.webp",
-        "href": "https://www.airbnb.com/rooms/1762372002362436222?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_157e369a-d2c2-4556-94e8-48f5f90490ba_0_1762372002362436222_3&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+        "photos": [
+          "/sites/airbnb/listings/us-2-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1498825439912904437?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_1498825439912904437_4&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
       },
       {
         "id": "us-2-4",
-        "title": "Global Luxury Suites at The Apex Miami",
-        "priceUsd": 547,
-        "priceKes": 70563,
+        "title": "Apartment in South Beach",
+        "headline": "South Beach Stunning 2Bedroom Luxury Design",
+        "priceUsd": 4052,
+        "priceKes": 522708,
         "nights": "for 2 nights",
-        "rating": "4.55",
-        "isGuestFavorite": false,
+        "rating": "4.97",
+        "reviewCount": 63,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-2-4.webp",
-        "href": "https://www.airbnb.com/rooms/1676094440730930737?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_85e7a1f2-3f4e-41c8-b7a7-4b0e381130c1_1676094440730930737_0&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+        "photos": [
+          "/sites/airbnb/listings/us-2-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1222614390739797809?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_1222614390739797809_5&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
       },
       {
         "id": "us-2-5",
-        "title": "Uma House by Yurbban South Beach",
-        "priceUsd": 313,
-        "priceKes": 40377,
+        "title": "Condo in South Beach",
+        "headline": "South Beach 1BR on Ocean Drive · Steps to the Sand",
+        "priceUsd": 1790,
+        "priceKes": 230910,
         "nights": "for 2 nights",
-        "rating": "4.82",
+        "rating": "5.0",
+        "reviewCount": 6,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-2-5.webp",
-        "href": "https://www.airbnb.com/rooms/1671317368114726426?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_85e7a1f2-3f4e-41c8-b7a7-4b0e381130c1_1671317368114726426_1&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+        "photos": [
+          "/sites/airbnb/listings/us-2-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1747193699942537996?check_in=2026-12-17&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_e43c2850-0398-4a36-bf7f-466f5c15be3e_1747193699942537996_0&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
       },
       {
         "id": "us-2-6",
-        "title": "Moxy South Beach",
-        "priceUsd": 370,
-        "priceKes": 47730,
+        "title": "Apartment in South Beach",
+        "headline": "Charming 1BR Beachfront Haven in Miami Beach Bliss",
+        "priceUsd": 2024,
+        "priceKes": 261096,
         "nights": "for 2 nights",
-        "rating": "4.47",
-        "isGuestFavorite": false,
+        "rating": "4.93",
+        "reviewCount": 59,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-2-6.webp",
-        "href": "https://www.airbnb.com/rooms/1609395346057538950?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_85e7a1f2-3f4e-41c8-b7a7-4b0e381130c1_1609395346057538950_2&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+        "photos": [
+          "/sites/airbnb/listings/us-2-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1077068108056389291?check_in=2026-12-17&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_e43c2850-0398-4a36-bf7f-466f5c15be3e_1077068108056389291_1&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
       },
       {
         "id": "us-2-7",
-        "title": "Kenmore Village Hotel, South Beach",
-        "priceUsd": 308,
-        "priceKes": 39732,
+        "title": "Condo in South Beach",
+        "headline": "Beach View at 101 Ocean Drive, SoFi in Miami Beach",
+        "priceUsd": 1530,
+        "priceKes": 197370,
         "nights": "for 2 nights",
-        "rating": "4.5",
-        "isGuestFavorite": false,
+        "rating": "4.98",
+        "reviewCount": 96,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-2-7.webp",
-        "href": "https://www.airbnb.com/rooms/1561728825353651044?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_85e7a1f2-3f4e-41c8-b7a7-4b0e381130c1_1561728825353651044_3&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+        "photos": [
+          "/sites/airbnb/listings/us-2-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1055014039241972130?check_in=2026-12-19&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_e43c2850-0398-4a36-bf7f-466f5c15be3e_1055014039241972130_2&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
       }
     ]
   },
@@ -311,91 +429,131 @@
     "listings": [
       {
         "id": "us-3-0",
-        "title": "The Inn at Boatworks",
-        "priceUsd": 525,
-        "priceKes": 67725,
-        "nights": "for 2 nights",
-        "rating": "4.41",
-        "isGuestFavorite": false,
-        "image": "/sites/airbnb/listings/us-3-0.webp",
-        "href": "https://www.airbnb.com/rooms/1770965074690027248?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_1366974c-9c4c-4665-b41c-0a8088dd7134_0_1770965074690027248_0&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
-      },
-      {
-        "id": "us-3-1",
         "title": "Cabin in Homewood",
+        "headline": "Reimagined Aframe: Sauna+HotTub+Walk to the Lake!",
         "priceUsd": 2020,
         "priceKes": 260580,
         "nights": "for 2 nights",
         "rating": "4.96",
+        "reviewCount": 188,
         "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/us-3-1.webp",
-        "href": "https://www.airbnb.com/rooms/903198065527544567?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_1366974c-9c4c-4665-b41c-0a8088dd7134_0_903198065527544567_1&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+        "image": "/sites/airbnb/listings/us-3-0.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-3-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/903198065527544567?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_903198065527544567_0&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
       },
       {
-        "id": "us-3-2",
+        "id": "us-3-1",
         "title": "Cabin in Carnelian Bay",
+        "headline": "Luxury Lakeview Cabin For Two",
         "priceUsd": 684,
         "priceKes": 88236,
         "nights": "for 2 nights",
         "rating": "4.83",
+        "reviewCount": 152,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-3-1.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-3-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1204695692070314161?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_1204695692070314161_1&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
+      },
+      {
+        "id": "us-3-2",
+        "title": "Cabin in Carnelian Bay",
+        "headline": "Tahoe Harris House Quaint Cabin-Spectacular Views",
+        "priceUsd": 1445,
+        "priceKes": 186405,
+        "nights": "for 2 nights",
+        "rating": "4.99",
+        "reviewCount": 151,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-3-2.webp",
-        "href": "https://www.airbnb.com/rooms/1204695692070314161?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_1366974c-9c4c-4665-b41c-0a8088dd7134_0_1204695692070314161_2&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+        "photos": [
+          "/sites/airbnb/listings/us-3-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/768863569971690601?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_768863569971690601_2&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
       },
       {
         "id": "us-3-3",
-        "title": "Guest suite in Carnelian Bay",
-        "priceUsd": 479,
-        "priceKes": 61791,
+        "title": "Home in Incline Village",
+        "headline": "Lakeview Custom Built Home",
+        "priceUsd": 1956,
+        "priceKes": 252324,
         "nights": "for 2 nights",
-        "rating": "4.95",
+        "rating": "5.0",
+        "reviewCount": 10,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-3-3.webp",
-        "href": "https://www.airbnb.com/rooms/20057248?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_1366974c-9c4c-4665-b41c-0a8088dd7134_0_20057248_3&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+        "photos": [
+          "/sites/airbnb/listings/us-3-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/862288197217266535?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_862288197217266535_3&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
       },
       {
         "id": "us-3-4",
-        "title": "Hotel Becket, Bw Signature Collection",
-        "priceUsd": 322,
-        "priceKes": 41538,
+        "title": "Chalet in Tahoe City",
+        "headline": "Luxury Tahoe Cabin Close to Beach ~Tahoe City",
+        "priceUsd": 1992,
+        "priceKes": 256968,
         "nights": "for 2 nights",
-        "rating": "4.92",
+        "rating": "4.96",
+        "reviewCount": 149,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-3-4.webp",
-        "href": "https://www.airbnb.com/rooms/1801867136694568199?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_b1abf40f-abfc-47f9-b2ba-3a79af925503_1801867136694568199_0&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+        "photos": [
+          "/sites/airbnb/listings/us-3-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/28871532?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_28871532_4&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
       },
       {
         "id": "us-3-5",
-        "title": "The Iceberg Tahoe",
-        "priceUsd": 98,
-        "priceKes": 12642,
+        "title": "Cabin in Glenbrook",
+        "headline": "Lakeview sauna retreat in Zephyr Cove lx07",
+        "priceUsd": 2387,
+        "priceKes": 307923,
         "nights": "for 2 nights",
-        "rating": "4.83",
+        "rating": "4.96",
+        "reviewCount": 67,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-3-5.webp",
-        "href": "https://www.airbnb.com/rooms/1755384460282754920?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_b1abf40f-abfc-47f9-b2ba-3a79af925503_1755384460282754920_1&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+        "photos": [
+          "/sites/airbnb/listings/us-3-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/748651517360941371?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_748651517360941371_5&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
       },
       {
         "id": "us-3-6",
-        "title": "evo Hotel Tahoe City",
-        "priceUsd": 121,
-        "priceKes": 15609,
+        "title": "Home in Tahoe City",
+        "headline": "Beautiful View by Hauserman Rentals",
+        "priceUsd": 1768,
+        "priceKes": 228072,
         "nights": "for 2 nights",
-        "rating": "4.61",
-        "isGuestFavorite": false,
+        "rating": "4.96",
+        "reviewCount": 77,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-3-6.webp",
-        "href": "https://www.airbnb.com/rooms/1369096913951413692?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_b1abf40f-abfc-47f9-b2ba-3a79af925503_1369096913951413692_2&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+        "photos": [
+          "/sites/airbnb/listings/us-3-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/201621?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_201621_6&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
       },
       {
         "id": "us-3-7",
-        "title": "Border House at Crystal Bay Casino",
-        "priceUsd": 265,
-        "priceKes": 34185,
+        "title": "Home in Homewood",
+        "headline": "Walk to Chairlift + Hot Tub | New Furnishings",
+        "priceUsd": 1853,
+        "priceKes": 239037,
         "nights": "for 2 nights",
-        "rating": "4.92",
+        "rating": "4.98",
+        "reviewCount": 221,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-3-7.webp",
-        "href": "https://www.airbnb.com/rooms/1817223724709479596?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_b1abf40f-abfc-47f9-b2ba-3a79af925503_1817223724709479596_3&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+        "photos": [
+          "/sites/airbnb/listings/us-3-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/21385181?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_21385181_7&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
       }
     ]
   },
@@ -411,91 +569,131 @@
     "listings": [
       {
         "id": "us-4-0",
-        "title": "Room in Austin, TX",
-        "priceUsd": 103,
-        "priceKes": 13287,
+        "title": "Guesthouse in Austin",
+        "headline": "Lake Austin Boathouse: Dock, Fire Pit + Pickleball",
+        "priceUsd": 1114,
+        "priceKes": 143706,
         "nights": "for 2 nights",
-        "rating": "4.94",
+        "rating": "4.97",
+        "reviewCount": 31,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-4-0.webp",
-        "href": "https://www.airbnb.com/rooms/1248089273154392361?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_4148a169-561a-4135-b826-a8caddbb80ba_0_1248089273154392361_0&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+        "photos": [
+          "/sites/airbnb/listings/us-4-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1237938440534298305?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_1237938440534298305_0&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
       },
       {
         "id": "us-4-1",
-        "title": "Room in Austin",
-        "priceUsd": 103,
-        "priceKes": 13287,
+        "title": "Condo in Downtown Austin",
+        "headline": "Heavenly Luxury on Rainey ST | Epic Rooftop Pool",
+        "priceUsd": 440,
+        "priceKes": 56760,
         "nights": "for 2 nights",
-        "rating": "4.91",
+        "rating": "4.97",
+        "reviewCount": 395,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-4-1.webp",
-        "href": "https://www.airbnb.com/rooms/19789358?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_4148a169-561a-4135-b826-a8caddbb80ba_0_19789358_1&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+        "photos": [
+          "/sites/airbnb/listings/us-4-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/916018436666385767?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_916018436666385767_1&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
       },
       {
         "id": "us-4-2",
-        "title": "Room in East Austin",
-        "priceUsd": 162,
-        "priceKes": 20898,
+        "title": "Condo in Downtown Austin",
+        "headline": "Lux Modern Condo w/ Gorgeous Lake & Downtown Views",
+        "priceUsd": 658,
+        "priceKes": 84882,
         "nights": "for 2 nights",
-        "rating": "4.93",
+        "rating": "4.95",
+        "reviewCount": 147,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-4-2.webp",
-        "href": "https://www.airbnb.com/rooms/842832610180856120?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_4148a169-561a-4135-b826-a8caddbb80ba_0_842832610180856120_2&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+        "photos": [
+          "/sites/airbnb/listings/us-4-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1168748428456766427?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_1168748428456766427_3&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
       },
       {
         "id": "us-4-3",
-        "title": "Room in East Austin",
-        "priceUsd": 194,
-        "priceKes": 25026,
+        "title": "Home in Austin",
+        "headline": "Austin Glass House-On TV, Two Films & Documentary",
+        "priceUsd": 1121,
+        "priceKes": 144609,
         "nights": "for 2 nights",
-        "rating": "4.89",
+        "rating": "5.0",
+        "reviewCount": 124,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-4-3.webp",
-        "href": "https://www.airbnb.com/rooms/23625540?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_4148a169-561a-4135-b826-a8caddbb80ba_0_23625540_3&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+        "photos": [
+          "/sites/airbnb/listings/us-4-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/879233447196605697?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_879233447196605697_4&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
       },
       {
         "id": "us-4-4",
-        "title": "Room in East Austin",
-        "priceUsd": 143,
-        "priceKes": 18447,
+        "title": "Home in Austin",
+        "headline": "Holiday Gatherings | Chef's Kitchen + 10 Acres",
+        "priceUsd": 7318,
+        "priceKes": 944022,
         "nights": "for 2 nights",
-        "rating": "4.97",
+        "rating": "4.92",
+        "reviewCount": 38,
         "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/us-4-4.jpg",
-        "href": "https://www.airbnb.com/rooms/22496776?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_4148a169-561a-4135-b826-a8caddbb80ba_0_22496776_4&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+        "image": "/sites/airbnb/listings/us-4-4.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-4-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/854242463291230948?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_854242463291230948_5&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
       },
       {
         "id": "us-4-5",
-        "title": "Room in Austin",
-        "priceUsd": 146,
-        "priceKes": 18834,
+        "title": "Condo in Downtown Austin",
+        "headline": "Phenomenal Downtown Views | Rooftop Pool | Rainey",
+        "priceUsd": 552,
+        "priceKes": 71208,
         "nights": "for 2 nights",
-        "rating": "4.83",
+        "rating": "4.97",
+        "reviewCount": 418,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-4-5.webp",
-        "href": "https://www.airbnb.com/rooms/631035761593321688?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_4148a169-561a-4135-b826-a8caddbb80ba_0_631035761593321688_5&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+        "photos": [
+          "/sites/airbnb/listings/us-4-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/614470192862391103?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_614470192862391103_6&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
       },
       {
         "id": "us-4-6",
-        "title": "Room in Austin",
-        "priceUsd": 223,
-        "priceKes": 28767,
+        "title": "Condo in Downtown Austin",
+        "headline": "Corner Unit in Rainey Street District Downtown",
+        "priceUsd": 524,
+        "priceKes": 67596,
         "nights": "for 2 nights",
-        "rating": "4.97",
+        "rating": "4.99",
+        "reviewCount": 300,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-4-6.webp",
-        "href": "https://www.airbnb.com/rooms/1706466?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_ec7da377-7f35-4e15-af83-5d7785c088f0_1706466_0&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+        "photos": [
+          "/sites/airbnb/listings/us-4-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/564015109958627939?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_564015109958627939_7&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
       },
       {
         "id": "us-4-7",
-        "title": "Room in Manor",
-        "priceUsd": 447,
-        "priceKes": 57663,
+        "title": "Home in East Austin",
+        "headline": "Eastside Pool Home • Outdoor Fireplace • Game Room",
+        "priceUsd": 1828,
+        "priceKes": 235812,
         "nights": "for 2 nights",
-        "rating": "4.93",
+        "rating": "5.0",
+        "reviewCount": 50,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-4-7.webp",
-        "href": "https://www.airbnb.com/rooms/875313122499747700?check_in=2026-12-19&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_ec7da377-7f35-4e15-af83-5d7785c088f0_875313122499747700_1&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+        "photos": [
+          "/sites/airbnb/listings/us-4-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1539227698927561562?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_1539227698927561562_8&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
       }
     ]
   },
@@ -511,91 +709,131 @@
     "listings": [
       {
         "id": "us-5-0",
-        "title": "Millennium Hotel Maxwell House Nashville",
-        "priceUsd": 214,
-        "priceKes": 27606,
+        "title": "Condo in Downtown Nashville",
+        "headline": "The Songbird - LUXE Penthouse - Steps to Broadway",
+        "priceUsd": 4530,
+        "priceKes": 584370,
         "nights": "for 2 nights",
-        "rating": "4.4",
-        "isGuestFavorite": false,
+        "rating": "5.0",
+        "reviewCount": 69,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-5-0.webp",
-        "href": "https://www.airbnb.com/rooms/1158997087519092992?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_530e3f0b-b01a-4f39-859b-17efa087e7a1_0_1158997087519092992_0&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+        "photos": [
+          "/sites/airbnb/listings/us-5-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1155640253403487472?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_1155640253403487472_0&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
       },
       {
         "id": "us-5-1",
-        "title": "Sports Illustrated Resorts Nashville",
-        "priceUsd": 399,
-        "priceKes": 51471,
+        "title": "Treehouse in Ashland City",
+        "headline": "Houndcock: Perch-a luxe treehouse",
+        "priceUsd": 925,
+        "priceKes": 119325,
         "nights": "for 2 nights",
-        "rating": "4.75",
-        "isGuestFavorite": false,
+        "rating": "4.98",
+        "reviewCount": 87,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-5-1.webp",
-        "href": "https://www.airbnb.com/rooms/1744894874853739029?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_530e3f0b-b01a-4f39-859b-17efa087e7a1_0_1744894874853739029_1&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+        "photos": [
+          "/sites/airbnb/listings/us-5-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/793717368928835558?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_793717368928835558_1&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
       },
       {
         "id": "us-5-2",
-        "title": "Room in Midtown",
-        "priceUsd": 339,
-        "priceKes": 43731,
+        "title": "Apartment in Downtown Nashville",
+        "headline": "Modern Suite 6BR, 3,400 sq ft Walkable to Broadway",
+        "priceUsd": 2003,
+        "priceKes": 258387,
         "nights": "for 2 nights",
-        "rating": "4.76",
-        "isGuestFavorite": false,
+        "rating": "4.99",
+        "reviewCount": 211,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-5-2.webp",
-        "href": "https://www.airbnb.com/rooms/900868667149617832?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_530e3f0b-b01a-4f39-859b-17efa087e7a1_0_900868667149617832_2&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+        "photos": [
+          "/sites/airbnb/listings/us-5-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/602769257255657706?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_602769257255657706_2&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
       },
       {
         "id": "us-5-3",
-        "title": "Harthall Hotel",
-        "priceUsd": 464,
-        "priceKes": 59856,
+        "title": "Home in Nashville",
+        "headline": "Archer House | Hot Tub Rooftop | Downtown Luxury!",
+        "priceUsd": 2481,
+        "priceKes": 320049,
         "nights": "for 2 nights",
-        "rating": "4.65",
-        "isGuestFavorite": false,
+        "rating": "4.99",
+        "reviewCount": 202,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-5-3.webp",
-        "href": "https://www.airbnb.com/rooms/1544132949876432724?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_530e3f0b-b01a-4f39-859b-17efa087e7a1_0_1544132949876432724_3&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+        "photos": [
+          "/sites/airbnb/listings/us-5-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/765270270881978376?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_765270270881978376_3&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
       },
       {
         "id": "us-5-4",
-        "title": "Drury Plaza Hotel Nashville Downtown",
-        "priceUsd": 412,
-        "priceKes": 53148,
+        "title": "Townhouse in Downtown Nashville",
+        "headline": "519 Music City~Luxury + Mural + 360 Rooftop Views!",
+        "priceUsd": 1836,
+        "priceKes": 236844,
         "nights": "for 2 nights",
-        "rating": "4.88",
+        "rating": "5.0",
+        "reviewCount": 269,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-5-4.webp",
-        "href": "https://www.airbnb.com/rooms/1744497424121454062?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_d68936f9-8b66-4e95-a045-afa24af0411e_1744497424121454062_0&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+        "photos": [
+          "/sites/airbnb/listings/us-5-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/52280444?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_52280444_4&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
       },
       {
         "id": "us-5-5",
-        "title": "Drift Nashville",
-        "priceUsd": 357,
-        "priceKes": 46053,
+        "title": "Condo in Nashville",
+        "headline": "Boots & Whiskey Condo Downtown",
+        "priceUsd": 667,
+        "priceKes": 86043,
         "nights": "for 2 nights",
-        "rating": "4.92",
+        "rating": "5.0",
+        "reviewCount": 5,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-5-5.webp",
-        "href": "https://www.airbnb.com/rooms/1755027354460726581?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_d68936f9-8b66-4e95-a045-afa24af0411e_1755027354460726581_1&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+        "photos": [
+          "/sites/airbnb/listings/us-5-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1730479993606777425?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_1730479993606777425_5&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
       },
       {
         "id": "us-5-6",
-        "title": "Waymore's Hotel Nashville",
-        "priceUsd": 309,
-        "priceKes": 39861,
+        "title": "Loft in Downtown Nashville",
+        "headline": "Luxury Loft w/ River View - 1 block from Broadway",
+        "priceUsd": 4121,
+        "priceKes": 531609,
         "nights": "for 2 nights",
-        "rating": "4.82",
+        "rating": "4.99",
+        "reviewCount": 257,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-5-6.webp",
-        "href": "https://www.airbnb.com/rooms/1269560799107454439?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_d68936f9-8b66-4e95-a045-afa24af0411e_1269560799107454439_2&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+        "photos": [
+          "/sites/airbnb/listings/us-5-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/32603179?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_32603179_6&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
       },
       {
         "id": "us-5-7",
-        "title": "Drakes Creek Inn",
-        "priceUsd": 163,
-        "priceKes": 21027,
+        "title": "Guesthouse in East Nashville",
+        "headline": "Chic Haven: The Artisanal Carriage House",
+        "priceUsd": 696,
+        "priceKes": 89784,
         "nights": "for 2 nights",
-        "rating": "4.92",
+        "rating": "4.97",
+        "reviewCount": 187,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-5-7.webp",
-        "href": "https://www.airbnb.com/rooms/1813570484857271906?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_d68936f9-8b66-4e95-a045-afa24af0411e_1813570484857271906_3&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+        "photos": [
+          "/sites/airbnb/listings/us-5-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/900785696800135616?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_870aa36a-3e66-4982-b6db-6bbf41fc53e7_900785696800135616_0&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
       }
     ]
   },
@@ -611,91 +849,131 @@
     "listings": [
       {
         "id": "us-6-0",
-        "title": "The McCormick Scottsdale",
-        "priceUsd": 317,
-        "priceKes": 40893,
+        "title": "Townhouse in Scottsdale",
+        "headline": "Luxury Desert Retreat",
+        "priceUsd": 1340,
+        "priceKes": 172860,
         "nights": "for 2 nights",
-        "rating": "4.54",
-        "isGuestFavorite": false,
+        "rating": "4.97",
+        "reviewCount": 32,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-6-0.webp",
-        "href": "https://www.airbnb.com/rooms/1161532439925221567?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_eb007a2c-3c13-455c-a09a-4205c63439fa_0_1161532439925221567_0&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+        "photos": [
+          "/sites/airbnb/listings/us-6-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1285426283455195089?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1285426283455195089_0&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
       },
       {
         "id": "us-6-1",
-        "title": "Room in Tempe",
-        "priceUsd": 112,
-        "priceKes": 14448,
+        "title": "Home in Scottsdale",
+        "headline": "The Ranch House + Pool and Hot Tub in Scottsdale",
+        "priceUsd": 1682,
+        "priceKes": 216978,
         "nights": "for 2 nights",
-        "rating": "4.93",
+        "rating": "4.94",
+        "reviewCount": 17,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-6-1.webp",
-        "href": "https://www.airbnb.com/rooms/14757852?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_eb007a2c-3c13-455c-a09a-4205c63439fa_0_14757852_1&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+        "photos": [
+          "/sites/airbnb/listings/us-6-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1476227109200282942?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1476227109200282942_2&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
       },
       {
         "id": "us-6-2",
-        "title": "Condo in Scottsdale",
-        "priceUsd": 253,
-        "priceKes": 32637,
+        "title": "Home in Scottsdale",
+        "headline": "Heated Pool & Spa Retreat - 1 Mile To Old Town",
+        "priceUsd": 1606,
+        "priceKes": 207174,
         "nights": "for 2 nights",
-        "rating": "4.81",
-        "isGuestFavorite": false,
+        "rating": "5.0",
+        "reviewCount": 61,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-6-2.webp",
-        "href": "https://www.airbnb.com/rooms/709340852419054733?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_eb007a2c-3c13-455c-a09a-4205c63439fa_0_709340852419054733_2&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+        "photos": [
+          "/sites/airbnb/listings/us-6-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1380455752610211068?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1380455752610211068_3&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
       },
       {
         "id": "us-6-3",
-        "title": "Condo in Scottsdale",
-        "priceUsd": 363,
-        "priceKes": 46827,
+        "title": "Villa in Scottsdale",
+        "headline": "Desert Luxury @ The Rocks | Pool, Spa, Troon Golf",
+        "priceUsd": 1511,
+        "priceKes": 194919,
         "nights": "for 2 nights",
-        "rating": "4.99",
+        "rating": "4.96",
+        "reviewCount": 25,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-6-3.webp",
-        "href": "https://www.airbnb.com/rooms/760309084724739142?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_eb007a2c-3c13-455c-a09a-4205c63439fa_0_760309084724739142_3&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+        "photos": [
+          "/sites/airbnb/listings/us-6-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1350073319894598365?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1350073319894598365_5&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
       },
       {
         "id": "us-6-4",
-        "title": "Sonesta Suites Scottsdale Gainey Ranch",
-        "priceUsd": 559,
-        "priceKes": 72111,
+        "title": "Home in Scottsdale",
+        "headline": "HÓZHÓ | Pool with Swim-Up Bar, Hot Tub & Sauna",
+        "priceUsd": 3201,
+        "priceKes": 412929,
         "nights": "for 2 nights",
         "rating": "5.0",
+        "reviewCount": 7,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-6-4.webp",
-        "href": "https://www.airbnb.com/rooms/1688559213819495454?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_afbe5fd7-e8a7-4270-9f08-aedf48bc34ab_1688559213819495454_0&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+        "photos": [
+          "/sites/airbnb/listings/us-6-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1658312850576831262?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1658312850576831262_6&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
       },
       {
         "id": "us-6-5",
-        "title": "Sonesta Select Phoenix Camelback",
-        "priceUsd": 546,
-        "priceKes": 70434,
+        "title": "Home in Scottsdale",
+        "headline": "Scottsdale Stagecoach $2.5M Home Stunning Views",
+        "priceUsd": 1067,
+        "priceKes": 137643,
         "nights": "for 2 nights",
-        "rating": "4.6",
+        "rating": "4.82",
+        "reviewCount": 34,
         "isGuestFavorite": false,
         "image": "/sites/airbnb/listings/us-6-5.webp",
-        "href": "https://www.airbnb.com/rooms/1715464271860559371?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_afbe5fd7-e8a7-4270-9f08-aedf48bc34ab_1715464271860559371_1&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+        "photos": [
+          "/sites/airbnb/listings/us-6-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1567523535805116521?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1567523535805116521_8&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
       },
       {
         "id": "us-6-6",
-        "title": "University Inn Tempe",
-        "priceUsd": 256,
-        "priceKes": 33024,
+        "title": "Home in Scottsdale",
+        "headline": "Glam Designer House, Heated Pool, Walk to Old Town",
+        "priceUsd": 1004,
+        "priceKes": 129516,
         "nights": "for 2 nights",
-        "rating": "4.8",
-        "isGuestFavorite": false,
+        "rating": "4.97",
+        "reviewCount": 267,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-6-6.webp",
-        "href": "https://www.airbnb.com/rooms/1791591702549252756?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_afbe5fd7-e8a7-4270-9f08-aedf48bc34ab_1791591702549252756_2&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+        "photos": [
+          "/sites/airbnb/listings/us-6-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/577392866139540417?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_577392866139540417_9&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
       },
       {
         "id": "us-6-7",
-        "title": "Sonesta Simply Suites Phoenix Scottsdale",
-        "priceUsd": 271,
-        "priceKes": 34959,
+        "title": "Guest suite in Scottsdale",
+        "headline": "Serene & Secluded - Heart of the Sonoran Desert!",
+        "priceUsd": 611,
+        "priceKes": 78819,
         "nights": "for 2 nights",
-        "rating": "4.05",
-        "isGuestFavorite": false,
+        "rating": "4.94",
+        "reviewCount": 314,
+        "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-6-7.webp",
-        "href": "https://www.airbnb.com/rooms/1714750934100478337?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_afbe5fd7-e8a7-4270-9f08-aedf48bc34ab_1714750934100478337_3&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+        "photos": [
+          "/sites/airbnb/listings/us-6-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/5339710?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_5339710_10&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
       }
     ]
   },
@@ -711,91 +989,131 @@
     "listings": [
       {
         "id": "us-7-0",
-        "title": "Condo in Snowmass Village",
-        "priceUsd": 1228,
-        "priceKes": 158412,
-        "nights": "for 2 nights",
-        "rating": "4.92",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/us-7-0.webp",
-        "href": "https://www.airbnb.com/rooms/720342054013327081?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_720342054013327081_0&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
-      },
-      {
-        "id": "us-7-1",
-        "title": "Room in Aspen",
-        "priceUsd": 502,
-        "priceKes": 64758,
-        "nights": "for 2 nights",
-        "rating": "4.81",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/us-7-1.webp",
-        "href": "https://www.airbnb.com/rooms/12754033?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_12754033_1&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
-      },
-      {
-        "id": "us-7-2",
         "title": "Condo in Aspen",
+        "headline": "Aspen Stash Pad with Fireplace, Parking, W/D",
         "priceUsd": 1515,
         "priceKes": 195435,
         "nights": "for 2 nights",
         "rating": "4.91",
+        "reviewCount": 125,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-7-0.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-7-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/49888499?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_49888499_0&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
+      },
+      {
+        "id": "us-7-1",
+        "title": "Home in Aspen",
+        "headline": "Aspen downtown remodeled designer retreat",
+        "priceUsd": 7182,
+        "priceKes": 926478,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "reviewCount": 38,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-7-1.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-7-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1192959384012410631?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_1192959384012410631_1&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
+      },
+      {
+        "id": "us-7-2",
+        "title": "Condo in Snowmass Village",
+        "headline": "Ski-in/out Mountain Modern Base Village Condo",
+        "priceUsd": 1228,
+        "priceKes": 158412,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "reviewCount": 161,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-7-2.webp",
-        "href": "https://www.airbnb.com/rooms/49888499?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_49888499_2&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+        "photos": [
+          "/sites/airbnb/listings/us-7-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/720342054013327081?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_720342054013327081_2&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
       },
       {
         "id": "us-7-3",
-        "title": "Condo in Snowmass Village",
-        "priceUsd": 798,
-        "priceKes": 102942,
+        "title": "Condo in Aspen",
+        "headline": "Spacious & Chic Riverfront Oasis - 1 B/R",
+        "priceUsd": 1730,
+        "priceKes": 223170,
         "nights": "for 2 nights",
-        "rating": "4.87",
+        "rating": "4.95",
+        "reviewCount": 38,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-7-3.webp",
-        "href": "https://www.airbnb.com/rooms/40584255?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_40584255_3&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+        "photos": [
+          "/sites/airbnb/listings/us-7-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/604360297849360162?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_604360297849360162_3&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
       },
       {
         "id": "us-7-4",
-        "title": "Room in Carbondale",
-        "priceUsd": 296,
-        "priceKes": 38184,
+        "title": "Apartment in Aspen",
+        "headline": "Christiana Lodge 102A | Studio in Aspen w/ Hot Tub",
+        "priceUsd": 1142,
+        "priceKes": 147318,
         "nights": "for 2 nights",
-        "rating": "4.95",
+        "rating": "4.9",
+        "reviewCount": 10,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-7-4.webp",
-        "href": "https://www.airbnb.com/rooms/715286974471984843?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_715286974471984843_4&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+        "photos": [
+          "/sites/airbnb/listings/us-7-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/949902153562209182?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_949902153562209182_5&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
       },
       {
         "id": "us-7-5",
-        "title": "Condo in Snowmass Village",
-        "priceUsd": 863,
-        "priceKes": 111327,
+        "title": "Condo in Aspen",
+        "headline": "Five-Star Private Residence | Walk Everywhere",
+        "priceUsd": 3946,
+        "priceKes": 509034,
         "nights": "for 2 nights",
-        "rating": "4.96",
+        "rating": "5.0",
+        "reviewCount": 32,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-7-5.webp",
-        "href": "https://www.airbnb.com/rooms/46505050?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_46505050_5&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+        "photos": [
+          "/sites/airbnb/listings/us-7-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1318424045502202925?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_3f8ca736-813b-4091-87a8-c3c583a10185_1318424045502202925_0&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
       },
       {
         "id": "us-7-6",
-        "title": "Room in Carbondale",
-        "priceUsd": 340,
-        "priceKes": 43860,
+        "title": "Condo in Aspen",
+        "headline": "Luxurious 4BR in Aspen's Core w AC",
+        "priceUsd": 10908,
+        "priceKes": 1407132,
         "nights": "for 2 nights",
         "rating": "4.95",
+        "reviewCount": 19,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-7-6.webp",
-        "href": "https://www.airbnb.com/rooms/7305424?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_7305424_6&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+        "photos": [
+          "/sites/airbnb/listings/us-7-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1528739155039954712?check_in=2026-12-17&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_3f8ca736-813b-4091-87a8-c3c583a10185_1528739155039954712_1&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
       },
       {
         "id": "us-7-7",
-        "title": "Home in Leadville",
-        "priceUsd": 306,
-        "priceKes": 39474,
+        "title": "Condo in Aspen",
+        "headline": "Modern 2BR,1BA w AC in the Heart of Aspen!",
+        "priceUsd": 4810,
+        "priceKes": 620490,
         "nights": "for 2 nights",
         "rating": "5.0",
+        "reviewCount": 34,
         "isGuestFavorite": true,
         "image": "/sites/airbnb/listings/us-7-7.webp",
-        "href": "https://www.airbnb.com/rooms/1616139737520555319?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_1616139737520555319_7&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+        "photos": [
+          "/sites/airbnb/listings/us-7-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1441027606127911526?check_in=2026-12-17&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_3f8ca736-813b-4091-87a8-c3c583a10185_1441027606127911526_2&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
       }
     ]
   }
