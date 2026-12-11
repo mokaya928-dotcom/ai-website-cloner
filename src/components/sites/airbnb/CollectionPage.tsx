@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Map as MapIcon } from "lucide-react";
 import {
   AirbnbLogo,
   HamburgerIcon,
@@ -10,6 +10,7 @@ import {
   SearchIcon,
 } from "./icons";
 import { ListingCard } from "./ListingCard";
+import { AirbnbMap } from "./AirbnbMap";
 import { AirbnbFooter } from "./AirbnbFooter";
 import {
   AuthModal,
@@ -29,6 +30,8 @@ type SortKey = "recommended" | "guest-favorite" | "price-asc" | "price-desc" | "
 export function CollectionPage({ section }: CollectionPageProps) {
   const [currency, setCurrency] = useState<CurrencyOption>(CURRENCIES[0]);
   const [sort, setSort] = useState<SortKey>("recommended");
+  const [showMap, setShowMap] = useState(true);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [wishlistedIds, setWishlistedIds] = useState<Set<string>>(() => new Set());
   const [authOpen, setAuthOpen] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
@@ -157,20 +160,62 @@ export function CollectionPage({ section }: CollectionPageProps) {
                 {opt.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => setShowMap((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium transition-colors cursor-pointer ${
+                showMap
+                  ? "bg-[#FF385C] text-white"
+                  : "border border-[#DDDDDD] text-[#222222] hover:border-[#222222]"
+              }`}
+            >
+              <MapIcon className="w-3.5 h-3.5" />
+              <span>{showMap ? "Hide map" : "Show map"}</span>
+            </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 min-[744px]:grid-cols-3 min-[950px]:grid-cols-4 min-[1280px]:grid-cols-5 gap-x-5 gap-y-8">
-          {displayedListings.map((listing) => (
-            <ListingCard
-              key={listing.id}
-              listing={listing}
-              currency={currency}
-              isWishlisted={wishlistedIds.has(listing.id)}
-              onToggleWishlist={toggleWishlist}
-            />
-          ))}
-        </div>
+        {showMap ? (
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_44%] gap-6 items-start">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-7">
+              {displayedListings.map((listing) => (
+                <div
+                  key={listing.id}
+                  onMouseEnter={() => setHoveredId(listing.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                >
+                  <ListingCard
+                    listing={listing}
+                    currency={currency}
+                    isWishlisted={wishlistedIds.has(listing.id)}
+                    onToggleWishlist={toggleWishlist}
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="h-[400px] lg:h-[640px] lg:sticky lg:top-[104px] rounded-[16px] overflow-hidden border border-[#EBEBEB]">
+              <AirbnbMap
+                listings={displayedListings}
+                currency={currency}
+                hoveredId={hoveredId}
+                wishlistedIds={wishlistedIds}
+                onToggleWishlist={toggleWishlist}
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 min-[744px]:grid-cols-3 min-[950px]:grid-cols-4 min-[1280px]:grid-cols-5 gap-x-5 gap-y-8">
+            {displayedListings.map((listing) => (
+              <ListingCard
+                key={listing.id}
+                listing={listing}
+                currency={currency}
+                isWishlisted={wishlistedIds.has(listing.id)}
+                onToggleWishlist={toggleWishlist}
+              />
+            ))}
+          </div>
+        )}
       </main>
 
       <AirbnbFooter

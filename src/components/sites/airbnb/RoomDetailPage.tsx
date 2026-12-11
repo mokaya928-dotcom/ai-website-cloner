@@ -38,6 +38,7 @@ import {
   StarIcon,
 } from "./icons";
 import { ListingCard } from "./ListingCard";
+import { AirbnbMap } from "./AirbnbMap";
 import { AirbnbFooter } from "./AirbnbFooter";
 import {
   AuthModal,
@@ -836,8 +837,31 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
           </div>
         </section>
 
-        {/* LOCATION / NEARBY STAYS */}
-        <section id="location" className="py-10">
+        {/* LOCATION MAP + NEARBY STAYS */}
+        <section id="location" className="py-10 border-b border-[#EBEBEB]">
+          <h2 className="text-[22px] font-semibold text-[#222222] mb-1">
+            Where you&apos;ll be
+          </h2>
+          <p className="text-[15px] text-[#6A6A6A] mb-5">
+            {room.city}, {room.country}
+          </p>
+          <div className="w-full h-[360px] sm:h-[420px] rounded-[16px] overflow-hidden border border-[#EBEBEB]">
+            <AirbnbMap
+              listings={[room]}
+              currency={currency}
+              singleRoomPin={{
+                lat: room.lat ?? 34.0736,
+                lng: room.lng ?? -118.4004,
+                label: room.fullTitle,
+              }}
+            />
+          </div>
+          <p className="text-[13px] text-[#6A6A6A] mt-3">
+            Exact location provided after booking.
+          </p>
+        </section>
+
+        <section className="py-10">
           <div className="flex items-center justify-between mb-5">
             <h2 className="text-[22px] font-semibold text-[#222222]">
               More places to stay in {room.city}

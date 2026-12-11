@@ -25,6 +25,12 @@ export interface ListingItem {
   image: string;
   photos?: string[];
   href: string;
+  city?: string;
+  state?: string;
+  stateFull?: string;
+  region?: string;
+  lat?: number;
+  lng?: number;
 }
 
 export interface ListingSection {
@@ -32,7 +38,25 @@ export interface ListingSection {
   heading: string;
   href: string;
   categories: NavCategoryId[];
+  city?: string;
+  state?: string;
+  stateFull?: string;
+  region?: string;
+  lat?: number;
+  lng?: number;
   listings: ListingItem[];
+}
+
+export interface LocationSuggestion {
+  id: string;
+  name: string;
+  subtitle: string;
+  query: string;
+  kind: "city" | "state" | "region" | "neighborhood";
+  count: number;
+  lat: number;
+  lng: number;
+  icon: string;
 }
 
 export interface SuggestedDestination {

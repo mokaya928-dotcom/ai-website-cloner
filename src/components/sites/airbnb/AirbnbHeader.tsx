@@ -20,7 +20,7 @@ import {
   NAV_CATEGORIES,
   SUGGESTED_DESTINATIONS,
 } from "@/data/airbnb/catalog";
-import type { NavCategoryId } from "@/types/airbnb";
+import type { LocationSuggestion, NavCategoryId } from "@/types/airbnb";
 
 export interface GuestCounts {
   adults: number;
@@ -42,7 +42,7 @@ interface AirbnbHeaderProps {
   onSelectCategory: (cat: NavCategoryId) => void;
   search: SearchState;
   onUpdateSearch: (next: SearchState) => void;
-  onExecuteSearch: () => void;
+  onExecuteSearch: (override?: { query: string; lat?: number; lng?: number }) => void;
   onOpenAuth: () => void;
   onOpenCurrency: () => void;
   onOpenHost: () => void;
@@ -87,9 +87,41 @@ export function AirbnbHeader({
   const [menuOpen, setMenuOpen] = useState(false);
   const [showAppBanner, setShowAppBanner] = useState(true);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [locationResults, setLocationResults] = useState<LocationSuggestion[]>([]);
+  const [loadingLocations, setLoadingLocations] = useState(false);
+  const [highlightedIdx, setHighlightedIdx] = useState(-1);
 
   const searchRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  // Live backend USA location autocomplete (GET /api/locations?q=...)
+  useEffect(() => {
+    if (activePanel !== "where" && !mobileSearchOpen) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setLoadingLocations(true);
+      try {
+        const res = await fetch(
+          `/api/locations?q=${encodeURIComponent(search.destination.trim())}`,
+          { signal: controller.signal }
+        );
+        if (res.ok) {
+          const data = (await res.json()) as { suggestions: LocationSuggestion[] };
+          setLocationResults(data.suggestions);
+          setHighlightedIdx(-1);
+        }
+      } catch {
+        // ignore abort
+      } finally {
+        if (!controller.signal.aborted) setLoadingLocations(false);
+      }
+    }, 90);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [search.destination, activePanel, mobileSearchOpen]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -175,18 +207,28 @@ export function AirbnbHeader({
     onUpdateSearch({ ...search, guests: nextGuests });
   };
 
-  const filteredDestinations = SUGGESTED_DESTINATIONS.filter(
-    (d) =>
-      !search.destination.trim() ||
-      d.name.toLowerCase().includes(search.destination.toLowerCase()) ||
-      d.subtitle.toLowerCase().includes(search.destination.toLowerCase())
-  );
+  const fallbackDestinations: LocationSuggestion[] = SUGGESTED_DESTINATIONS.map((d) => ({
+    id: d.id,
+    name: d.name,
+    subtitle: d.subtitle,
+    query: d.query,
+    kind: "city",
+    count: 8,
+    lat: 39.8,
+    lng: -98.5,
+    icon: d.icon,
+  }));
 
-  const handleSearchSubmit = () => {
+  const autocompleteItems =
+    locationResults.length > 0 || search.destination.trim().length > 0
+      ? locationResults
+      : fallbackDestinations;
+
+  const handleSearchSubmit = (override?: { query: string; lat?: number; lng?: number }) => {
     setActivePanel(null);
     setForceExpanded(false);
     setMobileSearchOpen(false);
-    onExecuteSearch();
+    onExecuteSearch(override);
   };
 
   return (
@@ -463,18 +505,54 @@ export function AirbnbHeader({
                   >
                     Where
                   </label>
-                  <input
-                    id="airbnb-where-input"
-                    type="text"
-                    value={search.destination}
-                    onChange={(e) => {
-                      onUpdateSearch({ ...search, destination: e.target.value });
-                      setActivePanel("where");
-                    }}
-                    onFocus={() => setActivePanel("where")}
-                    placeholder="Search destinations"
-                    className="w-full bg-transparent text-[14px] leading-[18px] text-[#222222] placeholder:text-[#6A6A6A] focus:outline-none truncate"
-                  />
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      id="airbnb-where-input"
+                      type="text"
+                      autoComplete="off"
+                      value={search.destination}
+                      onChange={(e) => {
+                        onUpdateSearch({ ...search, destination: e.target.value });
+                        setActivePanel("where");
+                      }}
+                      onFocus={() => setActivePanel("where")}
+                      onKeyDown={(e) => {
+                        if (e.key === "ArrowDown") {
+                          e.preventDefault();
+                          setHighlightedIdx((i) =>
+                            Math.min(autocompleteItems.length - 1, i + 1)
+                          );
+                        } else if (e.key === "ArrowUp") {
+                          e.preventDefault();
+                          setHighlightedIdx((i) => Math.max(-1, i - 1));
+                        } else if (e.key === "Enter") {
+                          e.preventDefault();
+                          if (highlightedIdx >= 0 && autocompleteItems[highlightedIdx]) {
+                            const picked = autocompleteItems[highlightedIdx];
+                            onUpdateSearch({ ...search, destination: picked.query });
+                            handleSearchSubmit({ query: picked.query, lat: picked.lat, lng: picked.lng });
+                          } else {
+                            handleSearchSubmit({ query: search.destination });
+                          }
+                        }
+                      }}
+                      placeholder="Search US cities, states, neighborhoods"
+                      className="w-full bg-transparent text-[14px] leading-[18px] text-[#222222] placeholder:text-[#6A6A6A] focus:outline-none truncate"
+                    />
+                    {search.destination && activePanel === "where" && (
+                      <button
+                        type="button"
+                        aria-label="Clear destination"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onUpdateSearch({ ...search, destination: "" });
+                        }}
+                        className="w-5 h-5 rounded-full bg-[#EBEBEB] hover:bg-[#DDDDDD] flex items-center justify-center shrink-0 cursor-pointer"
+                      >
+                        <CloseIcon className="w-2.5 h-2.5 text-[#222222]" />
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 {!activePanel && <span className="h-8 w-[1px] bg-[#DDDDDD] shrink-0" />}
@@ -542,37 +620,58 @@ export function AirbnbHeader({
                 </div>
               </div>
 
-              {/* POPOVER: WHERE */}
+              {/* POPOVER: WHERE (Live USA Autocomplete) */}
               {activePanel === "where" && (
-                <div className="absolute left-0 top-[78px] w-[425px] max-h-[500px] overflow-y-auto bg-white rounded-[32px] shadow-[0_6px_28px_rgba(0,0,0,0.16),0_0_0_1px_rgba(0,0,0,0.04)] p-6 z-50">
-                  <div className="text-[12px] font-medium text-[#222222] px-2 mb-3">
-                    Suggested destinations
+                <div
+                  role="listbox"
+                  aria-label="USA location suggestions"
+                  className="absolute left-0 top-[78px] w-[440px] max-h-[500px] overflow-y-auto bg-white rounded-[32px] shadow-[0_6px_28px_rgba(0,0,0,0.16),0_0_0_1px_rgba(0,0,0,0.04)] p-6 z-50"
+                >
+                  <div className="flex items-center justify-between px-2 mb-3">
+                    <span className="text-[12px] font-medium text-[#222222]">
+                      {search.destination.trim()
+                        ? `Matching USA locations`
+                        : "Suggested USA destinations"}
+                    </span>
+                    {loadingLocations && (
+                      <span className="text-[11px] text-[#6A6A6A]">Searching...</span>
+                    )}
                   </div>
-                  <div className="flex flex-col gap-1">
-                    {filteredDestinations.map((dest) => (
-                      <button
-                        key={dest.id}
-                        type="button"
-                        onClick={() => {
-                          onUpdateSearch({ ...search, destination: dest.query || dest.name });
-                          setActivePanel("when");
-                        }}
-                        className="flex items-center gap-4 px-2 py-2 rounded-[12px] hover:bg-[#F7F7F7] text-left cursor-pointer transition-colors"
-                      >
-                        <div className="w-14 h-14 rounded-[12px] bg-[#F7F7F7] flex items-center justify-center shrink-0 overflow-hidden">
-                          <img src={dest.icon} alt="" className="w-12 h-12 object-contain" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-[14px] font-medium text-[#222222] truncate">
-                            {dest.name}
+                  {autocompleteItems.length === 0 ? (
+                    <div className="px-2 py-4 text-[14px] text-[#6A6A6A]">
+                      No exact US city match for &ldquo;{search.destination}&rdquo;. Press Enter to search all listings.
+                    </div>
+                  ) : (
+                    <div className="flex flex-col gap-1">
+                      {autocompleteItems.map((dest, idx) => (
+                        <button
+                          key={dest.id}
+                          type="button"
+                          role="option"
+                          aria-selected={idx === highlightedIdx}
+                          onClick={() => {
+                            onUpdateSearch({ ...search, destination: dest.query });
+                            handleSearchSubmit({ query: dest.query, lat: dest.lat, lng: dest.lng });
+                          }}
+                          className={`flex items-center gap-4 px-2 py-2 rounded-[12px] text-left cursor-pointer transition-colors ${
+                            idx === highlightedIdx ? "bg-[#F2F2F2]" : "hover:bg-[#F7F7F7]"
+                          }`}
+                        >
+                          <div className="w-12 h-12 rounded-[12px] bg-[#F7F7F7] flex items-center justify-center shrink-0 overflow-hidden">
+                            <img src={dest.icon} alt="" className="w-10 h-10 object-contain" />
                           </div>
-                          <div className="text-[14px] text-[#6A6A6A] truncate">
-                            {dest.subtitle}
+                          <div className="min-w-0 flex-1">
+                            <div className="text-[14px] font-medium text-[#222222] truncate">
+                              {dest.name}
+                            </div>
+                            <div className="text-[13px] text-[#6A6A6A] truncate">
+                              {dest.subtitle}
+                            </div>
                           </div>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -922,13 +1021,14 @@ export function AirbnbHeader({
                 />
               </div>
               <div className="mt-4 space-y-1">
-                {filteredDestinations.slice(0, 6).map((dest) => (
+                {autocompleteItems.slice(0, 7).map((dest) => (
                   <button
                     key={dest.id}
                     type="button"
-                    onClick={() =>
-                      onUpdateSearch({ ...search, destination: dest.query || dest.name })
-                    }
+                    onClick={() => {
+                      onUpdateSearch({ ...search, destination: dest.query });
+                      handleSearchSubmit({ query: dest.query, lat: dest.lat, lng: dest.lng });
+                    }}
                     className="w-full flex items-center gap-3.5 py-2 text-left"
                   >
                     <div className="w-11 h-11 rounded-[10px] bg-[#F7F7F7] flex items-center justify-center shrink-0">
@@ -961,7 +1061,7 @@ export function AirbnbHeader({
             </button>
             <button
               type="button"
-              onClick={handleSearchSubmit}
+              onClick={() => handleSearchSubmit()}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-[10px] bg-[#FF385C] text-white text-[15px] font-semibold"
             >
               <SearchIcon className="w-4 h-4" strokeWidth={4} />

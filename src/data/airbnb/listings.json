@@ -23,7 +23,13 @@
         "photos": [
           "/sites/airbnb/listings/us-0-0.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1759004460362606990?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_1759004460362606990_0&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
+        "href": "https://www.airbnb.com/rooms/1759004460362606990?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_1759004460362606990_0&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a",
+        "city": "Los Angeles",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 34.0736,
+        "lng": -118.386
       },
       {
         "id": "us-0-1",
@@ -39,7 +45,13 @@
         "photos": [
           "/sites/airbnb/listings/us-0-1.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1665418728997760012?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_1665418728997760012_1&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
+        "href": "https://www.airbnb.com/rooms/1665418728997760012?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_1665418728997760012_1&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a",
+        "city": "Los Angeles",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 34.08914,
+        "lng": -118.42075
       },
       {
         "id": "us-0-2",
@@ -55,7 +67,13 @@
         "photos": [
           "/sites/airbnb/listings/us-0-2.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/27929213?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_27929213_2&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
+        "href": "https://www.airbnb.com/rooms/27929213?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_27929213_2&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a",
+        "city": "Los Angeles",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 34.03973,
+        "lng": -118.39684
       },
       {
         "id": "us-0-3",
@@ -71,7 +89,13 @@
         "photos": [
           "/sites/airbnb/listings/us-0-3.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/21296775?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_21296775_3&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
+        "href": "https://www.airbnb.com/rooms/21296775?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_21296775_3&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a",
+        "city": "Los Angeles",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 34.1093,
+        "lng": -118.36753
       },
       {
         "id": "us-0-4",
@@ -87,7 +111,13 @@
         "photos": [
           "/sites/airbnb/listings/us-0-4.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1528450916945680390?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_1528450916945680390_4&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
+        "href": "https://www.airbnb.com/rooms/1528450916945680390?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_1528450916945680390_4&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a",
+        "city": "Los Angeles",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 34.07152,
+        "lng": -118.41458
       },
       {
         "id": "us-0-5",
@@ -103,7 +133,13 @@
         "photos": [
           "/sites/airbnb/listings/us-0-5.jpg"
         ],
-        "href": "https://www.airbnb.com/rooms/1334380777191411961?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_1334380777191411961_5&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
+        "href": "https://www.airbnb.com/rooms/1334380777191411961?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_0d603a60-7e1c-41cb-ab36-fe73de0a193e_0_1334380777191411961_5&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a",
+        "city": "Los Angeles",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 34.06124,
+        "lng": -118.37712
       },
       {
         "id": "us-0-6",
@@ -119,7 +155,13 @@
         "photos": [
           "/sites/airbnb/listings/us-0-6.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/862417519676079908?check_in=2026-12-19&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_69030497-2f87-4b2b-9661-604098ebf101_862417519676079908_0&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
+        "href": "https://www.airbnb.com/rooms/862417519676079908?check_in=2026-12-19&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_69030497-2f87-4b2b-9661-604098ebf101_862417519676079908_0&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a",
+        "city": "Los Angeles",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 34.10644,
+        "lng": -118.41096
       },
       {
         "id": "us-0-7",
@@ -135,9 +177,21 @@
         "photos": [
           "/sites/airbnb/listings/us-0-7.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/34419282?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_69030497-2f87-4b2b-9661-604098ebf101_34419282_1&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a"
+        "href": "https://www.airbnb.com/rooms/34419282?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_9e6135c2-27ab-4dc8-a02b-eae2cb8b996a_69030497-2f87-4b2b-9661-604098ebf101_34419282_1&previous_page_section_name=1000&federated_search_id=9e6135c2-27ab-4dc8-a02b-eae2cb8b996a",
+        "city": "Los Angeles",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 34.03368,
+        "lng": -118.42533
       }
-    ]
+    ],
+    "city": "Los Angeles",
+    "state": "CA",
+    "stateFull": "California",
+    "region": "West Coast",
+    "lat": 34.0736,
+    "lng": -118.4004
   },
   {
     "id": "stay-in-new-york",
@@ -163,7 +217,13 @@
         "photos": [
           "/sites/airbnb/listings/us-1-0.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1700214503482327282?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1700214503482327282_0&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
+        "href": "https://www.airbnb.com/rooms/1700214503482327282?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1700214503482327282_0&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86",
+        "city": "New York",
+        "state": "NY",
+        "stateFull": "New York",
+        "region": "Northeast",
+        "lat": 40.7425,
+        "lng": -73.9741
       },
       {
         "id": "us-1-1",
@@ -179,7 +239,13 @@
         "photos": [
           "/sites/airbnb/listings/us-1-1.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1700215229837198552?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1700215229837198552_1&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
+        "href": "https://www.airbnb.com/rooms/1700215229837198552?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1700215229837198552_1&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86",
+        "city": "New York",
+        "state": "NY",
+        "stateFull": "New York",
+        "region": "Northeast",
+        "lat": 40.75804,
+        "lng": -74.00885
       },
       {
         "id": "us-1-2",
@@ -195,7 +261,13 @@
         "photos": [
           "/sites/airbnb/listings/us-1-2.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/836143712015846264?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_836143712015846264_2&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
+        "href": "https://www.airbnb.com/rooms/836143712015846264?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_836143712015846264_2&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86",
+        "city": "New York",
+        "state": "NY",
+        "stateFull": "New York",
+        "region": "Northeast",
+        "lat": 40.70863,
+        "lng": -73.98494
       },
       {
         "id": "us-1-3",
@@ -211,7 +283,13 @@
         "photos": [
           "/sites/airbnb/listings/us-1-3.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1305094445506176270?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1305094445506176270_3&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
+        "href": "https://www.airbnb.com/rooms/1305094445506176270?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1305094445506176270_3&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86",
+        "city": "New York",
+        "state": "NY",
+        "stateFull": "New York",
+        "region": "Northeast",
+        "lat": 40.7782,
+        "lng": -73.95563
       },
       {
         "id": "us-1-4",
@@ -226,7 +304,13 @@
         "photos": [
           "/sites/airbnb/listings/us-1-4.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1818758723225596687?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1818758723225596687_4&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
+        "href": "https://www.airbnb.com/rooms/1818758723225596687?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1818758723225596687_4&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86",
+        "city": "New York",
+        "state": "NY",
+        "stateFull": "New York",
+        "region": "Northeast",
+        "lat": 40.74042,
+        "lng": -74.00268
       },
       {
         "id": "us-1-5",
@@ -241,7 +325,13 @@
         "photos": [
           "/sites/airbnb/listings/us-1-5.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1818730315721965542?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1818730315721965542_5&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
+        "href": "https://www.airbnb.com/rooms/1818730315721965542?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_b2e15202-12a5-4be8-9783-fa68522a0c77_0_1818730315721965542_5&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86",
+        "city": "New York",
+        "state": "NY",
+        "stateFull": "New York",
+        "region": "Northeast",
+        "lat": 40.73014,
+        "lng": -73.96522
       },
       {
         "id": "us-1-6",
@@ -257,7 +347,13 @@
         "photos": [
           "/sites/airbnb/listings/us-1-6.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1386611894099973399?check_in=2026-12-17&check_out=2026-12-19&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_76a3b8dc-20f2-4226-a60c-a7ec5d9fbee5_1386611894099973399_0&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
+        "href": "https://www.airbnb.com/rooms/1386611894099973399?check_in=2026-12-17&check_out=2026-12-19&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_76a3b8dc-20f2-4226-a60c-a7ec5d9fbee5_1386611894099973399_0&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86",
+        "city": "New York",
+        "state": "NY",
+        "stateFull": "New York",
+        "region": "Northeast",
+        "lat": 40.77534,
+        "lng": -73.99906
       },
       {
         "id": "us-1-7",
@@ -273,9 +369,21 @@
         "photos": [
           "/sites/airbnb/listings/us-1-7.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1348081441771732943?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_76a3b8dc-20f2-4226-a60c-a7ec5d9fbee5_1348081441771732943_1&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86"
+        "href": "https://www.airbnb.com/rooms/1348081441771732943?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_50bf5ffe-e415-4b96-a57c-98c669529d86_76a3b8dc-20f2-4226-a60c-a7ec5d9fbee5_1348081441771732943_1&previous_page_section_name=1000&federated_search_id=50bf5ffe-e415-4b96-a57c-98c669529d86",
+        "city": "New York",
+        "state": "NY",
+        "stateFull": "New York",
+        "region": "Northeast",
+        "lat": 40.70258,
+        "lng": -74.01343
       }
-    ]
+    ],
+    "city": "New York",
+    "state": "NY",
+    "stateFull": "New York",
+    "region": "Northeast",
+    "lat": 40.7425,
+    "lng": -73.9885
   },
   {
     "id": "homes-in-miami-beach",
@@ -301,7 +409,13 @@
         "photos": [
           "/sites/airbnb/listings/us-2-0.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/9505163?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_9505163_0&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
+        "href": "https://www.airbnb.com/rooms/9505163?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_9505163_0&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900",
+        "city": "Miami Beach",
+        "state": "FL",
+        "stateFull": "Florida",
+        "region": "Southeast",
+        "lat": 25.7907,
+        "lng": -80.1156
       },
       {
         "id": "us-2-1",
@@ -317,7 +431,13 @@
         "photos": [
           "/sites/airbnb/listings/us-2-1.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1117561283559279287?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_1117561283559279287_1&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
+        "href": "https://www.airbnb.com/rooms/1117561283559279287?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_1117561283559279287_1&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900",
+        "city": "Miami Beach",
+        "state": "FL",
+        "stateFull": "Florida",
+        "region": "Southeast",
+        "lat": 25.80624,
+        "lng": -80.15035
       },
       {
         "id": "us-2-2",
@@ -333,7 +453,13 @@
         "photos": [
           "/sites/airbnb/listings/us-2-2.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1562264622036892342?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_1562264622036892342_2&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
+        "href": "https://www.airbnb.com/rooms/1562264622036892342?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_1562264622036892342_2&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900",
+        "city": "Miami Beach",
+        "state": "FL",
+        "stateFull": "Florida",
+        "region": "Southeast",
+        "lat": 25.75683,
+        "lng": -80.12644
       },
       {
         "id": "us-2-3",
@@ -349,7 +475,13 @@
         "photos": [
           "/sites/airbnb/listings/us-2-3.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1498825439912904437?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_1498825439912904437_4&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
+        "href": "https://www.airbnb.com/rooms/1498825439912904437?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_1498825439912904437_4&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900",
+        "city": "Miami Beach",
+        "state": "FL",
+        "stateFull": "Florida",
+        "region": "Southeast",
+        "lat": 25.8264,
+        "lng": -80.09713
       },
       {
         "id": "us-2-4",
@@ -365,7 +497,13 @@
         "photos": [
           "/sites/airbnb/listings/us-2-4.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1222614390739797809?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_1222614390739797809_5&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
+        "href": "https://www.airbnb.com/rooms/1222614390739797809?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_bd35a108-12a4-4c8b-aa3b-d49b7d8be0da_0_1222614390739797809_5&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900",
+        "city": "Miami Beach",
+        "state": "FL",
+        "stateFull": "Florida",
+        "region": "Southeast",
+        "lat": 25.78862,
+        "lng": -80.14418
       },
       {
         "id": "us-2-5",
@@ -381,7 +519,13 @@
         "photos": [
           "/sites/airbnb/listings/us-2-5.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1747193699942537996?check_in=2026-12-17&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_e43c2850-0398-4a36-bf7f-466f5c15be3e_1747193699942537996_0&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
+        "href": "https://www.airbnb.com/rooms/1747193699942537996?check_in=2026-12-17&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_e43c2850-0398-4a36-bf7f-466f5c15be3e_1747193699942537996_0&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900",
+        "city": "Miami Beach",
+        "state": "FL",
+        "stateFull": "Florida",
+        "region": "Southeast",
+        "lat": 25.77834,
+        "lng": -80.10672
       },
       {
         "id": "us-2-6",
@@ -397,7 +541,13 @@
         "photos": [
           "/sites/airbnb/listings/us-2-6.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1077068108056389291?check_in=2026-12-17&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_e43c2850-0398-4a36-bf7f-466f5c15be3e_1077068108056389291_1&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
+        "href": "https://www.airbnb.com/rooms/1077068108056389291?check_in=2026-12-17&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_e43c2850-0398-4a36-bf7f-466f5c15be3e_1077068108056389291_1&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900",
+        "city": "Miami Beach",
+        "state": "FL",
+        "stateFull": "Florida",
+        "region": "Southeast",
+        "lat": 25.82354,
+        "lng": -80.14056
       },
       {
         "id": "us-2-7",
@@ -413,9 +563,21 @@
         "photos": [
           "/sites/airbnb/listings/us-2-7.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1055014039241972130?check_in=2026-12-19&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_e43c2850-0398-4a36-bf7f-466f5c15be3e_1055014039241972130_2&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900"
+        "href": "https://www.airbnb.com/rooms/1055014039241972130?check_in=2026-12-19&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_b0876ed0-b249-4ffc-af09-ee1f64f6a900_e43c2850-0398-4a36-bf7f-466f5c15be3e_1055014039241972130_2&previous_page_section_name=1000&federated_search_id=b0876ed0-b249-4ffc-af09-ee1f64f6a900",
+        "city": "Miami Beach",
+        "state": "FL",
+        "stateFull": "Florida",
+        "region": "Southeast",
+        "lat": 25.75078,
+        "lng": -80.15493
       }
-    ]
+    ],
+    "city": "Miami Beach",
+    "state": "FL",
+    "stateFull": "Florida",
+    "region": "Southeast",
+    "lat": 25.7907,
+    "lng": -80.13
   },
   {
     "id": "cabins-in-lake-tahoe",
@@ -441,7 +603,13 @@
         "photos": [
           "/sites/airbnb/listings/us-3-0.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/903198065527544567?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_903198065527544567_0&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
+        "href": "https://www.airbnb.com/rooms/903198065527544567?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_903198065527544567_0&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567",
+        "city": "Lake Tahoe",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "Mountain West",
+        "lat": 39.1677,
+        "lng": -120.1308
       },
       {
         "id": "us-3-1",
@@ -457,7 +625,13 @@
         "photos": [
           "/sites/airbnb/listings/us-3-1.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1204695692070314161?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_1204695692070314161_1&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
+        "href": "https://www.airbnb.com/rooms/1204695692070314161?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_1204695692070314161_1&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567",
+        "city": "Lake Tahoe",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "Mountain West",
+        "lat": 39.18324,
+        "lng": -120.16555
       },
       {
         "id": "us-3-2",
@@ -473,7 +647,13 @@
         "photos": [
           "/sites/airbnb/listings/us-3-2.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/768863569971690601?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_768863569971690601_2&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
+        "href": "https://www.airbnb.com/rooms/768863569971690601?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_768863569971690601_2&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567",
+        "city": "Lake Tahoe",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "Mountain West",
+        "lat": 39.13383,
+        "lng": -120.14164
       },
       {
         "id": "us-3-3",
@@ -489,7 +669,13 @@
         "photos": [
           "/sites/airbnb/listings/us-3-3.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/862288197217266535?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_862288197217266535_3&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
+        "href": "https://www.airbnb.com/rooms/862288197217266535?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_862288197217266535_3&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567",
+        "city": "Lake Tahoe",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "Mountain West",
+        "lat": 39.2034,
+        "lng": -120.11233
       },
       {
         "id": "us-3-4",
@@ -505,7 +691,13 @@
         "photos": [
           "/sites/airbnb/listings/us-3-4.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/28871532?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_28871532_4&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
+        "href": "https://www.airbnb.com/rooms/28871532?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_28871532_4&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567",
+        "city": "Lake Tahoe",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "Mountain West",
+        "lat": 39.16562,
+        "lng": -120.15938
       },
       {
         "id": "us-3-5",
@@ -521,7 +713,13 @@
         "photos": [
           "/sites/airbnb/listings/us-3-5.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/748651517360941371?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_748651517360941371_5&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
+        "href": "https://www.airbnb.com/rooms/748651517360941371?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_748651517360941371_5&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567",
+        "city": "Lake Tahoe",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "Mountain West",
+        "lat": 39.15534,
+        "lng": -120.12192
       },
       {
         "id": "us-3-6",
@@ -537,7 +735,13 @@
         "photos": [
           "/sites/airbnb/listings/us-3-6.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/201621?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_201621_6&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
+        "href": "https://www.airbnb.com/rooms/201621?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_201621_6&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567",
+        "city": "Lake Tahoe",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "Mountain West",
+        "lat": 39.20054,
+        "lng": -120.15576
       },
       {
         "id": "us-3-7",
@@ -553,9 +757,21 @@
         "photos": [
           "/sites/airbnb/listings/us-3-7.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/21385181?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_21385181_7&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567"
+        "href": "https://www.airbnb.com/rooms/21385181?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_369658f3-5348-4c35-93e5-5fc48b806567_54d5e05a-0b3a-438c-8681-c2f81b536534_0_21385181_7&previous_page_section_name=1000&federated_search_id=369658f3-5348-4c35-93e5-5fc48b806567",
+        "city": "Lake Tahoe",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "Mountain West",
+        "lat": 39.12778,
+        "lng": -120.17013
       }
-    ]
+    ],
+    "city": "Lake Tahoe",
+    "state": "CA",
+    "stateFull": "California",
+    "region": "Mountain West",
+    "lat": 39.1677,
+    "lng": -120.1452
   },
   {
     "id": "available-in-austin",
@@ -581,7 +797,13 @@
         "photos": [
           "/sites/airbnb/listings/us-4-0.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1237938440534298305?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_1237938440534298305_0&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
+        "href": "https://www.airbnb.com/rooms/1237938440534298305?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_1237938440534298305_0&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5",
+        "city": "Austin",
+        "state": "TX",
+        "stateFull": "Texas",
+        "region": "South",
+        "lat": 30.2672,
+        "lng": -97.7287
       },
       {
         "id": "us-4-1",
@@ -597,7 +819,13 @@
         "photos": [
           "/sites/airbnb/listings/us-4-1.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/916018436666385767?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_916018436666385767_1&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
+        "href": "https://www.airbnb.com/rooms/916018436666385767?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_916018436666385767_1&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5",
+        "city": "Austin",
+        "state": "TX",
+        "stateFull": "Texas",
+        "region": "South",
+        "lat": 30.28274,
+        "lng": -97.76345
       },
       {
         "id": "us-4-2",
@@ -613,7 +841,13 @@
         "photos": [
           "/sites/airbnb/listings/us-4-2.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1168748428456766427?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_1168748428456766427_3&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
+        "href": "https://www.airbnb.com/rooms/1168748428456766427?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_1168748428456766427_3&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5",
+        "city": "Austin",
+        "state": "TX",
+        "stateFull": "Texas",
+        "region": "South",
+        "lat": 30.23333,
+        "lng": -97.73954
       },
       {
         "id": "us-4-3",
@@ -629,7 +863,13 @@
         "photos": [
           "/sites/airbnb/listings/us-4-3.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/879233447196605697?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_879233447196605697_4&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
+        "href": "https://www.airbnb.com/rooms/879233447196605697?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_879233447196605697_4&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5",
+        "city": "Austin",
+        "state": "TX",
+        "stateFull": "Texas",
+        "region": "South",
+        "lat": 30.3029,
+        "lng": -97.71023
       },
       {
         "id": "us-4-4",
@@ -645,7 +885,13 @@
         "photos": [
           "/sites/airbnb/listings/us-4-4.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/854242463291230948?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_854242463291230948_5&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
+        "href": "https://www.airbnb.com/rooms/854242463291230948?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_854242463291230948_5&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5",
+        "city": "Austin",
+        "state": "TX",
+        "stateFull": "Texas",
+        "region": "South",
+        "lat": 30.26512,
+        "lng": -97.75728
       },
       {
         "id": "us-4-5",
@@ -661,7 +907,13 @@
         "photos": [
           "/sites/airbnb/listings/us-4-5.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/614470192862391103?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_614470192862391103_6&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
+        "href": "https://www.airbnb.com/rooms/614470192862391103?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_614470192862391103_6&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5",
+        "city": "Austin",
+        "state": "TX",
+        "stateFull": "Texas",
+        "region": "South",
+        "lat": 30.25484,
+        "lng": -97.71982
       },
       {
         "id": "us-4-6",
@@ -677,7 +929,13 @@
         "photos": [
           "/sites/airbnb/listings/us-4-6.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/564015109958627939?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_564015109958627939_7&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
+        "href": "https://www.airbnb.com/rooms/564015109958627939?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_564015109958627939_7&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5",
+        "city": "Austin",
+        "state": "TX",
+        "stateFull": "Texas",
+        "region": "South",
+        "lat": 30.30004,
+        "lng": -97.75366
       },
       {
         "id": "us-4-7",
@@ -693,9 +951,21 @@
         "photos": [
           "/sites/airbnb/listings/us-4-7.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1539227698927561562?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_1539227698927561562_8&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5"
+        "href": "https://www.airbnb.com/rooms/1539227698927561562?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_855816a6-27f1-44df-8082-089258fd17f5_61045443-0c1d-4c20-951b-f0fd9bce8ddb_0_1539227698927561562_8&previous_page_section_name=1000&federated_search_id=855816a6-27f1-44df-8082-089258fd17f5",
+        "city": "Austin",
+        "state": "TX",
+        "stateFull": "Texas",
+        "region": "South",
+        "lat": 30.22728,
+        "lng": -97.76803
       }
-    ]
+    ],
+    "city": "Austin",
+    "state": "TX",
+    "stateFull": "Texas",
+    "region": "South",
+    "lat": 30.2672,
+    "lng": -97.7431
   },
   {
     "id": "popular-homes-in-nashville",
@@ -721,7 +991,13 @@
         "photos": [
           "/sites/airbnb/listings/us-5-0.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1155640253403487472?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_1155640253403487472_0&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
+        "href": "https://www.airbnb.com/rooms/1155640253403487472?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_1155640253403487472_0&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2",
+        "city": "Nashville",
+        "state": "TN",
+        "stateFull": "Tennessee",
+        "region": "South",
+        "lat": 36.1627,
+        "lng": -86.7672
       },
       {
         "id": "us-5-1",
@@ -737,7 +1013,13 @@
         "photos": [
           "/sites/airbnb/listings/us-5-1.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/793717368928835558?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_793717368928835558_1&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
+        "href": "https://www.airbnb.com/rooms/793717368928835558?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_793717368928835558_1&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2",
+        "city": "Nashville",
+        "state": "TN",
+        "stateFull": "Tennessee",
+        "region": "South",
+        "lat": 36.17824,
+        "lng": -86.80195
       },
       {
         "id": "us-5-2",
@@ -753,7 +1035,13 @@
         "photos": [
           "/sites/airbnb/listings/us-5-2.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/602769257255657706?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_602769257255657706_2&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
+        "href": "https://www.airbnb.com/rooms/602769257255657706?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_602769257255657706_2&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2",
+        "city": "Nashville",
+        "state": "TN",
+        "stateFull": "Tennessee",
+        "region": "South",
+        "lat": 36.12883,
+        "lng": -86.77804
       },
       {
         "id": "us-5-3",
@@ -769,7 +1057,13 @@
         "photos": [
           "/sites/airbnb/listings/us-5-3.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/765270270881978376?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_765270270881978376_3&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
+        "href": "https://www.airbnb.com/rooms/765270270881978376?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_765270270881978376_3&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2",
+        "city": "Nashville",
+        "state": "TN",
+        "stateFull": "Tennessee",
+        "region": "South",
+        "lat": 36.1984,
+        "lng": -86.74873
       },
       {
         "id": "us-5-4",
@@ -785,7 +1079,13 @@
         "photos": [
           "/sites/airbnb/listings/us-5-4.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/52280444?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_52280444_4&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
+        "href": "https://www.airbnb.com/rooms/52280444?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_52280444_4&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2",
+        "city": "Nashville",
+        "state": "TN",
+        "stateFull": "Tennessee",
+        "region": "South",
+        "lat": 36.16062,
+        "lng": -86.79578
       },
       {
         "id": "us-5-5",
@@ -801,7 +1101,13 @@
         "photos": [
           "/sites/airbnb/listings/us-5-5.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1730479993606777425?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_1730479993606777425_5&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
+        "href": "https://www.airbnb.com/rooms/1730479993606777425?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_1730479993606777425_5&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2",
+        "city": "Nashville",
+        "state": "TN",
+        "stateFull": "Tennessee",
+        "region": "South",
+        "lat": 36.15034,
+        "lng": -86.75832
       },
       {
         "id": "us-5-6",
@@ -817,7 +1123,13 @@
         "photos": [
           "/sites/airbnb/listings/us-5-6.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/32603179?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_32603179_6&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
+        "href": "https://www.airbnb.com/rooms/32603179?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_4934a744-8579-413c-a841-3367539b2a42_0_32603179_6&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2",
+        "city": "Nashville",
+        "state": "TN",
+        "stateFull": "Tennessee",
+        "region": "South",
+        "lat": 36.19554,
+        "lng": -86.79216
       },
       {
         "id": "us-5-7",
@@ -833,9 +1145,21 @@
         "photos": [
           "/sites/airbnb/listings/us-5-7.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/900785696800135616?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_870aa36a-3e66-4982-b6db-6bbf41fc53e7_900785696800135616_0&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2"
+        "href": "https://www.airbnb.com/rooms/900785696800135616?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_4e3ae853-61d8-48d1-a2fd-6788705087c2_870aa36a-3e66-4982-b6db-6bbf41fc53e7_900785696800135616_0&previous_page_section_name=1000&federated_search_id=4e3ae853-61d8-48d1-a2fd-6788705087c2",
+        "city": "Nashville",
+        "state": "TN",
+        "stateFull": "Tennessee",
+        "region": "South",
+        "lat": 36.12278,
+        "lng": -86.80653
       }
-    ]
+    ],
+    "city": "Nashville",
+    "state": "TN",
+    "stateFull": "Tennessee",
+    "region": "South",
+    "lat": 36.1627,
+    "lng": -86.7816
   },
   {
     "id": "stay-in-scottsdale",
@@ -861,7 +1185,13 @@
         "photos": [
           "/sites/airbnb/listings/us-6-0.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1285426283455195089?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1285426283455195089_0&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
+        "href": "https://www.airbnb.com/rooms/1285426283455195089?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1285426283455195089_0&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6",
+        "city": "Scottsdale",
+        "state": "AZ",
+        "stateFull": "Arizona",
+        "region": "Southwest",
+        "lat": 33.4942,
+        "lng": -111.9117
       },
       {
         "id": "us-6-1",
@@ -877,7 +1207,13 @@
         "photos": [
           "/sites/airbnb/listings/us-6-1.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1476227109200282942?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1476227109200282942_2&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
+        "href": "https://www.airbnb.com/rooms/1476227109200282942?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1476227109200282942_2&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6",
+        "city": "Scottsdale",
+        "state": "AZ",
+        "stateFull": "Arizona",
+        "region": "Southwest",
+        "lat": 33.50974,
+        "lng": -111.94645
       },
       {
         "id": "us-6-2",
@@ -893,7 +1229,13 @@
         "photos": [
           "/sites/airbnb/listings/us-6-2.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1380455752610211068?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1380455752610211068_3&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
+        "href": "https://www.airbnb.com/rooms/1380455752610211068?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1380455752610211068_3&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6",
+        "city": "Scottsdale",
+        "state": "AZ",
+        "stateFull": "Arizona",
+        "region": "Southwest",
+        "lat": 33.46033,
+        "lng": -111.92254
       },
       {
         "id": "us-6-3",
@@ -909,7 +1251,13 @@
         "photos": [
           "/sites/airbnb/listings/us-6-3.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1350073319894598365?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1350073319894598365_5&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
+        "href": "https://www.airbnb.com/rooms/1350073319894598365?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1350073319894598365_5&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6",
+        "city": "Scottsdale",
+        "state": "AZ",
+        "stateFull": "Arizona",
+        "region": "Southwest",
+        "lat": 33.5299,
+        "lng": -111.89323
       },
       {
         "id": "us-6-4",
@@ -925,7 +1273,13 @@
         "photos": [
           "/sites/airbnb/listings/us-6-4.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1658312850576831262?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1658312850576831262_6&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
+        "href": "https://www.airbnb.com/rooms/1658312850576831262?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1658312850576831262_6&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6",
+        "city": "Scottsdale",
+        "state": "AZ",
+        "stateFull": "Arizona",
+        "region": "Southwest",
+        "lat": 33.49212,
+        "lng": -111.94028
       },
       {
         "id": "us-6-5",
@@ -941,7 +1295,13 @@
         "photos": [
           "/sites/airbnb/listings/us-6-5.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1567523535805116521?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1567523535805116521_8&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
+        "href": "https://www.airbnb.com/rooms/1567523535805116521?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_1567523535805116521_8&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6",
+        "city": "Scottsdale",
+        "state": "AZ",
+        "stateFull": "Arizona",
+        "region": "Southwest",
+        "lat": 33.48184,
+        "lng": -111.90282
       },
       {
         "id": "us-6-6",
@@ -957,7 +1317,13 @@
         "photos": [
           "/sites/airbnb/listings/us-6-6.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/577392866139540417?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_577392866139540417_9&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
+        "href": "https://www.airbnb.com/rooms/577392866139540417?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_577392866139540417_9&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6",
+        "city": "Scottsdale",
+        "state": "AZ",
+        "stateFull": "Arizona",
+        "region": "Southwest",
+        "lat": 33.52704,
+        "lng": -111.93666
       },
       {
         "id": "us-6-7",
@@ -973,9 +1339,21 @@
         "photos": [
           "/sites/airbnb/listings/us-6-7.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/5339710?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_5339710_10&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6"
+        "href": "https://www.airbnb.com/rooms/5339710?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_8a580b9e-263d-4d23-bdb5-deaf598aa4e6_a3769fae-44ba-493e-ac8b-d81149f25de9_0_5339710_10&previous_page_section_name=1000&federated_search_id=8a580b9e-263d-4d23-bdb5-deaf598aa4e6",
+        "city": "Scottsdale",
+        "state": "AZ",
+        "stateFull": "Arizona",
+        "region": "Southwest",
+        "lat": 33.45428,
+        "lng": -111.95103
       }
-    ]
+    ],
+    "city": "Scottsdale",
+    "state": "AZ",
+    "stateFull": "Arizona",
+    "region": "Southwest",
+    "lat": 33.4942,
+    "lng": -111.9261
   },
   {
     "id": "weekend-getaways-in-aspen",
@@ -1001,7 +1379,13 @@
         "photos": [
           "/sites/airbnb/listings/us-7-0.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/49888499?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_49888499_0&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
+        "href": "https://www.airbnb.com/rooms/49888499?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_49888499_0&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab",
+        "city": "Aspen",
+        "state": "CO",
+        "stateFull": "Colorado",
+        "region": "Mountain West",
+        "lat": 39.1911,
+        "lng": -106.8031
       },
       {
         "id": "us-7-1",
@@ -1017,7 +1401,13 @@
         "photos": [
           "/sites/airbnb/listings/us-7-1.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1192959384012410631?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_1192959384012410631_1&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
+        "href": "https://www.airbnb.com/rooms/1192959384012410631?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_1192959384012410631_1&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab",
+        "city": "Aspen",
+        "state": "CO",
+        "stateFull": "Colorado",
+        "region": "Mountain West",
+        "lat": 39.20664,
+        "lng": -106.83785
       },
       {
         "id": "us-7-2",
@@ -1033,7 +1423,13 @@
         "photos": [
           "/sites/airbnb/listings/us-7-2.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/720342054013327081?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_720342054013327081_2&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
+        "href": "https://www.airbnb.com/rooms/720342054013327081?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_720342054013327081_2&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab",
+        "city": "Aspen",
+        "state": "CO",
+        "stateFull": "Colorado",
+        "region": "Mountain West",
+        "lat": 39.15723,
+        "lng": -106.81394
       },
       {
         "id": "us-7-3",
@@ -1049,7 +1445,13 @@
         "photos": [
           "/sites/airbnb/listings/us-7-3.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/604360297849360162?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_604360297849360162_3&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
+        "href": "https://www.airbnb.com/rooms/604360297849360162?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_604360297849360162_3&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab",
+        "city": "Aspen",
+        "state": "CO",
+        "stateFull": "Colorado",
+        "region": "Mountain West",
+        "lat": 39.2268,
+        "lng": -106.78463
       },
       {
         "id": "us-7-4",
@@ -1065,7 +1467,13 @@
         "photos": [
           "/sites/airbnb/listings/us-7-4.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/949902153562209182?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_949902153562209182_5&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
+        "href": "https://www.airbnb.com/rooms/949902153562209182?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_1054042d-2e12-4a78-a68d-2c7ffc5b4015_0_949902153562209182_5&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab",
+        "city": "Aspen",
+        "state": "CO",
+        "stateFull": "Colorado",
+        "region": "Mountain West",
+        "lat": 39.18902,
+        "lng": -106.83168
       },
       {
         "id": "us-7-5",
@@ -1081,7 +1489,13 @@
         "photos": [
           "/sites/airbnb/listings/us-7-5.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1318424045502202925?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_3f8ca736-813b-4091-87a8-c3c583a10185_1318424045502202925_0&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
+        "href": "https://www.airbnb.com/rooms/1318424045502202925?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_3f8ca736-813b-4091-87a8-c3c583a10185_1318424045502202925_0&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab",
+        "city": "Aspen",
+        "state": "CO",
+        "stateFull": "Colorado",
+        "region": "Mountain West",
+        "lat": 39.17874,
+        "lng": -106.79422
       },
       {
         "id": "us-7-6",
@@ -1097,7 +1511,13 @@
         "photos": [
           "/sites/airbnb/listings/us-7-6.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1528739155039954712?check_in=2026-12-17&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_3f8ca736-813b-4091-87a8-c3c583a10185_1528739155039954712_1&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
+        "href": "https://www.airbnb.com/rooms/1528739155039954712?check_in=2026-12-17&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_3f8ca736-813b-4091-87a8-c3c583a10185_1528739155039954712_1&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab",
+        "city": "Aspen",
+        "state": "CO",
+        "stateFull": "Colorado",
+        "region": "Mountain West",
+        "lat": 39.22394,
+        "lng": -106.82806
       },
       {
         "id": "us-7-7",
@@ -1113,7 +1533,1571 @@
         "photos": [
           "/sites/airbnb/listings/us-7-7.webp"
         ],
-        "href": "https://www.airbnb.com/rooms/1441027606127911526?check_in=2026-12-17&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_3f8ca736-813b-4091-87a8-c3c583a10185_1441027606127911526_2&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab"
+        "href": "https://www.airbnb.com/rooms/1441027606127911526?check_in=2026-12-17&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_c9105c1e-d333-430f-8de7-c53440fbc7ab_3f8ca736-813b-4091-87a8-c3c583a10185_1441027606127911526_2&previous_page_section_name=1000&federated_search_id=c9105c1e-d333-430f-8de7-c53440fbc7ab",
+        "city": "Aspen",
+        "state": "CO",
+        "stateFull": "Colorado",
+        "region": "Mountain West",
+        "lat": 39.15118,
+        "lng": -106.84243
+      }
+    ],
+    "city": "Aspen",
+    "state": "CO",
+    "stateFull": "Colorado",
+    "region": "Mountain West",
+    "lat": 39.1911,
+    "lng": -106.8175
+  },
+  {
+    "id": "popular-homes-in-san-francisco",
+    "heading": "Popular homes in San Francisco",
+    "href": "https://www.airbnb.com/s/San-Francisco--CA/homes",
+    "categories": [
+      "all",
+      "homes",
+      "services"
+    ],
+    "city": "San Francisco",
+    "state": "CA",
+    "stateFull": "California",
+    "region": "West Coast",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "listings": [
+      {
+        "id": "us-8-0",
+        "title": "Guesthouse in San Francisco",
+        "headline": "Panoramic Views & Rare Parking in Central SF",
+        "priceUsd": 1783,
+        "priceKes": 230007,
+        "nights": "for 2 nights",
+        "rating": "4.99",
+        "reviewCount": 138,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-8-0.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-8-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1134874131552002854?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_41f833dd-a5a8-4875-9a90-c414472dcbf9_795cf5cc-5e77-4eb0-9f07-e90e706c87fc_0_1134874131552002854_0&previous_page_section_name=1000&federated_search_id=41f833dd-a5a8-4875-9a90-c414472dcbf9",
+        "city": "San Francisco",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 37.7749,
+        "lng": -122.405
+      },
+      {
+        "id": "us-8-1",
+        "title": "Home in San Francisco",
+        "headline": "House Of Light",
+        "priceUsd": 2267,
+        "priceKes": 292443,
+        "nights": "for 2 nights",
+        "rating": "4.93",
+        "reviewCount": 57,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-8-1.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-8-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1208247330027683909?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_41f833dd-a5a8-4875-9a90-c414472dcbf9_795cf5cc-5e77-4eb0-9f07-e90e706c87fc_0_1208247330027683909_1&previous_page_section_name=1000&federated_search_id=41f833dd-a5a8-4875-9a90-c414472dcbf9",
+        "city": "San Francisco",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 37.79044,
+        "lng": -122.43975
+      },
+      {
+        "id": "us-8-2",
+        "title": "Guest suite in Marina",
+        "headline": "•:• Marina Star SF • 2 BR/2 BA Modern Flat •:•",
+        "priceUsd": 1670,
+        "priceKes": 215430,
+        "nights": "for 2 nights",
+        "rating": "4.99",
+        "reviewCount": 87,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-8-2.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-8-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1242876254665723636?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_41f833dd-a5a8-4875-9a90-c414472dcbf9_795cf5cc-5e77-4eb0-9f07-e90e706c87fc_0_1242876254665723636_2&previous_page_section_name=1000&federated_search_id=41f833dd-a5a8-4875-9a90-c414472dcbf9",
+        "city": "San Francisco",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 37.74103,
+        "lng": -122.41584
+      },
+      {
+        "id": "us-8-3",
+        "title": "Apartment in San Francisco",
+        "headline": "King Bed Studio w/ Full Kitchen in Lower Haight",
+        "priceUsd": 670,
+        "priceKes": 86430,
+        "nights": "for 2 nights",
+        "rating": "4.89",
+        "reviewCount": 234,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-8-3.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-8-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/681252657413248712?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_41f833dd-a5a8-4875-9a90-c414472dcbf9_795cf5cc-5e77-4eb0-9f07-e90e706c87fc_0_681252657413248712_3&previous_page_section_name=1000&federated_search_id=41f833dd-a5a8-4875-9a90-c414472dcbf9",
+        "city": "San Francisco",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 37.8106,
+        "lng": -122.38653
+      },
+      {
+        "id": "us-8-4",
+        "title": "Condo in San Francisco",
+        "headline": "Penthouse Loft Modern & Bright 1,150 SQ FT+parking",
+        "priceUsd": 1550,
+        "priceKes": 199950,
+        "nights": "for 2 nights",
+        "rating": "4.96",
+        "reviewCount": 54,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-8-4.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-8-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1390732541579657460?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_41f833dd-a5a8-4875-9a90-c414472dcbf9_795cf5cc-5e77-4eb0-9f07-e90e706c87fc_0_1390732541579657460_4&previous_page_section_name=1000&federated_search_id=41f833dd-a5a8-4875-9a90-c414472dcbf9",
+        "city": "San Francisco",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 37.77282,
+        "lng": -122.43358
+      },
+      {
+        "id": "us-8-5",
+        "title": "Apartment in San Francisco",
+        "headline": "Top-Rated Spotless Studio:Safe-Walkable-Convenient",
+        "priceUsd": 538,
+        "priceKes": 69402,
+        "nights": "for 2 nights",
+        "rating": "4.97",
+        "reviewCount": 498,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-8-5.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-8-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1421671?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_41f833dd-a5a8-4875-9a90-c414472dcbf9_795cf5cc-5e77-4eb0-9f07-e90e706c87fc_0_1421671_5&previous_page_section_name=1000&federated_search_id=41f833dd-a5a8-4875-9a90-c414472dcbf9",
+        "city": "San Francisco",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 37.76254,
+        "lng": -122.39612
+      },
+      {
+        "id": "us-8-6",
+        "title": "Condo in San Francisco",
+        "headline": "Clean, Private and Safe San Francisco Apartment",
+        "priceUsd": 858,
+        "priceKes": 110682,
+        "nights": "for 2 nights",
+        "rating": "4.95",
+        "reviewCount": 370,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-8-6.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-8-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/34932707?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_41f833dd-a5a8-4875-9a90-c414472dcbf9_795cf5cc-5e77-4eb0-9f07-e90e706c87fc_0_34932707_6&previous_page_section_name=1000&federated_search_id=41f833dd-a5a8-4875-9a90-c414472dcbf9",
+        "city": "San Francisco",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 37.80774,
+        "lng": -122.42996
+      },
+      {
+        "id": "us-8-7",
+        "title": "Guest suite in Castro",
+        "headline": "Upscale work-friendly apt walkable to Market St",
+        "priceUsd": 866,
+        "priceKes": 111714,
+        "nights": "for 2 nights",
+        "rating": "4.98",
+        "reviewCount": 178,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-8-7.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-8-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/663047756982570616?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_41f833dd-a5a8-4875-9a90-c414472dcbf9_795cf5cc-5e77-4eb0-9f07-e90e706c87fc_0_663047756982570616_7&previous_page_section_name=1000&federated_search_id=41f833dd-a5a8-4875-9a90-c414472dcbf9",
+        "city": "San Francisco",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 37.73498,
+        "lng": -122.44433
+      }
+    ]
+  },
+  {
+    "id": "stay-in-seattle",
+    "heading": "Stay in Seattle",
+    "href": "https://www.airbnb.com/s/Seattle--WA/homes",
+    "categories": [
+      "all",
+      "homes",
+      "hotels"
+    ],
+    "city": "Seattle",
+    "state": "WA",
+    "stateFull": "Washington",
+    "region": "Pacific Northwest",
+    "lat": 47.6062,
+    "lng": -122.3321,
+    "listings": [
+      {
+        "id": "us-9-0",
+        "title": "Bungalow in Queen Anne",
+        "headline": "Huge Views! Queen Anne+ Cozy City Cottage+Walkable",
+        "priceUsd": 810,
+        "priceKes": 104490,
+        "nights": "for 2 nights",
+        "rating": "4.99",
+        "reviewCount": 279,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-9-0.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-9-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/634189538914147215?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_578d2143-bd60-418e-9477-96d399adb4c2_ca18841f-a0b5-40c0-b051-2288579044aa_0_634189538914147215_0&previous_page_section_name=1000&federated_search_id=578d2143-bd60-418e-9477-96d399adb4c2",
+        "city": "Seattle",
+        "state": "WA",
+        "stateFull": "Washington",
+        "region": "Pacific Northwest",
+        "lat": 47.6062,
+        "lng": -122.3177
+      },
+      {
+        "id": "us-9-1",
+        "title": "Villa in Green Lake",
+        "headline": "Lake front at Green Lake",
+        "priceUsd": 1520,
+        "priceKes": 196080,
+        "nights": "for 2 nights",
+        "rating": "4.97",
+        "reviewCount": 94,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-9-1.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-9-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/983281136424889193?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_578d2143-bd60-418e-9477-96d399adb4c2_ca18841f-a0b5-40c0-b051-2288579044aa_0_983281136424889193_1&previous_page_section_name=1000&federated_search_id=578d2143-bd60-418e-9477-96d399adb4c2",
+        "city": "Seattle",
+        "state": "WA",
+        "stateFull": "Washington",
+        "region": "Pacific Northwest",
+        "lat": 47.62174,
+        "lng": -122.35245
+      },
+      {
+        "id": "us-9-2",
+        "title": "Townhouse in Queen Anne",
+        "headline": "Space Needle Views & Rooftop Firepit + Parking",
+        "priceUsd": 775,
+        "priceKes": 99975,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 28,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-9-2.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-9-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1576672944527682658?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_578d2143-bd60-418e-9477-96d399adb4c2_ca18841f-a0b5-40c0-b051-2288579044aa_0_1576672944527682658_2&previous_page_section_name=1000&federated_search_id=578d2143-bd60-418e-9477-96d399adb4c2",
+        "city": "Seattle",
+        "state": "WA",
+        "stateFull": "Washington",
+        "region": "Pacific Northwest",
+        "lat": 47.57233,
+        "lng": -122.32854
+      },
+      {
+        "id": "us-9-3",
+        "title": "Castle in Queen Anne",
+        "headline": "Queen Anne Castle 1BR- Sweeping City & Sound Views",
+        "priceUsd": 539,
+        "priceKes": 69531,
+        "nights": "for 2 nights",
+        "rating": "4.99",
+        "reviewCount": 542,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-9-3.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-9-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/25551802?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_578d2143-bd60-418e-9477-96d399adb4c2_ca18841f-a0b5-40c0-b051-2288579044aa_0_25551802_3&previous_page_section_name=1000&federated_search_id=578d2143-bd60-418e-9477-96d399adb4c2",
+        "city": "Seattle",
+        "state": "WA",
+        "stateFull": "Washington",
+        "region": "Pacific Northwest",
+        "lat": 47.6419,
+        "lng": -122.29923
+      },
+      {
+        "id": "us-9-4",
+        "title": "Home in West Seattle",
+        "headline": "Alki Beach House | 180° Ocean & Mountain View’s",
+        "priceUsd": 777,
+        "priceKes": 100233,
+        "nights": "for 2 nights",
+        "rating": "4.97",
+        "reviewCount": 175,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-9-4.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-9-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/8373832?check_in=2026-12-19&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_578d2143-bd60-418e-9477-96d399adb4c2_476bbf4c-6b02-4cfe-b446-3fccc9178fd7_8373832_0&previous_page_section_name=1000&federated_search_id=578d2143-bd60-418e-9477-96d399adb4c2",
+        "city": "Seattle",
+        "state": "WA",
+        "stateFull": "Washington",
+        "region": "Pacific Northwest",
+        "lat": 47.60412,
+        "lng": -122.34628
+      },
+      {
+        "id": "us-9-5",
+        "title": "Guesthouse in Seattle",
+        "headline": "Hillside, Leschi - Modern & Private Guest Suite",
+        "priceUsd": 715,
+        "priceKes": 92235,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 65,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-9-5.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-9-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/834877676446586880?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_578d2143-bd60-418e-9477-96d399adb4c2_476bbf4c-6b02-4cfe-b446-3fccc9178fd7_834877676446586880_1&previous_page_section_name=1000&federated_search_id=578d2143-bd60-418e-9477-96d399adb4c2",
+        "city": "Seattle",
+        "state": "WA",
+        "stateFull": "Washington",
+        "region": "Pacific Northwest",
+        "lat": 47.59384,
+        "lng": -122.30882
+      },
+      {
+        "id": "us-9-6",
+        "title": "Home in Seattle",
+        "headline": "Luxurious Estate Home with Gym, Sauna & City Views",
+        "priceUsd": 1808,
+        "priceKes": 233232,
+        "nights": "for 2 nights",
+        "rating": "4.91",
+        "reviewCount": 54,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-9-6.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-9-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1217423249781434846?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_578d2143-bd60-418e-9477-96d399adb4c2_476bbf4c-6b02-4cfe-b446-3fccc9178fd7_1217423249781434846_2&previous_page_section_name=1000&federated_search_id=578d2143-bd60-418e-9477-96d399adb4c2",
+        "city": "Seattle",
+        "state": "WA",
+        "stateFull": "Washington",
+        "region": "Pacific Northwest",
+        "lat": 47.63904,
+        "lng": -122.34266
+      },
+      {
+        "id": "us-9-7",
+        "title": "Townhouse in Queen Anne",
+        "headline": "Upscale Seattle Escape | Stunning View | Parking",
+        "priceUsd": 1025,
+        "priceKes": 132225,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 145,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-9-7.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-9-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1277875408969009312?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_578d2143-bd60-418e-9477-96d399adb4c2_476bbf4c-6b02-4cfe-b446-3fccc9178fd7_1277875408969009312_3&previous_page_section_name=1000&federated_search_id=578d2143-bd60-418e-9477-96d399adb4c2",
+        "city": "Seattle",
+        "state": "WA",
+        "stateFull": "Washington",
+        "region": "Pacific Northwest",
+        "lat": 47.56628,
+        "lng": -122.35703
+      }
+    ]
+  },
+  {
+    "id": "popular-homes-in-chicago",
+    "heading": "Popular homes in Chicago",
+    "href": "https://www.airbnb.com/s/Chicago--IL/homes",
+    "categories": [
+      "all",
+      "homes",
+      "hotels"
+    ],
+    "city": "Chicago",
+    "state": "IL",
+    "stateFull": "Illinois",
+    "region": "Midwest",
+    "lat": 41.8781,
+    "lng": -87.6298,
+    "listings": [
+      {
+        "id": "us-10-0",
+        "title": "Apartment in West Loop",
+        "headline": "Fulton Walk Balcony · West Loop 2BR Sleeps 5",
+        "priceUsd": 855,
+        "priceKes": 110295,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 3,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-10-0.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-10-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1779792194515376766?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4_fb178793-1c69-4850-aff1-2f5cb121e743_0_1779792194515376766_0&previous_page_section_name=1000&federated_search_id=2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4",
+        "city": "Chicago",
+        "state": "IL",
+        "stateFull": "Illinois",
+        "region": "Midwest",
+        "lat": 41.8781,
+        "lng": -87.6154
+      },
+      {
+        "id": "us-10-1",
+        "title": "Apartment in Downtown Chicago",
+        "headline": "Kasa | Views from your Private Balcony | Chicago",
+        "priceUsd": 408,
+        "priceKes": 52632,
+        "nights": "for 2 nights",
+        "rating": "4.8",
+        "reviewCount": 1148,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-10-1.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-10-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1313843065451003891?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4_fb178793-1c69-4850-aff1-2f5cb121e743_0_1313843065451003891_1&previous_page_section_name=1000&federated_search_id=2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4",
+        "city": "Chicago",
+        "state": "IL",
+        "stateFull": "Illinois",
+        "region": "Midwest",
+        "lat": 41.89364,
+        "lng": -87.65015
+      },
+      {
+        "id": "us-10-2",
+        "title": "Apartment in West Loop",
+        "headline": "Fulton House #1 (2bd/ 1ba)",
+        "priceUsd": 1279,
+        "priceKes": 164991,
+        "nights": "for 2 nights",
+        "rating": "4.93",
+        "reviewCount": 130,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-10-2.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-10-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/736954705853246580?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4_fb178793-1c69-4850-aff1-2f5cb121e743_0_736954705853246580_2&previous_page_section_name=1000&federated_search_id=2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4",
+        "city": "Chicago",
+        "state": "IL",
+        "stateFull": "Illinois",
+        "region": "Midwest",
+        "lat": 41.84423,
+        "lng": -87.62624
+      },
+      {
+        "id": "us-10-3",
+        "title": "Apartment in The Loop",
+        "headline": "49th Fl Luxury Retreat + Stunning Lake Views",
+        "priceUsd": 1781,
+        "priceKes": 229749,
+        "nights": "for 2 nights",
+        "rating": "4.86",
+        "reviewCount": 64,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-10-3.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-10-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1455805153893077227?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4_fb178793-1c69-4850-aff1-2f5cb121e743_0_1455805153893077227_3&previous_page_section_name=1000&federated_search_id=2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4",
+        "city": "Chicago",
+        "state": "IL",
+        "stateFull": "Illinois",
+        "region": "Midwest",
+        "lat": 41.9138,
+        "lng": -87.59693
+      },
+      {
+        "id": "us-10-4",
+        "title": "Apartment in Downtown Chicago",
+        "headline": "River North Corner 2BR | Skyline Views + Pool",
+        "priceUsd": 686,
+        "priceKes": 88494,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "reviewCount": 12,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-10-4.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-10-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1796641841671184258?check_in=2026-12-17&check_out=2026-12-19&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4_d2d9915c-dbf2-4341-a8be-de5de344ab87_1796641841671184258_0&previous_page_section_name=1000&federated_search_id=2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4",
+        "city": "Chicago",
+        "state": "IL",
+        "stateFull": "Illinois",
+        "region": "Midwest",
+        "lat": 41.87602,
+        "lng": -87.64398
+      },
+      {
+        "id": "us-10-5",
+        "title": "Apartment in Lincoln Park",
+        "headline": "Explore Lincoln Park from a Polished Apartment",
+        "priceUsd": 822,
+        "priceKes": 106038,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 338,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-10-5.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-10-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/24751573?check_in=2026-12-18&check_out=2026-12-21&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4_d2d9915c-dbf2-4341-a8be-de5de344ab87_24751573_1&previous_page_section_name=1000&federated_search_id=2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4",
+        "city": "Chicago",
+        "state": "IL",
+        "stateFull": "Illinois",
+        "region": "Midwest",
+        "lat": 41.86574,
+        "lng": -87.60652
+      },
+      {
+        "id": "us-10-6",
+        "title": "Apartment in The Loop",
+        "headline": "FREE PARKING Large 2BR2BA by Millenium Park",
+        "priceUsd": 2351,
+        "priceKes": 303279,
+        "nights": "for 2 nights",
+        "rating": "4.9",
+        "reviewCount": 292,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-10-6.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-10-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/36711170?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4_d2d9915c-dbf2-4341-a8be-de5de344ab87_36711170_2&previous_page_section_name=1000&federated_search_id=2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4",
+        "city": "Chicago",
+        "state": "IL",
+        "stateFull": "Illinois",
+        "region": "Midwest",
+        "lat": 41.91094,
+        "lng": -87.64036
+      },
+      {
+        "id": "us-10-7",
+        "title": "Apartment in Lincoln Park",
+        "headline": "2BR w/ Huge Rooftop & Chicago Skyline Views",
+        "priceUsd": 1900,
+        "priceKes": 245100,
+        "nights": "for 2 nights",
+        "rating": "4.89",
+        "reviewCount": 37,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-10-7.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-10-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1133046948479128976?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4_d2d9915c-dbf2-4341-a8be-de5de344ab87_1133046948479128976_3&previous_page_section_name=1000&federated_search_id=2faa9b2c-fe4c-4731-a2ba-e6df0d48e0c4",
+        "city": "Chicago",
+        "state": "IL",
+        "stateFull": "Illinois",
+        "region": "Midwest",
+        "lat": 41.83818,
+        "lng": -87.65473
+      }
+    ]
+  },
+  {
+    "id": "stay-in-boston",
+    "heading": "Stay in Boston",
+    "href": "https://www.airbnb.com/s/Boston--MA/homes",
+    "categories": [
+      "all",
+      "homes",
+      "services"
+    ],
+    "city": "Boston",
+    "state": "MA",
+    "stateFull": "Massachusetts",
+    "region": "Northeast",
+    "lat": 42.3601,
+    "lng": -71.0589,
+    "listings": [
+      {
+        "id": "us-11-0",
+        "title": "Condo in Downtown",
+        "headline": "F5* Downtown North End Luxury Condo Harbor Views",
+        "priceUsd": 2420,
+        "priceKes": 312180,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 27,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-11-0.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-11-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1586564761397975179?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a06fcf9d-fb0d-4750-8c49-df8a1a1b2238_78778d39-9cf0-4be2-bf45-290412e9f2c1_0_1586564761397975179_0&previous_page_section_name=1000&federated_search_id=a06fcf9d-fb0d-4750-8c49-df8a1a1b2238",
+        "city": "Boston",
+        "state": "MA",
+        "stateFull": "Massachusetts",
+        "region": "Northeast",
+        "lat": 42.3601,
+        "lng": -71.0445
+      },
+      {
+        "id": "us-11-1",
+        "title": "Condo in Back Bay",
+        "headline": "Newbury St Luxury Charming Studio Back Bay #4",
+        "priceUsd": 585,
+        "priceKes": 75465,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 14,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-11-1.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-11-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1763898629179106714?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a06fcf9d-fb0d-4750-8c49-df8a1a1b2238_78778d39-9cf0-4be2-bf45-290412e9f2c1_0_1763898629179106714_1&previous_page_section_name=1000&federated_search_id=a06fcf9d-fb0d-4750-8c49-df8a1a1b2238",
+        "city": "Boston",
+        "state": "MA",
+        "stateFull": "Massachusetts",
+        "region": "Northeast",
+        "lat": 42.37564,
+        "lng": -71.07925
+      },
+      {
+        "id": "us-11-2",
+        "title": "Apartment in Charlestown",
+        "headline": "Designer 3-BR Apt in Historic Charlestown, Boston",
+        "priceUsd": 1264,
+        "priceKes": 163056,
+        "nights": "for 2 nights",
+        "rating": "4.98",
+        "reviewCount": 117,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-11-2.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-11-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/944890720188725579?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a06fcf9d-fb0d-4750-8c49-df8a1a1b2238_78778d39-9cf0-4be2-bf45-290412e9f2c1_0_944890720188725579_2&previous_page_section_name=1000&federated_search_id=a06fcf9d-fb0d-4750-8c49-df8a1a1b2238",
+        "city": "Boston",
+        "state": "MA",
+        "stateFull": "Massachusetts",
+        "region": "Northeast",
+        "lat": 42.32623,
+        "lng": -71.05534
+      },
+      {
+        "id": "us-11-3",
+        "title": "Condo in Back Bay",
+        "headline": "Sunlit 3BR/3BA brownstone near Newbury St & Common",
+        "priceUsd": 2177,
+        "priceKes": 280833,
+        "nights": "for 2 nights",
+        "rating": "4.95",
+        "reviewCount": 146,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-11-3.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-11-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/909639754097586151?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a06fcf9d-fb0d-4750-8c49-df8a1a1b2238_78778d39-9cf0-4be2-bf45-290412e9f2c1_0_909639754097586151_3&previous_page_section_name=1000&federated_search_id=a06fcf9d-fb0d-4750-8c49-df8a1a1b2238",
+        "city": "Boston",
+        "state": "MA",
+        "stateFull": "Massachusetts",
+        "region": "Northeast",
+        "lat": 42.3958,
+        "lng": -71.02603
+      },
+      {
+        "id": "us-11-4",
+        "title": "Apartment in Boston",
+        "headline": "Brownstone Luxury Penthouse Condo",
+        "priceUsd": 1113,
+        "priceKes": 143577,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "reviewCount": 145,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-11-4.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-11-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/5825829?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a06fcf9d-fb0d-4750-8c49-df8a1a1b2238_78778d39-9cf0-4be2-bf45-290412e9f2c1_0_5825829_4&previous_page_section_name=1000&federated_search_id=a06fcf9d-fb0d-4750-8c49-df8a1a1b2238",
+        "city": "Boston",
+        "state": "MA",
+        "stateFull": "Massachusetts",
+        "region": "Northeast",
+        "lat": 42.35802,
+        "lng": -71.07308
+      },
+      {
+        "id": "us-11-5",
+        "title": "Apartment in Boston",
+        "headline": "Charlesgate Suites: Lower Level Suite",
+        "priceUsd": 476,
+        "priceKes": 61404,
+        "nights": "for 2 nights",
+        "rating": "4.85",
+        "reviewCount": 65,
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-11-5.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-11-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/926908733694275846?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a06fcf9d-fb0d-4750-8c49-df8a1a1b2238_78778d39-9cf0-4be2-bf45-290412e9f2c1_0_926908733694275846_5&previous_page_section_name=1000&federated_search_id=a06fcf9d-fb0d-4750-8c49-df8a1a1b2238",
+        "city": "Boston",
+        "state": "MA",
+        "stateFull": "Massachusetts",
+        "region": "Northeast",
+        "lat": 42.34774,
+        "lng": -71.03562
+      },
+      {
+        "id": "us-11-6",
+        "title": "Apartment in Beacon Hill",
+        "headline": "Beacon Hill - Historic Elegance",
+        "priceUsd": 700,
+        "priceKes": 90300,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "reviewCount": 37,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-11-6.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-11-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1503695076978927816?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a06fcf9d-fb0d-4750-8c49-df8a1a1b2238_78778d39-9cf0-4be2-bf45-290412e9f2c1_0_1503695076978927816_6&previous_page_section_name=1000&federated_search_id=a06fcf9d-fb0d-4750-8c49-df8a1a1b2238",
+        "city": "Boston",
+        "state": "MA",
+        "stateFull": "Massachusetts",
+        "region": "Northeast",
+        "lat": 42.39294,
+        "lng": -71.06946
+      },
+      {
+        "id": "us-11-7",
+        "title": "Apartment in East Boston",
+        "headline": "Luxury Penthouse w/ Private Roof Deck By The Ocean",
+        "priceUsd": 630,
+        "priceKes": 81270,
+        "nights": "for 2 nights",
+        "rating": "4.93",
+        "reviewCount": 233,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-11-7.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-11-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1009490318960300178?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a06fcf9d-fb0d-4750-8c49-df8a1a1b2238_78778d39-9cf0-4be2-bf45-290412e9f2c1_0_1009490318960300178_7&previous_page_section_name=1000&federated_search_id=a06fcf9d-fb0d-4750-8c49-df8a1a1b2238",
+        "city": "Boston",
+        "state": "MA",
+        "stateFull": "Massachusetts",
+        "region": "Northeast",
+        "lat": 42.32018,
+        "lng": -71.08383
+      }
+    ]
+  },
+  {
+    "id": "beach-homes-in-san-diego",
+    "heading": "Beach homes in San Diego",
+    "href": "https://www.airbnb.com/s/San-Diego--CA/homes",
+    "categories": [
+      "all",
+      "homes",
+      "experiences"
+    ],
+    "city": "San Diego",
+    "state": "CA",
+    "stateFull": "California",
+    "region": "West Coast",
+    "lat": 32.7157,
+    "lng": -117.1611,
+    "listings": [
+      {
+        "id": "us-12-0",
+        "title": "Home in La Jolla",
+        "headline": "Coastal Escape blocks from La Jolla Shores Beach",
+        "priceUsd": 1914,
+        "priceKes": 246906,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 72,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-12-0.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-12-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/595736130129566313?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_489dfcd3-a7f1-45b0-8f0d-3a918db696b1_556a78a1-2e37-4343-b22d-bfc39b4ed30d_0_595736130129566313_0&previous_page_section_name=1000&federated_search_id=489dfcd3-a7f1-45b0-8f0d-3a918db696b1",
+        "city": "San Diego",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 32.7157,
+        "lng": -117.1467
+      },
+      {
+        "id": "us-12-1",
+        "title": "Guesthouse in La Jolla",
+        "headline": "Lovely La Jolla Cottage Minutes from the Beach",
+        "priceUsd": 821,
+        "priceKes": 105909,
+        "nights": "for 2 nights",
+        "rating": "4.99",
+        "reviewCount": 550,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-12-1.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-12-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/19434696?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_489dfcd3-a7f1-45b0-8f0d-3a918db696b1_556a78a1-2e37-4343-b22d-bfc39b4ed30d_0_19434696_1&previous_page_section_name=1000&federated_search_id=489dfcd3-a7f1-45b0-8f0d-3a918db696b1",
+        "city": "San Diego",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 32.73124,
+        "lng": -117.18145
+      },
+      {
+        "id": "us-12-2",
+        "title": "Home in La Jolla",
+        "headline": "La Jolla Cove - Oceanfront Masterpiece",
+        "priceUsd": 3688,
+        "priceKes": 475752,
+        "nights": "for 2 nights",
+        "rating": "4.93",
+        "reviewCount": 68,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-12-2.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-12-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/991434040936100360?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_489dfcd3-a7f1-45b0-8f0d-3a918db696b1_556a78a1-2e37-4343-b22d-bfc39b4ed30d_0_991434040936100360_2&previous_page_section_name=1000&federated_search_id=489dfcd3-a7f1-45b0-8f0d-3a918db696b1",
+        "city": "San Diego",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 32.68183,
+        "lng": -117.15754
+      },
+      {
+        "id": "us-12-3",
+        "title": "Apartment in Downtown San Diego",
+        "headline": "Top Floor Views of Ocean, Bay, City & Petco Park",
+        "priceUsd": 1369,
+        "priceKes": 176601,
+        "nights": "for 2 nights",
+        "rating": "4.94",
+        "reviewCount": 35,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-12-3.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-12-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1120661734432858571?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_489dfcd3-a7f1-45b0-8f0d-3a918db696b1_556a78a1-2e37-4343-b22d-bfc39b4ed30d_0_1120661734432858571_3&previous_page_section_name=1000&federated_search_id=489dfcd3-a7f1-45b0-8f0d-3a918db696b1",
+        "city": "San Diego",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 32.7514,
+        "lng": -117.12823
+      },
+      {
+        "id": "us-12-4",
+        "title": "Home in La Jolla",
+        "headline": "La Jolla Luxury Ocean View 10/10 NEW Everything",
+        "priceUsd": 2100,
+        "priceKes": 270900,
+        "nights": "for 2 nights",
+        "rating": "4.94",
+        "reviewCount": 16,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-12-4.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-12-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1670466190728098844?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_489dfcd3-a7f1-45b0-8f0d-3a918db696b1_556a78a1-2e37-4343-b22d-bfc39b4ed30d_0_1670466190728098844_4&previous_page_section_name=1000&federated_search_id=489dfcd3-a7f1-45b0-8f0d-3a918db696b1",
+        "city": "San Diego",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 32.71362,
+        "lng": -117.17528
+      },
+      {
+        "id": "us-12-5",
+        "title": "Guesthouse in La Jolla",
+        "headline": "Seashell Cottage | King Bed | Walk to Cove",
+        "priceUsd": 851,
+        "priceKes": 109779,
+        "nights": "for 2 nights",
+        "rating": "4.98",
+        "reviewCount": 411,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-12-5.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-12-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/11341928?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_489dfcd3-a7f1-45b0-8f0d-3a918db696b1_556a78a1-2e37-4343-b22d-bfc39b4ed30d_0_11341928_5&previous_page_section_name=1000&federated_search_id=489dfcd3-a7f1-45b0-8f0d-3a918db696b1",
+        "city": "San Diego",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 32.70334,
+        "lng": -117.13782
+      },
+      {
+        "id": "us-12-6",
+        "title": "Condo in La Jolla",
+        "headline": "Bird Rock Beauty (Suite 1)",
+        "priceUsd": 975,
+        "priceKes": 125775,
+        "nights": "for 2 nights",
+        "rating": "4.94",
+        "reviewCount": 279,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-12-6.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-12-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/43414345?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_489dfcd3-a7f1-45b0-8f0d-3a918db696b1_556a78a1-2e37-4343-b22d-bfc39b4ed30d_0_43414345_6&previous_page_section_name=1000&federated_search_id=489dfcd3-a7f1-45b0-8f0d-3a918db696b1",
+        "city": "San Diego",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 32.74854,
+        "lng": -117.17166
+      },
+      {
+        "id": "us-12-7",
+        "title": "Loft in Little Italy",
+        "headline": "Little Italy Loft w/ Harbor Views & Free Parking",
+        "priceUsd": 949,
+        "priceKes": 122421,
+        "nights": "for 2 nights",
+        "rating": "4.97",
+        "reviewCount": 134,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-12-7.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-12-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1025455454300841302?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_489dfcd3-a7f1-45b0-8f0d-3a918db696b1_556a78a1-2e37-4343-b22d-bfc39b4ed30d_0_1025455454300841302_7&previous_page_section_name=1000&federated_search_id=489dfcd3-a7f1-45b0-8f0d-3a918db696b1",
+        "city": "San Diego",
+        "state": "CA",
+        "stateFull": "California",
+        "region": "West Coast",
+        "lat": 32.67578,
+        "lng": -117.18603
+      }
+    ]
+  },
+  {
+    "id": "island-stays-in-honolulu",
+    "heading": "Island stays in Honolulu",
+    "href": "https://www.airbnb.com/s/Honolulu--HI/homes",
+    "categories": [
+      "all",
+      "homes",
+      "experiences"
+    ],
+    "city": "Honolulu",
+    "state": "HI",
+    "stateFull": "Hawaii",
+    "region": "Hawaii",
+    "lat": 21.3069,
+    "lng": -157.8583,
+    "listings": [
+      {
+        "id": "us-13-0",
+        "title": "Condo in Waikiki",
+        "headline": "NEWLY Remodeled Oceanfront Fireworks Every Friday",
+        "priceUsd": 610,
+        "priceKes": 78690,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 6,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-13-0.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-13-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1768624976301592116?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_e54da279-e03c-4476-a3ae-56d1552ccf23_4a78e0de-2eb3-4502-aeb5-c6dc56035bbd_0_1768624976301592116_0&previous_page_section_name=1000&federated_search_id=e54da279-e03c-4476-a3ae-56d1552ccf23",
+        "city": "Honolulu",
+        "state": "HI",
+        "stateFull": "Hawaii",
+        "region": "Hawaii",
+        "lat": 21.3069,
+        "lng": -157.8439
+      },
+      {
+        "id": "us-13-1",
+        "title": "Apartment in Waikiki",
+        "headline": "Waikiki Ocean Wave Escape: Coastal Luxe",
+        "priceUsd": 743,
+        "priceKes": 95847,
+        "nights": "for 2 nights",
+        "rating": "4.97",
+        "reviewCount": 37,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-13-1.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-13-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1561441639229904431?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_e54da279-e03c-4476-a3ae-56d1552ccf23_4a78e0de-2eb3-4502-aeb5-c6dc56035bbd_0_1561441639229904431_1&previous_page_section_name=1000&federated_search_id=e54da279-e03c-4476-a3ae-56d1552ccf23",
+        "city": "Honolulu",
+        "state": "HI",
+        "stateFull": "Hawaii",
+        "region": "Hawaii",
+        "lat": 21.32244,
+        "lng": -157.87865
+      },
+      {
+        "id": "us-13-2",
+        "title": "Condo in Waikiki",
+        "headline": "2 Adjoining Suites...POSH & LAVISH...Direct Ocean",
+        "priceUsd": 1454,
+        "priceKes": 187566,
+        "nights": "for 2 nights",
+        "rating": "4.95",
+        "reviewCount": 78,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-13-2.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-13-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/53622334?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_e54da279-e03c-4476-a3ae-56d1552ccf23_4a78e0de-2eb3-4502-aeb5-c6dc56035bbd_0_53622334_2&previous_page_section_name=1000&federated_search_id=e54da279-e03c-4476-a3ae-56d1552ccf23",
+        "city": "Honolulu",
+        "state": "HI",
+        "stateFull": "Hawaii",
+        "region": "Hawaii",
+        "lat": 21.27303,
+        "lng": -157.85474
+      },
+      {
+        "id": "us-13-3",
+        "title": "Apartment in Waikiki",
+        "headline": "18*High Floor Waikiki Ocean View Condo w/Balcony",
+        "priceUsd": 456,
+        "priceKes": 58824,
+        "nights": "for 2 nights",
+        "rating": "4.95",
+        "reviewCount": 62,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-13-3.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-13-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/907535377024561117?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_e54da279-e03c-4476-a3ae-56d1552ccf23_4a78e0de-2eb3-4502-aeb5-c6dc56035bbd_0_907535377024561117_3&previous_page_section_name=1000&federated_search_id=e54da279-e03c-4476-a3ae-56d1552ccf23",
+        "city": "Honolulu",
+        "state": "HI",
+        "stateFull": "Hawaii",
+        "region": "Hawaii",
+        "lat": 21.3426,
+        "lng": -157.82543
+      },
+      {
+        "id": "us-13-4",
+        "title": "Apartment in Waikiki",
+        "headline": "Ilikai Penthouse Ocean View - 2 bd, AC, Washer/Dry",
+        "priceUsd": 1642,
+        "priceKes": 211818,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 13,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-13-4.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-13-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1719242519941238209?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_e54da279-e03c-4476-a3ae-56d1552ccf23_4a78e0de-2eb3-4502-aeb5-c6dc56035bbd_0_1719242519941238209_6&previous_page_section_name=1000&federated_search_id=e54da279-e03c-4476-a3ae-56d1552ccf23",
+        "city": "Honolulu",
+        "state": "HI",
+        "stateFull": "Hawaii",
+        "region": "Hawaii",
+        "lat": 21.30482,
+        "lng": -157.87248
+      },
+      {
+        "id": "us-13-5",
+        "title": "Apartment in Waikiki",
+        "headline": "Ocean/Marina/Pool View 2BD Corner Unit AC @ Ilikai",
+        "priceUsd": 1296,
+        "priceKes": 167184,
+        "nights": "for 2 nights",
+        "rating": "4.83",
+        "reviewCount": 41,
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-13-5.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-13-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1366091433654634156?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_e54da279-e03c-4476-a3ae-56d1552ccf23_4a78e0de-2eb3-4502-aeb5-c6dc56035bbd_0_1366091433654634156_7&previous_page_section_name=1000&federated_search_id=e54da279-e03c-4476-a3ae-56d1552ccf23",
+        "city": "Honolulu",
+        "state": "HI",
+        "stateFull": "Hawaii",
+        "region": "Hawaii",
+        "lat": 21.29454,
+        "lng": -157.83502
+      },
+      {
+        "id": "us-13-6",
+        "title": "Apartment in Waikiki",
+        "headline": "Oceanfront Sunsets! Free Parking included",
+        "priceUsd": 887,
+        "priceKes": 114423,
+        "nights": "for 2 nights",
+        "rating": "4.97",
+        "reviewCount": 69,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-13-6.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-13-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1300032420657106869?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_e54da279-e03c-4476-a3ae-56d1552ccf23_4a78e0de-2eb3-4502-aeb5-c6dc56035bbd_0_1300032420657106869_8&previous_page_section_name=1000&federated_search_id=e54da279-e03c-4476-a3ae-56d1552ccf23",
+        "city": "Honolulu",
+        "state": "HI",
+        "stateFull": "Hawaii",
+        "region": "Hawaii",
+        "lat": 21.33974,
+        "lng": -157.86886
+      },
+      {
+        "id": "us-13-7",
+        "title": "Apartment in Waikiki",
+        "headline": "Contemporary City 1 BDRM at Ilikai AC/Kitchen/Pool",
+        "priceUsd": 441,
+        "priceKes": 56889,
+        "nights": "for 2 nights",
+        "rating": "4.82",
+        "reviewCount": 96,
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-13-7.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-13-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/726458055297395541?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_e54da279-e03c-4476-a3ae-56d1552ccf23_4a78e0de-2eb3-4502-aeb5-c6dc56035bbd_0_726458055297395541_9&previous_page_section_name=1000&federated_search_id=e54da279-e03c-4476-a3ae-56d1552ccf23",
+        "city": "Honolulu",
+        "state": "HI",
+        "stateFull": "Hawaii",
+        "region": "Hawaii",
+        "lat": 21.26698,
+        "lng": -157.88323
+      }
+    ]
+  },
+  {
+    "id": "historic-homes-in-new-orleans",
+    "heading": "Historic homes in New Orleans",
+    "href": "https://www.airbnb.com/s/New-Orleans--LA/homes",
+    "categories": [
+      "all",
+      "homes",
+      "experiences"
+    ],
+    "city": "New Orleans",
+    "state": "LA",
+    "stateFull": "Louisiana",
+    "region": "South",
+    "lat": 29.9511,
+    "lng": -90.0715,
+    "listings": [
+      {
+        "id": "us-14-0",
+        "title": "Apartment in Lower Garden District",
+        "headline": "Riverview Apartment by Convention Center",
+        "priceUsd": 610,
+        "priceKes": 78690,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 25,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-14-0.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-14-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1415399821789152900?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_5f365588-bdb9-4095-83aa-ea3d1964b2d1_5229780b-9457-4831-bdbf-76887f9cd796_0_1415399821789152900_1&previous_page_section_name=1000&federated_search_id=5f365588-bdb9-4095-83aa-ea3d1964b2d1",
+        "city": "New Orleans",
+        "state": "LA",
+        "stateFull": "Louisiana",
+        "region": "South",
+        "lat": 29.9511,
+        "lng": -90.0571
+      },
+      {
+        "id": "us-14-1",
+        "title": "Apartment in Marigny",
+        "headline": "Marigny Retreat w/Private Balcony & Courtyard",
+        "priceUsd": 1060,
+        "priceKes": 136740,
+        "nights": "for 2 nights",
+        "rating": "4.98",
+        "reviewCount": 298,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-14-1.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-14-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/549910198484760757?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_5f365588-bdb9-4095-83aa-ea3d1964b2d1_5229780b-9457-4831-bdbf-76887f9cd796_0_549910198484760757_2&previous_page_section_name=1000&federated_search_id=5f365588-bdb9-4095-83aa-ea3d1964b2d1",
+        "city": "New Orleans",
+        "state": "LA",
+        "stateFull": "Louisiana",
+        "region": "South",
+        "lat": 29.96664,
+        "lng": -90.09185
+      },
+      {
+        "id": "us-14-2",
+        "title": "Home in Marigny",
+        "headline": "Marigny Oasis +POOL Near French Quarter! Sleeps 6!",
+        "priceUsd": 987,
+        "priceKes": 127323,
+        "nights": "for 2 nights",
+        "rating": "4.97",
+        "reviewCount": 223,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-14-2.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-14-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/15547250?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_5f365588-bdb9-4095-83aa-ea3d1964b2d1_5229780b-9457-4831-bdbf-76887f9cd796_0_15547250_3&previous_page_section_name=1000&federated_search_id=5f365588-bdb9-4095-83aa-ea3d1964b2d1",
+        "city": "New Orleans",
+        "state": "LA",
+        "stateFull": "Louisiana",
+        "region": "South",
+        "lat": 29.91723,
+        "lng": -90.06794
+      },
+      {
+        "id": "us-14-3",
+        "title": "Apartment in New Orleans",
+        "headline": "Downtown Condo - Blocks from French Quarter",
+        "priceUsd": 424,
+        "priceKes": 54696,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 16,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-14-3.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-14-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1648620409423814210?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_5f365588-bdb9-4095-83aa-ea3d1964b2d1_5229780b-9457-4831-bdbf-76887f9cd796_0_1648620409423814210_4&previous_page_section_name=1000&federated_search_id=5f365588-bdb9-4095-83aa-ea3d1964b2d1",
+        "city": "New Orleans",
+        "state": "LA",
+        "stateFull": "Louisiana",
+        "region": "South",
+        "lat": 29.9868,
+        "lng": -90.03863
+      },
+      {
+        "id": "us-14-4",
+        "title": "Home in Lower Garden District",
+        "headline": "Lower Garden District Charmer, 4 Blocks to Parades",
+        "priceUsd": 635,
+        "priceKes": 81915,
+        "nights": "for 2 nights",
+        "rating": "4.99",
+        "reviewCount": 161,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-14-4.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-14-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1191503945971037449?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_5f365588-bdb9-4095-83aa-ea3d1964b2d1_5229780b-9457-4831-bdbf-76887f9cd796_0_1191503945971037449_5&previous_page_section_name=1000&federated_search_id=5f365588-bdb9-4095-83aa-ea3d1964b2d1",
+        "city": "New Orleans",
+        "state": "LA",
+        "stateFull": "Louisiana",
+        "region": "South",
+        "lat": 29.94902,
+        "lng": -90.08568
+      },
+      {
+        "id": "us-14-5",
+        "title": "Apartment in New Orleans",
+        "headline": "Apt on St Charles Ave | Streetcars, Parking, Pool!",
+        "priceUsd": 737,
+        "priceKes": 95073,
+        "nights": "for 2 nights",
+        "rating": "4.97",
+        "reviewCount": 193,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-14-5.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-14-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1004314877125139966?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_5f365588-bdb9-4095-83aa-ea3d1964b2d1_5229780b-9457-4831-bdbf-76887f9cd796_0_1004314877125139966_6&previous_page_section_name=1000&federated_search_id=5f365588-bdb9-4095-83aa-ea3d1964b2d1",
+        "city": "New Orleans",
+        "state": "LA",
+        "stateFull": "Louisiana",
+        "region": "South",
+        "lat": 29.93874,
+        "lng": -90.04822
+      },
+      {
+        "id": "us-14-6",
+        "title": "Apartment in New Orleans",
+        "headline": "Remarkable Mid-City Dwelling",
+        "priceUsd": 1125,
+        "priceKes": 145125,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "reviewCount": 168,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-14-6.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-14-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/37213238?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_5f365588-bdb9-4095-83aa-ea3d1964b2d1_5229780b-9457-4831-bdbf-76887f9cd796_0_37213238_7&previous_page_section_name=1000&federated_search_id=5f365588-bdb9-4095-83aa-ea3d1964b2d1",
+        "city": "New Orleans",
+        "state": "LA",
+        "stateFull": "Louisiana",
+        "region": "South",
+        "lat": 29.98394,
+        "lng": -90.08206
+      },
+      {
+        "id": "us-14-7",
+        "title": "Guesthouse in Uptown and Carrollton",
+        "headline": "Jasper's Corner Store",
+        "priceUsd": 525,
+        "priceKes": 67725,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 38,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-14-7.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-14-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/815250792199190459?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_5f365588-bdb9-4095-83aa-ea3d1964b2d1_5229780b-9457-4831-bdbf-76887f9cd796_0_815250792199190459_8&previous_page_section_name=1000&federated_search_id=5f365588-bdb9-4095-83aa-ea3d1964b2d1",
+        "city": "New Orleans",
+        "state": "LA",
+        "stateFull": "Louisiana",
+        "region": "South",
+        "lat": 29.91118,
+        "lng": -90.09643
+      }
+    ]
+  },
+  {
+    "id": "charming-stays-in-savannah",
+    "heading": "Charming stays in Savannah",
+    "href": "https://www.airbnb.com/s/Savannah--GA/homes",
+    "categories": [
+      "all",
+      "homes",
+      "services"
+    ],
+    "city": "Savannah",
+    "state": "GA",
+    "stateFull": "Georgia",
+    "region": "Southeast",
+    "lat": 32.0809,
+    "lng": -81.0912,
+    "listings": [
+      {
+        "id": "us-15-0",
+        "title": "Townhouse in South Historic District",
+        "headline": "The Violet Villa: An Elegant Savannah Townhome",
+        "priceUsd": 1146,
+        "priceKes": 147834,
+        "nights": "for 2 nights",
+        "rating": "4.99",
+        "reviewCount": 249,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-15-0.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-15-0.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/918057792536457634?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a5d15432-3f44-4180-8c12-80a9256399f8_70e45636-7295-4a9e-b1e3-16de1d3a283a_0_918057792536457634_0&previous_page_section_name=1000&federated_search_id=a5d15432-3f44-4180-8c12-80a9256399f8",
+        "city": "Savannah",
+        "state": "GA",
+        "stateFull": "Georgia",
+        "region": "Southeast",
+        "lat": 32.0809,
+        "lng": -81.0768
+      },
+      {
+        "id": "us-15-1",
+        "title": "Condo in South Historic District",
+        "headline": "120 West Jones #2 - The Salon -Elite Property",
+        "priceUsd": 1122,
+        "priceKes": 144738,
+        "nights": "for 2 nights",
+        "rating": "4.99",
+        "reviewCount": 193,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-15-1.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-15-1.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/39052746?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a5d15432-3f44-4180-8c12-80a9256399f8_70e45636-7295-4a9e-b1e3-16de1d3a283a_0_39052746_1&previous_page_section_name=1000&federated_search_id=a5d15432-3f44-4180-8c12-80a9256399f8",
+        "city": "Savannah",
+        "state": "GA",
+        "stateFull": "Georgia",
+        "region": "Southeast",
+        "lat": 32.09644,
+        "lng": -81.11155
+      },
+      {
+        "id": "us-15-2",
+        "title": "Townhouse in South Historic District",
+        "headline": "Troup Sq•Kg Bds•Parking•Courtyd•Historic Location",
+        "priceUsd": 1226,
+        "priceKes": 158154,
+        "nights": "for 2 nights",
+        "rating": "4.98",
+        "reviewCount": 185,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-15-2.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-15-2.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1061824254594787543?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a5d15432-3f44-4180-8c12-80a9256399f8_70e45636-7295-4a9e-b1e3-16de1d3a283a_0_1061824254594787543_2&previous_page_section_name=1000&federated_search_id=a5d15432-3f44-4180-8c12-80a9256399f8",
+        "city": "Savannah",
+        "state": "GA",
+        "stateFull": "Georgia",
+        "region": "Southeast",
+        "lat": 32.04703,
+        "lng": -81.08764
+      },
+      {
+        "id": "us-15-3",
+        "title": "Apartment in South Historic District",
+        "headline": "Suite @ One East Gordon",
+        "priceUsd": 563,
+        "priceKes": 72627,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 21,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-15-3.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-15-3.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1594503983630470908?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a5d15432-3f44-4180-8c12-80a9256399f8_70e45636-7295-4a9e-b1e3-16de1d3a283a_0_1594503983630470908_3&previous_page_section_name=1000&federated_search_id=a5d15432-3f44-4180-8c12-80a9256399f8",
+        "city": "Savannah",
+        "state": "GA",
+        "stateFull": "Georgia",
+        "region": "Southeast",
+        "lat": 32.1166,
+        "lng": -81.05833
+      },
+      {
+        "id": "us-15-4",
+        "title": "Apartment in South Historic District",
+        "headline": "Secluded Condo Steps from Forsyth Park Fountain!",
+        "priceUsd": 541,
+        "priceKes": 69789,
+        "nights": "for 2 nights",
+        "rating": "4.99",
+        "reviewCount": 73,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-15-4.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-15-4.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1598737627755710239?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a5d15432-3f44-4180-8c12-80a9256399f8_70e45636-7295-4a9e-b1e3-16de1d3a283a_0_1598737627755710239_4&previous_page_section_name=1000&federated_search_id=a5d15432-3f44-4180-8c12-80a9256399f8",
+        "city": "Savannah",
+        "state": "GA",
+        "stateFull": "Georgia",
+        "region": "Southeast",
+        "lat": 32.07882,
+        "lng": -81.10538
+      },
+      {
+        "id": "us-15-5",
+        "title": "Apartment in South Historic District",
+        "headline": "Stylish Carriage House in the Historic District",
+        "priceUsd": 368,
+        "priceKes": 47472,
+        "nights": "for 2 nights",
+        "rating": "4.95",
+        "reviewCount": 399,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-15-5.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-15-5.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/30734517?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a5d15432-3f44-4180-8c12-80a9256399f8_70e45636-7295-4a9e-b1e3-16de1d3a283a_0_30734517_5&previous_page_section_name=1000&federated_search_id=a5d15432-3f44-4180-8c12-80a9256399f8",
+        "city": "Savannah",
+        "state": "GA",
+        "stateFull": "Georgia",
+        "region": "Southeast",
+        "lat": 32.06854,
+        "lng": -81.06792
+      },
+      {
+        "id": "us-15-6",
+        "title": "Apartment in South Historic District",
+        "headline": "Historic Jones Street Gem",
+        "priceUsd": 488,
+        "priceKes": 62952,
+        "nights": "for 2 nights",
+        "rating": "4.95",
+        "reviewCount": 159,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-15-6.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-15-6.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/693687611365638512?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a5d15432-3f44-4180-8c12-80a9256399f8_70e45636-7295-4a9e-b1e3-16de1d3a283a_0_693687611365638512_6&previous_page_section_name=1000&federated_search_id=a5d15432-3f44-4180-8c12-80a9256399f8",
+        "city": "Savannah",
+        "state": "GA",
+        "stateFull": "Georgia",
+        "region": "Southeast",
+        "lat": 32.11374,
+        "lng": -81.10176
+      },
+      {
+        "id": "us-15-7",
+        "title": "Guesthouse in South Historic District",
+        "headline": "Midnight Carriage – 3 Kings off Monterey Square",
+        "priceUsd": 1103,
+        "priceKes": 142287,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "reviewCount": 8,
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-15-7.webp",
+        "photos": [
+          "/sites/airbnb/listings/us-15-7.webp"
+        ],
+        "href": "https://www.airbnb.com/rooms/1759632927788141700?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_a5d15432-3f44-4180-8c12-80a9256399f8_70e45636-7295-4a9e-b1e3-16de1d3a283a_0_1759632927788141700_7&previous_page_section_name=1000&federated_search_id=a5d15432-3f44-4180-8c12-80a9256399f8",
+        "city": "Savannah",
+        "state": "GA",
+        "stateFull": "Georgia",
+        "region": "Southeast",
+        "lat": 32.04098,
+        "lng": -81.11613
       }
     ]
   }
