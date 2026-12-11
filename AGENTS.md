@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -34,6 +34,8 @@ A reusable template for reverse-engineering any website into a clean, modern Nex
 - 2-space indentation
 - Responsive: mobile-first
 
+- Store listing and domain datasets in `src/data/<site>/`, data-access helpers in `src/lib/<site>/`, and backend endpoints in `src/app/api/` — do not store listing data inside `src/components/`.
+
 ## Design Principles
 - **Pixel-perfect emulation** — match the target's spacing, colors, typography exactly
 - **No personal aesthetic changes during emulation phase** — match 1:1 first, customize later
@@ -43,12 +45,14 @@ A reusable template for reverse-engineering any website into a clean, modern Nex
 ## Project Structure
 ```
 src/
-  app/              # Next.js routes
-  components/       # React components
+  app/              # Next.js routes & API route handlers (src/app/api/)
+  components/       # React UI components only (no listing datasets)
     ui/             # shadcn/ui primitives
     sites/<site>/   # Source-specific components, including extracted SVGs
+  data/<site>/      # Domain/listing JSON and catalog datasets
   lib/
     utils.ts        # cn() utility (shadcn)
+    <site>/         # Data-access, filtering, and formatting helpers
   types/            # TypeScript interfaces
   hooks/            # Custom React hooks
 public/

@@ -1,0 +1,1729 @@
+{
+  "info": {
+    "title": "Airbnb | Vacation rentals, cabins, beach houses, & more",
+    "url": "https://www.airbnb.com/",
+    "textSample": "Skip to content\nAirbnb homepage\nAll\nAll\nHomes\nHomes\nHotels\nHotels\nExperiences\nExperiences\nServices\nServices\nWhere\nWhen\nAdd dates\nWho\nAdd guests\nBecome a host\n1 of 2 pages\nPlaces to stay in Thika\n_\n_\nGuest favorite\nGuest favorite\nHome in Thika\nKSh 18,472\n \nfor 2 nights\nKSh 18,472 for 2 nights\n,\n · \n4.89 out of 5 average rating\n4.89\nGuest favorite\nGuest favorite\nPlace to stay in Thika\nKSh 7,138\n \nfor 2 nights\nKSh 7,138 for 2 nights\n,\n · \n5.0 out of 5 average rating\n5.0\nGuest favorite\nGuest favorite\nCabin in Thika\nKSh 98,864\n \nfor 2 nights\nKSh 98,864 for 2 nights\n,\n · \n4.97 out of 5 average rating\n4.97\nGuest favorite\nGuest favorite\nGuesthouse in Thika\nKSh 8,586\n \nfor 2 nights\nKSh 8,586 for 2 nights\n,\n · \n5.0 out of 5 average rating\n5.0\nGuest favorite\nGuest favorite\nTreehouse in Thika\nKSh 52,034\n \nfor 2 nights\nKSh 52,034 for 2 nights\n,\n · \n4.99 out of 5 average rating\n4.99\nGuest favorite\nGuest favorite\nApartment in Thika\nKSh 9,626\n \nfor 2 nights\nKSh 9,626 for 2 nights\n,\n · \n5.0 out of 5 average rating\n5.0\nGuest favorite\nGuest favorite\nVacation home in Thika\nKSh 14,166\n \nfor 2 nights\nKSh 14,166 for 2 nights\n,\n · \n4.83 out of 5 average rating\n4.83\nGuest favorite\nGuest favorite\nApartment in Thika\nKSh 5,744\n \nfor 2 nights\nKSh 5,744 for 2 nights\n,\n · \n5.0 out of 5 average rating\n5.0\nSee all\n1 of 2 pages\nPopular homes in Nairobi\n_\n_\nGuest favorite\nGuest favorite\nApartment in Nairobi\nKSh 13,486\n \nfor 2 nights\nKSh 13,486 for 2 nights\n,\n · \n5.0 out of 5 average rating\n5.0\nGuest favorite\nG",
+    "scrollHeight": 2260,
+    "scrollWidth": 1425
+  },
+  "scrolledHeader": {
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 1425,
+      "h": 96
+    },
+    "position": "static",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "boxShadow": "none",
+    "borderBottom": "0px none rgb(34, 34, 34)",
+    "text": "All All Homes Homes Hotels Hotels Experiences Experiences Services Services Start your search Location Anywhere Check in / Check out Anytime Guests Add guests Become a host"
+  },
+  "wideMetrics": {
+    "innerWidth": 1920,
+    "mainRect": {
+      "x": 0,
+      "y": 201,
+      "width": 1905,
+      "height": 1085.15625,
+      "top": 201,
+      "right": 1905,
+      "bottom": 1286.15625,
+      "left": 0
+    },
+    "headerRect": {
+      "x": 0,
+      "y": 0,
+      "width": 1905,
+      "height": 96,
+      "top": 0,
+      "right": 1905,
+      "bottom": 96,
+      "left": 0
+    },
+    "h2Rect": {
+      "x": 50,
+      "y": 243,
+      "width": 202.5,
+      "height": 24,
+      "top": 243,
+      "right": 252.5,
+      "bottom": 267,
+      "left": 50
+    }
+  },
+  "mobileData": {
+    "scrollHeight": 4209,
+    "scrollWidth": 390,
+    "navs": [
+      {
+        "ariaLabel": null,
+        "rect": {
+          "x": 0,
+          "y": 779,
+          "width": 390,
+          "height": 125,
+          "top": 779,
+          "right": 390,
+          "bottom": 904,
+          "left": 0
+        },
+        "text": "Explore Wishlists Log in"
+      }
+    ]
+  },
+  "fontRequests": {
+    "https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_W_Wght.8816d9e5c3b6a860636193e36b6ac4e4.woff2": {
+      "status": 200,
+      "contentType": "font/woff2"
+    }
+  },
+  "cssRequests": [
+    "https://a0.muscache.com/airbnb/static/packages/web/common/frontend/core-guest-spa/entrypoints/client.1f4b5cf67e.css"
+  ],
+  "domData": {
+    "bodyStyle": {
+      "tag": "BODY",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1425,
+        "h": 2155
+      },
+      "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20.02px",
+      "letterSpacing": "normal",
+      "color": "rgb(34, 34, 34)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal",
+      "position": "static",
+      "zIndex": "auto"
+    },
+    "headerStyle": {
+      "tag": "HEADER",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1425,
+        "h": 96
+      },
+      "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20.02px",
+      "letterSpacing": "normal",
+      "color": "rgb(34, 34, 34)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "padding": "0px 48px",
+      "margin": "0px",
+      "gap": "normal",
+      "position": "static",
+      "zIndex": "auto"
+    },
+    "headerLinks": [
+      {
+        "tag": "A",
+        "text": "",
+        "ariaLabel": "Airbnb homepage",
+        "href": "/",
+        "rect": {
+          "x": 48,
+          "y": 8,
+          "width": 102,
+          "height": 80,
+          "top": 8,
+          "right": 150,
+          "bottom": 88,
+          "left": 48
+        },
+        "style": {
+          "tag": "A",
+          "rect": {
+            "x": 48,
+            "y": 8,
+            "w": 102,
+            "h": 80
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.02px",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 56, 92)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "position": "relative",
+          "zIndex": "1"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "All All",
+        "ariaLabel": null,
+        "href": "/",
+        "rect": {
+          "x": 399.234375,
+          "y": 30,
+          "width": 65.984375,
+          "height": 36,
+          "top": 30,
+          "right": 465.21875,
+          "bottom": 66,
+          "left": 399.234375
+        },
+        "style": {
+          "tag": "A",
+          "rect": {
+            "x": 399,
+            "y": 30,
+            "w": 66,
+            "h": 36
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.02px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px 5px 0px 0px",
+          "margin": "0px 5px 12px 0px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Homes Homes",
+        "ariaLabel": null,
+        "href": "/homes",
+        "rect": {
+          "x": 500.21875,
+          "y": 30,
+          "width": 103.5625,
+          "height": 36,
+          "top": 30,
+          "right": 603.78125,
+          "bottom": 66,
+          "left": 500.21875
+        },
+        "style": {
+          "tag": "A",
+          "rect": {
+            "x": 500,
+            "y": 30,
+            "w": 104,
+            "h": 36
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.02px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px 0px 0px 5px",
+          "margin": "0px 0px 12px -5px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Hotels Hotels",
+        "ariaLabel": null,
+        "href": "/hotels",
+        "rect": {
+          "x": 638.78125,
+          "y": 30,
+          "width": 88.6875,
+          "height": 36,
+          "top": 30,
+          "right": 727.46875,
+          "bottom": 66,
+          "left": 638.78125
+        },
+        "style": {
+          "tag": "A",
+          "rect": {
+            "x": 639,
+            "y": 30,
+            "w": 89,
+            "h": 36
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.02px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px",
+          "margin": "0px 0px 12px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Experiences Experiences",
+        "ariaLabel": null,
+        "href": "/experiences",
+        "rect": {
+          "x": 762.46875,
+          "y": 30,
+          "width": 124.671875,
+          "height": 36,
+          "top": 30,
+          "right": 887.140625,
+          "bottom": 66,
+          "left": 762.46875
+        },
+        "style": {
+          "tag": "A",
+          "rect": {
+            "x": 762,
+            "y": 30,
+            "w": 125,
+            "h": 36
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.02px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px",
+          "margin": "0px 0px 12px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Services Services",
+        "ariaLabel": null,
+        "href": "/services",
+        "rect": {
+          "x": 920.140625,
+          "y": 30,
+          "width": 105.640625,
+          "height": 36,
+          "top": 30,
+          "right": 1025.78125,
+          "bottom": 66,
+          "left": 920.140625
+        },
+        "style": {
+          "tag": "A",
+          "rect": {
+            "x": 920,
+            "y": 30,
+            "w": 106,
+            "h": 36
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.02px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px 0px 0px 2px",
+          "margin": "0px 0px 12px -2px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "ariaLabel": "Search",
+        "href": null,
+        "rect": {
+          "x": 1079.5,
+          "y": 111,
+          "width": 48,
+          "height": 48,
+          "top": 111,
+          "right": 1127.5,
+          "bottom": 159,
+          "left": 1079.5
+        },
+        "style": {
+          "tag": "BUTTON",
+          "rect": {
+            "x": 1080,
+            "y": 111,
+            "w": 48,
+            "h": 48
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.02px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "50px",
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Become a host",
+        "ariaLabel": null,
+        "href": null,
+        "rect": {
+          "x": 1151.71875,
+          "y": 28,
+          "width": 121.28125,
+          "height": 40,
+          "top": 28,
+          "right": 1273,
+          "bottom": 68,
+          "left": 1151.71875
+        },
+        "style": {
+          "tag": "BUTTON",
+          "rect": {
+            "x": 1152,
+            "y": 28,
+            "w": 121,
+            "h": 40
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "18px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "20px",
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "position": "relative",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "ariaLabel": "Log in or sign up",
+        "href": null,
+        "rect": {
+          "x": 1285,
+          "y": 28,
+          "width": 40,
+          "height": 40,
+          "top": 28,
+          "right": 1325,
+          "bottom": 68,
+          "left": 1285
+        },
+        "style": {
+          "tag": "BUTTON",
+          "rect": {
+            "x": 1285,
+            "y": 28,
+            "w": 40,
+            "h": 40
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgb(242, 242, 242)",
+          "borderRadius": "50%",
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "position": "relative",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "ariaLabel": "Main navigation menu",
+        "href": null,
+        "rect": {
+          "x": 1337,
+          "y": 28,
+          "width": 40,
+          "height": 40,
+          "top": 28,
+          "right": 1377,
+          "bottom": 68,
+          "left": 1337
+        },
+        "style": {
+          "tag": "BUTTON",
+          "rect": {
+            "x": 1337,
+            "y": 28,
+            "w": 40,
+            "h": 40
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgb(242, 242, 242)",
+          "borderRadius": "50%",
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "position": "relative",
+          "zIndex": "auto"
+        }
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Airbnb homepage",
+        "style": {
+          "tag": "H1",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "700",
+          "lineHeight": "40.04px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px",
+          "margin": "0px 0px 15px",
+          "gap": "normal",
+          "position": "absolute",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "H2",
+        "text": "Places to stay in Thika",
+        "href": "/s/Thika/homes?place_id=ChIJF2HGJ1tOLxgRJiwVJuGn-LY&refinement_paths%5B%5D=%2Fhomes&flexible_trip_lengths%5B%5D=weekend_trip&date_picker_type=FLEXIBLE_DATES&search_type=HOMEPAGE_CAROUSEL_CLICK",
+        "style": {
+          "tag": "H2",
+          "rect": {
+            "x": 50,
+            "y": 243,
+            "w": 203,
+            "h": 24
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.02px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "H2",
+        "text": "Popular homes in Nairobi",
+        "href": "/s/Nairobi/homes?place_id=ChIJp0lN2HIRLxgRTJKXslQCz_c&refinement_paths%5B%5D=%2Fhomes&flexible_trip_lengths%5B%5D=weekend_trip&date_picker_type=FLEXIBLE_DATES&search_type=HOMEPAGE_CAROUSEL_CLICK",
+        "style": {
+          "tag": "H2",
+          "rect": {
+            "x": 50,
+            "y": 539,
+            "w": 230,
+            "h": 24
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.02px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "H2",
+        "text": "Check out homes in Malindi",
+        "href": "/s/Malindi/homes?place_id=ChIJk1ahq6iPFRgRnddlggDx68s&refinement_paths%5B%5D=%2Fhomes&flexible_trip_lengths%5B%5D=weekend_trip&date_picker_type=FLEXIBLE_DATES&search_type=HOMEPAGE_CAROUSEL_CLICK",
+        "style": {
+          "tag": "H2",
+          "rect": {
+            "x": 50,
+            "y": 852,
+            "w": 254,
+            "h": 24
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.02px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "H2",
+        "text": "Inspiration for future getaways",
+        "style": {
+          "tag": "H2",
+          "rect": {
+            "x": 48,
+            "y": 1203,
+            "w": 1329,
+            "h": 26
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "22px",
+          "fontWeight": "500",
+          "lineHeight": "26px",
+          "letterSpacing": "-0.44px",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px",
+          "margin": "0px 0px 8px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "H2",
+        "text": "Site Footer",
+        "style": {
+          "tag": "H2",
+          "rect": {
+            "x": 48,
+            "y": 1514,
+            "w": 1,
+            "h": 30
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "21px",
+          "fontWeight": "700",
+          "lineHeight": "30.03px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px",
+          "margin": "0px 0px 15px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "H3",
+        "text": "Support",
+        "style": {
+          "tag": "H3",
+          "rect": {
+            "x": 48,
+            "y": 1562,
+            "w": 432,
+            "h": 18
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "18px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px",
+          "margin": "0px 0px 16px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "H3",
+        "text": "Hosting",
+        "style": {
+          "tag": "H3",
+          "rect": {
+            "x": 496,
+            "y": 1562,
+            "w": 432,
+            "h": 18
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "18px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px",
+          "margin": "0px 0px 16px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "H3",
+        "text": "Airbnb",
+        "style": {
+          "tag": "H3",
+          "rect": {
+            "x": 945,
+            "y": 1562,
+            "w": 432,
+            "h": 18
+          },
+          "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "18px",
+          "letterSpacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "0px",
+          "padding": "0px",
+          "margin": "0px 0px 16px",
+          "gap": "normal",
+          "position": "static",
+          "zIndex": "auto"
+        }
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Airbnb Cereal VF",
+        "weight": "normal",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Airbnb Cereal VF",
+        "weight": "normal",
+        "style": "normal",
+        "status": "loaded"
+      }
+    ],
+    "fontFaces": [
+      "@font-face { font-family: \"Airbnb Cereal VF\"; src: url(\"https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_W_Wght.8816d9e5c3b6a860636193e36b6ac4e4.woff2\") format(\"woff2-variations\"); font-style: normal; unicode-range: U+0-3FF, U+500-58F, U+700-74F, U+780-FAFF, U+FE00-FE6F, U+FF00-EFFFF, U+FFFFE-10FFFF; font-display: swap; }",
+      "@font-face { font-family: \"Airbnb Cereal VF\"; src: url(\"https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_Italics_W_Wght.bd5e0f97cea11e9264b40656a83357ec.woff2\") format(\"woff2-variations\"); font-style: italic; unicode-range: U+0-3FF, U+500-58F, U+700-74F, U+780-FAFF, U+FE00-FE6F, U+FF00-EFFFF, U+FFFFE-10FFFF; font-display: swap; }",
+      "@font-face { font-family: \"Airbnb Cereal VF\"; unicode-range: U+600-6FF, U+750-77F; font-style: normal; src: url(\"https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_Arabic_W_Wght.6bee4dd7ab27ef998da2f3a25ae61b48.woff2\") format(\"woff2-variations\"); font-display: swap; }",
+      "@font-face { font-family: \"Airbnb Cereal VF\"; unicode-range: U+400-4FF; font-style: normal; src: url(\"https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_Cyril_W_Wght.df06d21e3ece5673610c24f0090979ff.woff2\") format(\"woff2-variations\"); font-display: swap; }",
+      "@font-face { font-family: \"Airbnb Cereal VF\"; unicode-range: U+590-5FF, U+FB00-FB4F; font-style: normal; src: url(\"https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_Hebrew_W_Wght.8c6defa083bcccea47d68d872b5a2b0c.woff2\") format(\"woff2-variations\"); font-display: swap; }",
+      "@font-face { font-family: \"Airbnb Cereal VF\"; src: url(\"https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_W_Wght.8816d9e5c3b6a860636193e36b6ac4e4.woff2\") format(\"woff2-variations\"); font-style: normal; font-display: swap; }",
+      "@font-face { font-family: \"Airbnb Cereal VF\"; unicode-range: U+900-97F; font-style: normal; src: url(\"https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_Deva_W_Wght.b498e56f4d652dd9addb81cdafd7e6d8.woff2\") format(\"woff2-variations\"); font-display: swap; }",
+      "@font-face { font-family: \"Airbnb Cereal VF\"; unicode-range: U+E00-E7F; font-style: normal; src: url(\"https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_ThaiLp_W_Wght.e40f7fff25db11840de609db35118844.woff2\") format(\"woff2-variations\"); font-display: swap; }",
+      "@font-face { font-family: \"Airbnb Cereal VF\"; unicode-range: U+370-3FF; font-style: normal; src: url(\"https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_Greek_W_Wght.4eec7b9ea9093264b972a6eb2a7f13b8.woff2\") format(\"woff2-variations\"); font-display: swap; }"
+    ],
+    "imageCount": 24,
+    "images": [
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1344748867622974874/original/96c95cb6-60f9-4f32-8c18-87f9a273dafd.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 287,
+        "naturalHeight": 202,
+        "rect": {
+          "x": 48,
+          "y": 285,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1637676055765153697/original/f7e29b7d-3e8b-4bcf-a72d-1898c3358347.jpeg?im_w=240",
+        "alt": "",
+        "naturalWidth": 212,
+        "naturalHeight": 285,
+        "rect": {
+          "x": 240,
+          "y": 285,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1189559305118239162/original/e4084477-d52f-422f-8f20-f998bbc40358.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 303,
+        "naturalHeight": 201,
+        "rect": {
+          "x": 431,
+          "y": 285,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1769448864043123431/original/f2604baf-f534-4417-ba8f-d7821aa73563.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 303,
+        "naturalHeight": 201,
+        "rect": {
+          "x": 623,
+          "y": 285,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1222162999182870462/original/a83a9a79-db28-4940-9ef6-1b7f80a7bc4c.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 269,
+        "naturalHeight": 202,
+        "rect": {
+          "x": 814,
+          "y": 285,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1089265778051695062/original/6cab0cd1-4a2f-40ad-8f89-d0605513f039.jpeg?im_w=240",
+        "alt": "",
+        "naturalWidth": 212,
+        "naturalHeight": 283,
+        "rect": {
+          "x": 1006,
+          "y": 285,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/a9ecd4a0-6f96-4987-a323-b703571cee54.jpg?im_w=320",
+        "alt": "",
+        "naturalWidth": 303,
+        "naturalHeight": 201,
+        "rect": {
+          "x": 1197,
+          "y": 285,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1626743568581219327/original/a942747c-9256-4a61-b6bf-4aeb0dd9db0a.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 269,
+        "naturalHeight": 202,
+        "rect": {
+          "x": 1389,
+          "y": 285,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1765777026576637083/original/502a3846-ac59-4a0b-8a22-9060d89c5b37.jpeg?im_w=240",
+        "alt": "",
+        "naturalWidth": 212,
+        "naturalHeight": 283,
+        "rect": {
+          "x": 48,
+          "y": 581,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1689098785619396003/original/7a648f95-6b3f-4083-bb3c-49d400b47ad0.png?im_w=480",
+        "alt": "",
+        "naturalWidth": 362,
+        "naturalHeight": 202,
+        "rect": {
+          "x": 240,
+          "y": 581,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1414629439473669856/original/7942c6fd-2bb2-45d5-a191-c7bd5e7472d1.png?im_w=320",
+        "alt": "",
+        "naturalWidth": 269,
+        "naturalHeight": 202,
+        "rect": {
+          "x": 431,
+          "y": 581,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjAxMzYxNjE2NjAxNDg1Mw==/original/33ebdb36-aa23-4155-a433-f95e38bcaf70.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 247,
+        "naturalHeight": 202,
+        "rect": {
+          "x": 623,
+          "y": 581,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/miso/Hosting-1205776777381557756/original/64c55205-4033-45c1-a67e-1dd7484d15d1.jpeg?im_w=240",
+        "alt": "",
+        "naturalWidth": 212,
+        "naturalHeight": 212,
+        "rect": {
+          "x": 814,
+          "y": 581,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1547658838578081192/original/a853126d-835a-4657-a65e-6d9a7befa086.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 303,
+        "naturalHeight": 201,
+        "rect": {
+          "x": 1006,
+          "y": 581,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1689782296898041625/original/830666c4-5462-4369-a678-3abe308cb669.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 259,
+        "naturalHeight": 202,
+        "rect": {
+          "x": 1197,
+          "y": 581,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1660836758818733454/original/3fae346e-cdc9-4d33-adee-94c70517b8f2.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 303,
+        "naturalHeight": 201,
+        "rect": {
+          "x": 1389,
+          "y": 581,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/miso/Hosting-799782432920195318/original/94c174a8-e30a-4099-8c63-53670bdab551.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 269,
+        "naturalHeight": 202,
+        "rect": {
+          "x": 48,
+          "y": 894,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1478740374373170658/original/94ba78f2-e476-4b46-b2f3-b65144c013a1.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 303,
+        "naturalHeight": 201,
+        "rect": {
+          "x": 240,
+          "y": 894,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1601934418123586233/original/0822db24-8dad-465a-85e3-9d046821686c.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 269,
+        "naturalHeight": 202,
+        "rect": {
+          "x": 431,
+          "y": 894,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1740907040799496169/original/61101d0b-2e45-4c74-a1ae-71828224b463.jpeg?im_w=240",
+        "alt": "",
+        "naturalWidth": 212,
+        "naturalHeight": 283,
+        "rect": {
+          "x": 623,
+          "y": 894,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1771761314006538526/original/1b4b4cfd-305c-49d5-bffb-fdb3e40479ca.jpeg?im_w=240",
+        "alt": "",
+        "naturalWidth": 212,
+        "naturalHeight": 262,
+        "rect": {
+          "x": 814,
+          "y": 894,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1743270055223634893/original/3ba8aa72-662d-47b3-8772-869b2bc219f1.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 303,
+        "naturalHeight": 201,
+        "rect": {
+          "x": 1006,
+          "y": 894,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1677436872487971495/original/3556f157-433b-4069-bbfe-9a81e5528905.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 303,
+        "naturalHeight": 201,
+        "rect": {
+          "x": 1197,
+          "y": 894,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-51991483/original/70ea603c-7048-4116-8b99-5a6cf451f736.jpeg?im_w=320",
+        "alt": "",
+        "naturalWidth": 303,
+        "naturalHeight": 201,
+        "rect": {
+          "x": 1389,
+          "y": 894,
+          "w": 180,
+          "h": 171
+        },
+        "objectFit": "cover",
+        "borderRadius": "0px"
+      }
+    ],
+    "svgs": [
+      {
+        "viewBox": "0 0 32 32",
+        "w": 16,
+        "h": 16,
+        "label": "Skip to content",
+        "fill": "none",
+        "stroke": "rgb(34, 34, 34)",
+        "color": "rgb(34, 34, 34)",
+        "outerHTML": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" style=\"display:block;fill:none;height:16px;width:16px;stroke:currentColor;stroke-width:4;overflow:visible\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\"><g fill=\"none\"><path d=\"M28 16H2M17 4l11.3 11.3a1 1 0 0 1 0 1.4L17 28\"></path></g></svg>"
+      },
+      {
+        "viewBox": "0 0 3490 1080",
+        "w": 102,
+        "h": 32,
+        "label": "Airbnb homepage",
+        "fill": "rgb(0, 0, 0)",
+        "stroke": "none",
+        "color": "rgb(255, 56, 92)",
+        "outerHTML": "<svg width=\"102\" height=\"32\" viewBox=\"0 0 3490 1080\" style=\"display:block\"><path d=\"M1494.71 456.953C1458.28 412.178 1408.46 389.892 1349.68 389.892C1233.51 389.892 1146.18 481.906 1146.18 605.892C1146.18 729.877 1233.51 821.892 1349.68 821.892C1408.46 821.892 1458.28 799.605 1494.71 754.83L1500.95 810.195H1589.84V401.588H1500.95L1494.71 456.953ZM1369.18 736.895C1295.33 736.895 1242.08 683.41 1242.08 605.892C1242.08 528.373 1295.33 474.888 1369.18 474.888C1443.02 474.888 1495.49 529.153 1495.49 605.892C1495.49 682.63 1443.8 736.895 1369.18 736.895ZM1656.11 810.195H1750.46V401.588H1656.11V810.195ZM948.912 666.715C875.618 506.859 795.308 344.664 713.438 184.809C698.623 155.177 670.554 98.2527 645.603 67.8412C609.736 24.1733 556.715 0.779785 502.915 0.779785C449.115 0.779785 396.094 24.1733 360.227 67.8412C335.277 98.2527 307.207 155.177 292.392 184.809C210.522 344.664 130.212 506.859 56.9187 666.715C47.5621 687.769 24.9504 737.675 16.3736 760.289C6.2373 787.581 0.779297 817.213 0.779297 846.845C0.779297 975.509 101.362 1079.22 235.473 1079.22C346.193 1079.22 434.3 1008.26 502.915 934.18C571.53 1008.26 659.638 1079.22 770.357 1079.22C904.468 1079.22 1005.83 975.509 1005.83 846.845C1005.83 817.213 999.593 787.581 989.457 760.289C980.88 737.675 958.268 687.769 948.912 666.715ZM502.915 810.195C447.555 738.455 396.094 649.56 396.094 577.819C396.094 506.079 446.776 470.209 502.915 470.209C559.055 470.209 610.516 508.419 610.516 577.819C610.516 647.22 558.275 738.455 502.915 810.195ZM770.357 998.902C688.362 998.902 618.032 941.557 555.741 872.656C619.966 792.541 690.826 679.121 690.826 577.819C690.826 458.513 598.04 389.892 502.915 389.892C407.79 389.892 315.784 458.513 315.784 577.819C315.784 679.098 386.145 792.478 450.144 872.593C387.845 941.526 317.491 998.902 235.473 998.902C146.586 998.902 81.0898 931.061 81.0898 846.845C81.0898 826.57 84.2087 807.856 91.2261 788.361C98.2436 770.426 120.855 720.52 130.212 701.025C203.505 541.17 282.256 380.534 364.126 220.679C378.941 191.047 403.891 141.921 422.605 119.307C442.877 94.3538 470.947 81.0975 502.915 81.0975C534.883 81.0975 562.953 94.3538 583.226 119.307C601.939 141.921 626.89 191.047 641.704 220.679C723.574 380.534 802.325 541.17 875.618 701.025C884.975 720.52 907.587 770.426 914.604 788.361C921.622 807.856 925.52 826.57 925.52 846.845C925.52 931.061 859.244 998.902 770.357 998.902ZM3285.71 389.892C3226.91 389.892 3175.97 413.098 3139.91 456.953V226.917H3045.56V810.195H3134.45L3140.69 754.83C3177.12 799.605 3226.94 821.892 3285.71 821.892C3401.89 821.892 3489.22 729.877 3489.22 605.892C3489.22 481.906 3401.89 389.892 3285.71 389.892ZM3266.22 736.895C3191.6 736.895 3139.91 682.63 3139.91 605.892C3139.91 529.153 3191.6 474.888 3266.22 474.888C3340.85 474.888 3393.32 528.373 3393.32 605.892C3393.32 683.41 3340.07 736.895 3266.22 736.895ZM2827.24 389.892C2766.15 389.892 2723.56 418.182 2699.37 456.953L2693.13 401.588H2604.24V810.195H2698.59V573.921C2698.59 516.217 2741.47 474.888 2800.73 474.888C2856.87 474.888 2888.84 513.097 2888.84 578.599V810.195H2983.19V566.903C2983.19 457.733 2923.15 389.892 2827.24 389.892ZM1911.86 460.072L1905.62 401.588H1816.73V810.195H1911.08V604.332C1911.08 532.592 1954.74 486.585 2027.26 486.585C2042.85 486.585 2058.44 488.144 2070.92 492.043V401.588C2059.22 396.91 2044.41 395.35 2028.04 395.35C1978.58 395.35 1936.66 421.177 1911.86 460.072ZM2353.96 389.892C2295.15 389.892 2244.21 413.098 2208.15 456.953V226.917H2113.8V810.195H2202.69L2208.93 754.83C2245.36 799.605 2295.18 821.892 2353.96 821.892C2470.13 821.892 2557.46 729.877 2557.46 605.892C2557.46 481.906 2470.13 389.892 2353.96 389.892ZM2334.46 736.895C2259.84 736.895 2208.15 682.63 2208.15 605.892C2208.15 529.153 2259.84 474.888 2334.46 474.888C2409.09 474.888 2461.56 528.373 2461.56 605.892C2461.56 683.41 2408.31 736.895 2334.46 736.895ZM1703.28 226.917C1669.48 226.917 1642.08 254.326 1642.08 288.13C1642.08 321.934 1669.48 349.343 1703.28 349.343C1737.09 349.343 1764.49 321.934 1764.49 288.13C1764.49 ..."
+      },
+      {
+        "viewBox": "0 0 32 32",
+        "w": 16,
+        "h": 16,
+        "label": "Search",
+        "fill": "none",
+        "stroke": "rgb(255, 255, 255)",
+        "color": "rgb(255, 255, 255)",
+        "outerHTML": "<svg viewBox=\"0 0 32 32\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\" style=\"display: block; fill: none; height: 16px; width: 16px; stroke: currentcolor; stroke-width: 4; overflow: visible;\"><path d=\"m20.666 20.666 10 10\"></path><path d=\"m24.0002 12.6668c0 6.2593-5.0741 11.3334-11.3334 11.3334-6.2592 0-11.3333-5.0741-11.3333-11.3334 0-6.2592 5.0741-11.3333 11.3333-11.3333 6.2593 0 11.3334 5.0741 11.3334 11.3333z\" fill=\"none\"></path></svg>"
+      },
+      {
+        "viewBox": "0 0 32 32",
+        "w": 20,
+        "h": 20,
+        "label": "Log in or sign up",
+        "fill": "none",
+        "stroke": "rgb(34, 34, 34)",
+        "color": "rgb(34, 34, 34)",
+        "outerHTML": "<svg viewBox=\"0 0 32 32\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;fill:none;height:20px;width:20px;stroke:currentColor;stroke-width:2.4;overflow:visible\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\"><g fill=\"none\"><circle cx=\"16\" cy=\"16\" r=\"14\"></circle><path d=\"m26.46 25.62c-1.58-2.81-4.26-4.9-7.46-5.73v-.72c1.79-1.04 3-2.96 3-5.17 0-3.31-2.69-6-6-6s-6 2.69-6 6c0 2.22 1.21 4.14 3 5.17v.72c-3.16.82-5.83 2.87-7.42 5.64\"></path></g></svg>"
+      },
+      {
+        "viewBox": "0 0 32 32",
+        "w": 16,
+        "h": 16,
+        "label": "Main navigation menu",
+        "fill": "none",
+        "stroke": "rgb(34, 34, 34)",
+        "color": "rgb(34, 34, 34)",
+        "outerHTML": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\" style=\"display: block; fill: none; height: 16px; width: 16px; stroke: currentcolor; stroke-width: 3; overflow: visible;\"><g fill=\"none\"><path d=\"M2 16h28M2 24h28M2 8h28\"></path></g></svg>"
+      },
+      {
+        "viewBox": "0 0 32 32",
+        "w": 12,
+        "h": 12,
+        "label": "Places to stay in Thika",
+        "fill": "none",
+        "stroke": "rgb(34, 34, 34)",
+        "color": "rgb(34, 34, 34)",
+        "outerHTML": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\" style=\"display: block; fill: none; height: 12px; width: 12px; stroke: currentcolor; stroke-width: 4; overflow: visible;\"><g fill=\"none\"><path d=\"M28 16H2M17 4l11.3 11.3a1 1 0 0 1 0 1.4L17 28\"></path></g></svg>"
+      },
+      {
+        "viewBox": "0 0 32 32",
+        "w": 12,
+        "h": 12,
+        "label": "Previous in Places to stay in Thika, showing 1–7 of 9 items",
+        "fill": "none",
+        "stroke": "rgb(193, 193, 193)",
+        "color": "rgb(193, 193, 193)",
+        "outerHTML": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\" style=\"display: block; fill: none; height: 12px; width: 12px; stroke: currentcolor; stroke-width: 4; overflow: visible;\"><path fill=\"none\" d=\"M20 28 8.7 16.7a1 1 0 0 1 0-1.4L20 4\"></path></svg>"
+      },
+      {
+        "viewBox": "0 0 32 32",
+        "w": 12,
+        "h": 12,
+        "label": "Next in Places to stay in Thika, showing 1–7 of 9 items",
+        "fill": "none",
+        "stroke": "rgb(34, 34, 34)",
+        "color": "rgb(34, 34, 34)",
+        "outerHTML": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\" style=\"display: block; fill: none; height: 12px; width: 12px; stroke: currentcolor; stroke-width: 4; overflow: visible;\"><path fill=\"none\" d=\"m12 4 11.3 11.3a1 1 0 0 1 0 1.4L12 28\"></path></svg>"
+      },
+      {
+        "viewBox": "0 0 32 32",
+        "w": 24,
+        "h": 24,
+        "label": "Add to wishlist: Home in Thika",
+        "fill": "rgba(0, 0, 0, 0.5)",
+        "stroke": "rgb(255, 255, 255)",
+        "color": "rgb(34, 34, 34)",
+        "outerHTML": "<svg viewBox=\"0 0 32 32\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\" style=\"display: block; fill: rgba(0, 0, 0, 0.5); height: 24px; width: 24px; stroke: var(--palette-always-white); stroke-width: 2; overflow: visible;\"><path d=\"m15.9998 28.6668c7.1667-4.8847 14.3334-10.8844 14.3334-18.1088 0-1.84951-.6993-3.69794-2.0988-5.10877-1.3996-1.4098-3.2332-2.11573-5.0679-2.11573-1.8336 0-3.6683.70593-5.0668 2.11573l-2.0999 2.11677-2.0988-2.11677c-1.3995-1.4098-3.2332-2.11573-5.06783-2.11573-1.83364 0-3.66831.70593-5.06683 2.11573-1.39955 1.41083-2.09984 3.25926-2.09984 5.10877 0 7.2244 7.16667 13.2241 14.3333 18.1088z\"></path></svg>"
+      },
+      {
+        "viewBox": "0 0 32 32",
+        "w": 8,
+        "h": 8,
+        "label": "",
+        "fill": "rgb(108, 108, 108)",
+        "stroke": "none",
+        "color": "rgb(108, 108, 108)",
+        "outerHTML": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" class=\"i1bpxprt atm_bb_idpfg4 atm_gn_1wugsn5 dir dir-ltr\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\" style=\"display: block; height: 8px; width: 8px; fill: currentcolor;\"><path fill-rule=\"evenodd\" d=\"m15.1 1.58-4.13 8.88-9.86 1.27a1 1 0 0 0-.54 1.74l7.3 6.57-1.97 9.85a1 1 0 0 0 1.48 1.06l8.62-5 8.63 5a1 1 0 0 0 1.48-1.06l-1.97-9.85 7.3-6.57a1 1 0 0 0-.55-1.73l-9.86-1.28-4.12-8.88a1 1 0 0 0-1.82 0z\"></path></svg>"
+      },
+      {
+        "viewBox": "0 0 32 32",
+        "w": 12,
+        "h": 12,
+        "label": "Show more",
+        "fill": "none",
+        "stroke": "rgb(34, 34, 34)",
+        "color": "rgb(34, 34, 34)",
+        "outerHTML": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\" style=\"display: block; fill: none; height: 12px; width: 12px; stroke: currentcolor; stroke-width: 5.33333; overflow: visible;\"><path fill=\"none\" d=\"M28 12 16.7 23.3a1 1 0 0 1-1.4 0L4 12\"></path></svg>"
+      },
+      {
+        "viewBox": null,
+        "w": 26,
+        "h": 12,
+        "label": "Your Privacy Choices",
+        "fill": "none",
+        "stroke": "none",
+        "color": "rgb(34, 34, 34)",
+        "outerHTML": "<svg width=\"26\" height=\"12\" fill=\"none\"><rect x=\"0.5\" y=\"0.5\" width=\"25\" height=\"11\" rx=\"5.5\" fill=\"#fff\"></rect><path d=\"M14 1h7a5 5 0 010 10H11l3-10z\" fill=\"#06F\"></path><path d=\"M4.5 6.5l1.774 1.774a.25.25 0 00.39-.049L9.5 3.5\" stroke=\"#06F\" stroke-linecap=\"round\"></path><path d=\"M16.5 3.5L19 6m0 0l2.5 2.5M19 6l2.5-2.5M19 6l-2.5 2.5\" stroke=\"#fff\" stroke-linecap=\"round\"></path><rect x=\"0.5\" y=\"0.5\" width=\"25\" height=\"11\" rx=\"5.5\" stroke=\"#06F\"></rect></svg>"
+      },
+      {
+        "viewBox": "0 0 16 16",
+        "w": 16,
+        "h": 16,
+        "label": "Choose a language",
+        "fill": "rgb(34, 34, 34)",
+        "stroke": "none",
+        "color": "rgb(34, 34, 34)",
+        "outerHTML": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\" style=\"display: block; height: 16px; width: 16px; fill: currentcolor;\"><path d=\"M8 .25a7.77 7.77 0 0 1 7.75 7.78 7.75 7.75 0 0 1-7.52 7.72h-.25A7.75 7.75 0 0 1 .25 8.24v-.25A7.75 7.75 0 0 1 8 .25zm1.95 8.5h-3.9c.15 2.9 1.17 5.34 1.88 5.5H8c.68 0 1.72-2.37 1.93-5.23zm4.26 0h-2.76c-.09 1.96-.53 3.78-1.18 5.08A6.26 6.26 0 0 0 14.17 9zm-9.67 0H1.8a6.26 6.26 0 0 0 3.94 5.08 12.59 12.59 0 0 1-1.16-4.7l-.03-.38zm1.2-6.58-.12.05a6.26 6.26 0 0 0-3.83 5.03h2.75c.09-1.83.48-3.54 1.06-4.81zm2.25-.42c-.7 0-1.78 2.51-1.94 5.5h3.9c-.15-2.9-1.18-5.34-1.89-5.5h-.07zm2.28.43.03.05a12.95 12.95 0 0 1 1.15 5.02h2.75a6.28 6.28 0 0 0-3.93-5.07z\"></path></svg>"
+      },
+      {
+        "viewBox": "0 0 32 32",
+        "w": 16,
+        "h": 16,
+        "label": "Navigate to Facebook",
+        "fill": "rgb(34, 34, 34)",
+        "stroke": "none",
+        "color": "rgb(34, 34, 34)",
+        "outerHTML": "<svg viewBox=\"0 0 32 32\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\" style=\"display: block; height: 16px; width: 16px; fill: currentcolor;\"><path d=\"m15.9700599 1c-8.26766469 0-14.9700599 6.70239521-14.9700599 14.9700599 0 7.0203593 4.83353293 12.9113772 11.3538922 14.5293413v-9.954491h-3.08682633v-4.5748503h3.08682633v-1.9712575c0-5.09520959 2.305988-7.45688623 7.3083832-7.45688623.948503 0 2.58503.18622754 3.2544911.37185629v4.14670654c-.3532934-.0371257-.9670659-.0556886-1.7293414-.0556886-2.454491 0-3.402994.9299401-3.402994 3.3473054v1.6179641h4.8898204l-.8401198 4.5748503h-4.0497006v10.2856287c7.4125749-.8952096 13.1562875-7.2065868 13.1562875-14.860479-.0005988-8.26766469-6.702994-14.9700599-14.9706587-14.9700599z\"></path></svg>"
+      },
+      {
+        "viewBox": "0 0 32 32",
+        "w": 16,
+        "h": 16,
+        "label": "Navigate to Twitter",
+        "fill": "rgb(34, 34, 34)",
+        "stroke": "none",
+        "color": "rgb(34, 34, 34)",
+        "outerHTML": "<svg viewBox=\"0 0 32 32\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\" style=\"display: block; height: 16px; width: 16px; fill: currentcolor;\"><path d=\"m18.461198 13.6964303 10.9224206-12.6964303h-2.5882641l-9.4839364 11.024132-7.57479218-11.024132h-8.73662592l11.4545721 16.6704401-11.4545721 13.3141565h2.58841076l10.01528114-11.6418582 7.9995355 11.6418582h8.7366259l-11.879291-17.2881663zm-3.5451833 4.1208802-1.1605868-1.66-9.23437656-13.20879216h3.97564793l7.45224943 10.65991686 1.1605868 1.66 9.6870415 13.8562592h-3.9756479l-7.9049144-11.3067482z\"></path></svg>"
+      },
+      {
+        "viewBox": "0 0 32 32",
+        "w": 16,
+        "h": 16,
+        "label": "Navigate to Instagram",
+        "fill": "rgb(34, 34, 34)",
+        "stroke": "none",
+        "color": "rgb(34, 34, 34)",
+        "outerHTML": "<svg viewBox=\"0 0 32 32\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" role=\"presentation\" focusable=\"false\" style=\"display: block; height: 16px; width: 16px; fill: currentcolor;\"><path d=\"m9.78762432 1.10490642c-1.596.0753-2.6859.33-3.6387.7044-.9861.3843-1.8219.9-2.6535 1.7346s-1.3437 1.671-1.7253 2.6586c-.3693.9549-.6195 2.0457-.69 3.6426-.0705 1.59689998-.0861 2.11019998-.0783 6.18359998s.0258 4.584.1032 6.1842c.0762 1.5957.33 2.6853.7044 3.6384.3849.9861.9 1.8216 1.7349 2.6535s1.6707 1.3428 2.6607 1.725c.954.3687 2.0451.6201 3.6417.69 1.59659998.0699 2.11049998.0861 6.18269998.0783s4.5849-.0258 6.1848-.1017 2.6838-.3315 3.6372-.7041c.9861-.3858 1.8222-.9 2.6535-1.7352s1.3431-1.6722 1.7244-2.6604c.3696-.954.6207-2.0451.69-3.6405.0699-1.6011.0864-2.1123.0786-6.1851s-.0261-4.5834-.102-6.18299998c-.0759-1.5996-.33-2.6859-.7041-3.6396-.3855-.9861-.9-1.821-1.7346-2.6535s-1.6722-1.344-2.6601-1.7244c-.9546-.3693-2.0451-.621-3.6417-.69s-2.1105-.0867-6.1842-.0789-4.5837.0252-6.18359998.1032m.1752 27.11639998c-1.4625-.0636-2.2566-.3066-2.7858-.51-.7008-.27-1.2-.5964-1.7274-1.1187s-.8514-1.0233-1.125-1.7226c-.2055-.5292-.453-1.3224-.5214-2.7849-.0744-1.5807-.09-2.0553-.0987-6.06s.0066-4.4787.0759-6.05999998c.0624-1.4613.3069-2.2563.51-2.7852.27-.7017.5952-1.2 1.1187-1.7271s1.023-.8517 1.7229-1.1253c.5286-.2064 1.3218-.4518 2.7837-.5214 1.58189998-.075 2.05589998-.09 6.05999998-.0987s4.4793.0063 6.0618.0759c1.4613.0636 2.2566.3057 2.7849.51.7011.27 1.2.5943 1.7271 1.1187s.852 1.0221 1.1256 1.7235c.2067.5271.4521 1.32.5211 2.7828.0753 1.58189998.0924 2.05619998.0996 6.05999998s-.0069 4.4793-.0762 6.06c-.0639 1.4625-.3063 2.2569-.51 2.7867-.27.7005-.5955 1.2-1.1193 1.7268s-1.0227.8514-1.7229 1.125c-.528.2061-1.3221.4521-2.7828.5217-1.5819.0744-2.0559.09-6.0615.0987s-4.4781-.0075-6.05999998-.0759m12.22799748-20.23829998c.0012175.72808507.4409323 1.38373514 1.114083 1.66118326s1.4471512.12204713 1.9610409-.39373063.6664512-1.2903429.3865363-1.96247162c-.2799148-.67212872-.937173-1.10943617-1.6652577-1.10798463-.9938786.00199-1.7980584.80912438-1.7964025 1.80300362m-13.89301175 8.03189998c.00841427 4.254 3.46321425 7.6947 7.71631425 7.6866143 4.2531-.0081143 7.6962-3.4626143 7.6881143-7.7166143-.0081143-4.254-3.4638143-7.69559998-7.7175143-7.68721533-4.2537.00841535-7.69499998 3.46381533-7.68691425 7.71721533m2.70180425-.0054c-.0054522-2.761471 2.2287325-5.0045146 4.9902035-5.0099904 2.761471-.0054558 5.0045175 2.228726 5.009997 4.990197.0054593 2.761471-2.2287195 5.0045204-4.9901905 5.0100045-1.3261582.0027764-2.5990901-.5214481-3.5386825-1.4573271s-1.4688535-2.2067251-1.4713275-3.532884\"></path></svg>"
+      }
+    ],
+    "cardGroups": [],
+    "footerData": {
+      "style": {
+        "tag": "FOOTER",
+        "rect": {
+          "x": 0,
+          "y": 1514,
+          "w": 1425,
+          "h": 745
+        },
+        "fontFamily": "\"Airbnb Cereal VF\", Circular, -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20.02px",
+        "letterSpacing": "normal",
+        "color": "rgb(34, 34, 34)",
+        "backgroundColor": "rgb(247, 247, 247)",
+        "borderRadius": "0px",
+        "padding": "0px 0px 80px",
+        "margin": "0px",
+        "gap": "normal",
+        "position": "relative",
+        "zIndex": "auto"
+      },
+      "text": "Site Footer\nSupport\nHelp Center\nGet help with a safety issue\nAirCover\nTravel insurance\nAnti-discrimination\nDisability support\nCancellation options\nReport neighborhood concern\nHosting\nAirbnb your home\nAirbnb your hotel\nAirbnb your experience\nAirbnb your service\nAirCover for Hosts\nEarnings Protection\nHosting resources\nCommunity Center\nHosting responsibly\nAirbnb-friendly apartments\nJoin a free hosting class\nFind a co‑host\nRefer a host\nAirbnb\n2026 Summer Release\nNewsroom\nCareers\nInvestors\nGift cards\nRefer a friend to try experiences\nRefer a friend to try services\nAirbnb.org emergency stays\nFooter section\n© 2026 Airbnb, Inc.·Privacy·Terms·Your Privacy Choices\nEnglish (US)\nKES",
+      "links": [
+        {
+          "tag": "A",
+          "text": "Help Center",
+          "href": "/help/home?from=footer",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Get help with a safety issue",
+          "href": "/help/contact-us?entry=DESKTOP_FOOTER_SAFETY",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "AirCover",
+          "href": "/help/article/3218",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Travel insurance",
+          "href": "/travelinsurance",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Anti-discrimination",
+          "href": "/against-discrimination",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Disability support",
+          "href": "/accessibility",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Cancellation options",
+          "href": "/help/article/2701/extenuating-circumstances-policy-and-the-coronavirus-covid19",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Report neighborhood concern",
+          "href": "/neighbors",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Airbnb your home",
+          "href": "/host/homes?from_footer=1",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Airbnb your hotel",
+          "href": "/e/host-hotels",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Airbnb your experience",
+          "href": "/host/experiences",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Airbnb your service",
+          "href": "/host/services",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "AirCover for Hosts",
+          "href": "/aircover-for-hosts",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Earnings Protection",
+          "href": "/earnings-protection-insurance",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Hosting resources",
+          "href": "/resources",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Community Center",
+          "href": "https://community.withairbnb.com/t5/Community-Center/ct-p/community-center",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Hosting responsibly",
+          "href": "/help/responsible-hosting",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Airbnb-friendly apartments",
+          "href": "/airbnb-friendly",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Join a free hosting class",
+          "href": "/e/intro-to-hosting",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Find a co‑host",
+          "href": "/host/co-hosts",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Refer a host",
+          "href": "/refer",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "2026 Summer Release",
+          "href": "/release",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Newsroom",
+          "href": "/press/news",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Careers",
+          "href": "/careers",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Investors",
+          "href": "https://investors.airbnb.com",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Gift cards",
+          "href": "/giftcards",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Refer a friend to try experiences",
+          "href": "/invite/experiences",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Refer a friend to try services",
+          "href": "/invite/services",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Airbnb.org emergency stays",
+          "href": "https://www.airbnb.org?locale=en",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "English (US)",
+          "href": null,
+          "ariaLabel": "Choose a language",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "KES",
+          "href": null,
+          "ariaLabel": "Choose a currency",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "href": "https://www.facebook.com/airbnb",
+          "ariaLabel": "Navigate to Facebook",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "href": "https://twitter.com/airbnb",
+          "ariaLabel": "Navigate to Twitter",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "href": "https://instagram.com/airbnb",
+          "ariaLabel": "Navigate to Instagram",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Privacy",
+          "href": "/terms/privacy_policy",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Terms",
+          "href": "/terms",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Your Privacy Choices",
+          "href": "/help/sale-share-opt-out",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "English (US)",
+          "href": null,
+          "ariaLabel": "Choose a language",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "KES",
+          "href": null,
+          "ariaLabel": "Choose a currency",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "href": "https://www.facebook.com/airbnb",
+          "ariaLabel": "Navigate to Facebook",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "href": "https://twitter.com/airbnb",
+          "ariaLabel": "Navigate to Twitter",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "href": "https://instagram.com/airbnb",
+          "ariaLabel": "Navigate to Instagram",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Privacy",
+          "href": "/terms/privacy_policy",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Terms",
+          "href": "/terms",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Your Privacy Choices",
+          "href": "/help/sale-share-opt-out",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Privacy",
+          "href": "/terms/privacy_policy",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Terms",
+          "href": "/terms",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "Your Privacy Choices",
+          "href": "/help/sale-share-opt-out",
+          "ariaLabel": null,
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "English (US)",
+          "href": null,
+          "ariaLabel": "Choose a language",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "KES",
+          "href": null,
+          "ariaLabel": "Choose a currency",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "href": "https://www.facebook.com/airbnb",
+          "ariaLabel": "Navigate to Facebook",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "href": "https://twitter.com/airbnb",
+          "ariaLabel": "Navigate to Twitter",
+          "role": null,
+          "ariaSelected": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "href": "https://instagram.com/airbnb",
+          "ariaLabel": "Navigate to Instagram",
+          "role": null,
+          "ariaSelected": null
+        }
+      ]
+    }
+  }
+}

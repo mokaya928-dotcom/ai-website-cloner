@@ -11,7 +11,7 @@ Recreate the supplied pages in the current app. Match the source before adding a
 
 Read project instructions, the actual framework/scripts, and existing routes. Open the source URLs with the available browser. Prefer direct HTTP, asset tools, or APIs for extraction when practical; use the browser to establish appearance and behavior.
 
-Record a short source-to-local route map and the files each page owns. Follow the app's conventions; in this template use `src/app/`, `src/components/sites/<site>/`, `public/sites/<site>/`, and `docs/research/<site>/`. Give origins, pages, and downloads distinct names; add a port or URL hash when readable names collide.
+Record a short source-to-local route map and the files each page owns. Follow the app's conventions; in this template use `src/app/` (including `src/app/api/` for data endpoints), `src/components/sites/<site>/` (UI components only), `src/data/<site>/` (listing and domain datasets), `src/lib/<site>/`, `src/types/`, `public/sites/<site>/`, and `docs/research/<site>/`. Do not store listing datasets inside `src/components/`. Give origins, pages, and downloads distinct names; add a port or URL hash when readable names collide.
 
 - A first root clone may replace the untouched template homepage.
 - Preserve source pathnames for multiple pages from one origin. Query/fragment variations usually represent states of the same route; reproduce those states.

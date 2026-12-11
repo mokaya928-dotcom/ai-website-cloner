@@ -1,0 +1,482 @@
+{
+  "font": {
+    "url": "https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_W_Wght.8816d9e5c3b6a860636193e36b6ac4e4.woff2",
+    "localPath": "/sites/airbnb/fonts/AirbnbCerealVF.woff2",
+    "contentType": "font/woff2",
+    "bytes": 67812
+  },
+  "icons": [
+    {
+      "name": "nav-icon-0",
+      "url": "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-search-bar-icons/original/a32adab1-f9df-47e1-a411-bdff91b579c3.png?im_w=240",
+      "localPath": "/sites/airbnb/icons/nav-icon-0.webp",
+      "contentType": "image/webp",
+      "bytes": 3296
+    },
+    {
+      "name": "nav-icon-1",
+      "url": "https://a0.muscache.com/im/pictures/AirbnbPlatformAssets/AirbnbPlatformAssets-search-bar-icons/original/a811de29-114f-43a0-b8c5-698d4564bd04.png?im_w=240",
+      "localPath": "/sites/airbnb/icons/nav-icon-1.webp",
+      "contentType": "image/webp",
+      "bytes": 4902
+    },
+    {
+      "name": "nav-icon-2",
+      "url": "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-search-bar-icons/original/3d67e9a9-520a-49ee-b439-7b3a75ea814d.png?im_w=240",
+      "localPath": "/sites/airbnb/icons/nav-icon-2.webp",
+      "contentType": "image/webp",
+      "bytes": 2434
+    },
+    {
+      "name": "nav-icon-3",
+      "url": "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-search-bar-icons/original/e47ab655-027b-4679-b2e6-df1c99a5c33d.png?im_w=240",
+      "localPath": "/sites/airbnb/icons/nav-icon-3.webp",
+      "contentType": "image/webp",
+      "bytes": 2694
+    },
+    {
+      "name": "nav-icon-4",
+      "url": "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-search-bar-icons/original/4aae4ed7-5939-4e76-b100-e69440ebeae4.png?im_w=240",
+      "localPath": "/sites/airbnb/icons/nav-icon-4.webp",
+      "contentType": "image/webp",
+      "bytes": 6690
+    },
+    {
+      "name": "orthographic-icon",
+      "url": "https://a0.muscache.com/im/pictures/AirbnbPlatformAssets/AirbnbPlatformAssets-orthographic-images/original/0155f547-5eff-43f8-907e-85d5fc9fff82.png?im_w=240",
+      "localPath": "/sites/airbnb/icons/orthographic-icon.webp",
+      "contentType": "image/webp",
+      "bytes": 4794
+    },
+    {
+      "name": "host-figurine",
+      "url": "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-UserProfile/original/5347d650-16de-4f5a-a38e-79edc988befa.png?im_w=120",
+      "localPath": "/sites/airbnb/icons/host-figurine.webp",
+      "contentType": "image/webp",
+      "bytes": 3658
+    },
+    {
+      "name": "dest-nearby",
+      "url": "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-hawaii-autosuggest-destination-icons-2/original/ea5e5ee3-e9d8-48a1-b7e9-1003bf6fe850.png?im_w=120",
+      "localPath": "/sites/airbnb/icons/dest-nearby.webp",
+      "contentType": "image/webp",
+      "bytes": 1536
+    },
+    {
+      "name": "dest-nairobi",
+      "url": "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-hawaii-autosuggest-destination-icons-2/original/9bb572b3-2857-4fd2-9200-cafc06918688.png?im_w=120",
+      "localPath": "/sites/airbnb/icons/dest-nairobi.webp",
+      "contentType": "image/webp",
+      "bytes": 1622
+    },
+    {
+      "name": "dest-mombasa",
+      "url": "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-hawaii-autosuggest-destination-icons-2/original/ab47aaeb-3db7-4d77-8e3d-a95c74eb81fa.png?im_w=120",
+      "localPath": "/sites/airbnb/icons/dest-mombasa.webp",
+      "contentType": "image/webp",
+      "bytes": 1566
+    },
+    {
+      "name": "dest-dar",
+      "url": "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-hawaii-autosuggest-destination-icons-1/original/6b10cdb5-aa29-499c-9a31-8c671f8ec585.png?im_w=120",
+      "localPath": "/sites/airbnb/icons/dest-dar.webp",
+      "contentType": "image/webp",
+      "bytes": 926
+    },
+    {
+      "name": "dest-capetown",
+      "url": "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-hawaii-autosuggest-destination-icons-1/original/fa32e243-625d-486b-80d2-0a1bd74e214f.png?im_w=120",
+      "localPath": "/sites/airbnb/icons/dest-capetown.webp",
+      "contentType": "image/webp",
+      "bytes": 1388
+    },
+    {
+      "name": "dest-palmbeach",
+      "url": "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-hawaii-autosuggest-destination-icons-2/original/b547ed77-1db6-40d9-bbff-656fdb66c67e.png?im_w=120",
+      "localPath": "/sites/airbnb/icons/dest-palmbeach.webp",
+      "contentType": "image/webp",
+      "bytes": 1196
+    },
+    {
+      "name": "dest-nakuru",
+      "url": "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-hawaii-autosuggest-destination-icons-2/original/4f56182b-d556-45ec-95bb-067be0ba62fe.png?im_w=120",
+      "localPath": "/sites/airbnb/icons/dest-nakuru.webp",
+      "contentType": "image/webp",
+      "bytes": 1618
+    }
+  ],
+  "listings": {
+    "https://a0.muscache.com/im/pictures/a9ecd4a0-6f96-4987-a323-b703571cee54.jpg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/a9ecd4a0-6f96-4987-a323-b703571cee54.jpg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s0-c6.webp",
+      "contentType": "image/webp",
+      "bytes": 35326
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1626743568581219327/original/a942747c-9256-4a61-b6bf-4aeb0dd9db0a.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1626743568581219327/original/a942747c-9256-4a61-b6bf-4aeb0dd9db0a.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s0-c7.webp",
+      "contentType": "image/webp",
+      "bytes": 16602
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1089265778051695062/original/6cab0cd1-4a2f-40ad-8f89-d0605513f039.jpeg?im_w=240": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1089265778051695062/original/6cab0cd1-4a2f-40ad-8f89-d0605513f039.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s0-c5.webp",
+      "contentType": "image/webp",
+      "bytes": 41048
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1637676055765153697/original/f7e29b7d-3e8b-4bcf-a72d-1898c3358347.jpeg?im_w=240": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1637676055765153697/original/f7e29b7d-3e8b-4bcf-a72d-1898c3358347.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s0-c1.webp",
+      "contentType": "image/webp",
+      "bytes": 72154
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1769448864043123431/original/f2604baf-f534-4417-ba8f-d7821aa73563.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1769448864043123431/original/f2604baf-f534-4417-ba8f-d7821aa73563.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s0-c3.webp",
+      "contentType": "image/webp",
+      "bytes": 45898
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-793979909246707819/original/8479d9c8-8963-4ed6-b249-a94b60f7f964.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-793979909246707819/original/8479d9c8-8963-4ed6-b249-a94b60f7f964.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s1-c0.webp",
+      "contentType": "image/webp",
+      "bytes": 23574
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTMwNjk5NTkzMDI0MDM4OTA3Nw%3D%3D/original/2a46a474-b447-4ba8-a256-f971112d0b74.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTMwNjk5NTkzMDI0MDM4OTA3Nw%3D%3D/original/2a46a474-b447-4ba8-a256-f971112d0b74.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s1-c1.webp",
+      "contentType": "image/webp",
+      "bytes": 60488
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1344748867622974874/original/96c95cb6-60f9-4f32-8c18-87f9a273dafd.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1344748867622974874/original/96c95cb6-60f9-4f32-8c18-87f9a273dafd.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s0-c0.webp",
+      "contentType": "image/webp",
+      "bytes": 26340
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1222162999182870462/original/a83a9a79-db28-4940-9ef6-1b7f80a7bc4c.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1222162999182870462/original/a83a9a79-db28-4940-9ef6-1b7f80a7bc4c.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s0-c4.webp",
+      "contentType": "image/webp",
+      "bytes": 65814
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1734027114880347786/original/cc64ebc4-b085-415f-97ce-d735faa393ae.jpeg?im_w=240": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1734027114880347786/original/cc64ebc4-b085-415f-97ce-d735faa393ae.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s1-c2.webp",
+      "contentType": "image/webp",
+      "bytes": 52968
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1392060428120684537/original/175b502a-3aae-4197-8ec2-3e892f6aca72.png?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1392060428120684537/original/175b502a-3aae-4197-8ec2-3e892f6aca72.png?im_w=720",
+      "localPath": "/sites/airbnb/listings/s1-c4.webp",
+      "contentType": "image/webp",
+      "bytes": 72614
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1189559305118239162/original/e4084477-d52f-422f-8f20-f998bbc40358.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1189559305118239162/original/e4084477-d52f-422f-8f20-f998bbc40358.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s0-c2.webp",
+      "contentType": "image/webp",
+      "bytes": 68500
+    },
+    "https://a0.muscache.com/im/pictures/miso/Hosting-1332497696615459914/original/27ddb2ff-2c71-4b03-8c38-77f84391ac20.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/miso/Hosting-1332497696615459914/original/27ddb2ff-2c71-4b03-8c38-77f84391ac20.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s1-c7.webp",
+      "contentType": "image/webp",
+      "bytes": 24344
+    },
+    "https://a0.muscache.com/im/pictures/miso/Hosting-799782432920195318/original/94c174a8-e30a-4099-8c63-53670bdab551.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/miso/Hosting-799782432920195318/original/94c174a8-e30a-4099-8c63-53670bdab551.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s2-c0.webp",
+      "contentType": "image/webp",
+      "bytes": 59038
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1563925581811643950/original/d1837464-049a-4740-baca-085ea672a2a4.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1563925581811643950/original/d1837464-049a-4740-baca-085ea672a2a4.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s1-c5.webp",
+      "contentType": "image/webp",
+      "bytes": 39534
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1601934418123586233/original/0822db24-8dad-465a-85e3-9d046821686c.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1601934418123586233/original/0822db24-8dad-465a-85e3-9d046821686c.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s2-c2.webp",
+      "contentType": "image/webp",
+      "bytes": 30306
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1226049612458609380/original/a6237874-108f-44f5-b0e2-5b03c719df19.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1226049612458609380/original/a6237874-108f-44f5-b0e2-5b03c719df19.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s1-c6.webp",
+      "contentType": "image/webp",
+      "bytes": 37384
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1136584716028888003/original/5ce763aa-b02c-4d34-ae92-ca31d68b6086.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1136584716028888003/original/5ce763aa-b02c-4d34-ae92-ca31d68b6086.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s1-c3.webp",
+      "contentType": "image/webp",
+      "bytes": 25598
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1478740374373170658/original/94ba78f2-e476-4b46-b2f3-b65144c013a1.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1478740374373170658/original/94ba78f2-e476-4b46-b2f3-b65144c013a1.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s2-c1.webp",
+      "contentType": "image/webp",
+      "bytes": 23692
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1771761314006538526/original/1b4b4cfd-305c-49d5-bffb-fdb3e40479ca.jpeg?im_w=240": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1771761314006538526/original/1b4b4cfd-305c-49d5-bffb-fdb3e40479ca.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s2-c4.webp",
+      "contentType": "image/webp",
+      "bytes": 23606
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1740907040799496169/original/61101d0b-2e45-4c74-a1ae-71828224b463.jpeg?im_w=240": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1740907040799496169/original/61101d0b-2e45-4c74-a1ae-71828224b463.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s2-c3.webp",
+      "contentType": "image/webp",
+      "bytes": 39014
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1765777026576637083/original/502a3846-ac59-4a0b-8a22-9060d89c5b37.jpeg?im_w=240": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1765777026576637083/original/502a3846-ac59-4a0b-8a22-9060d89c5b37.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s3-c0.webp",
+      "contentType": "image/webp",
+      "bytes": 104066
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1689098785619396003/original/7a648f95-6b3f-4083-bb3c-49d400b47ad0.png?im_w=480": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1689098785619396003/original/7a648f95-6b3f-4083-bb3c-49d400b47ad0.png?im_w=720",
+      "localPath": "/sites/airbnb/listings/s3-c1.webp",
+      "contentType": "image/webp",
+      "bytes": 50002
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1677436872487971495/original/3556f157-433b-4069-bbfe-9a81e5528905.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1677436872487971495/original/3556f157-433b-4069-bbfe-9a81e5528905.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s2-c6.webp",
+      "contentType": "image/webp",
+      "bytes": 32538
+    },
+    "https://a0.muscache.com/im/pictures/miso/Hosting-1205776777381557756/original/64c55205-4033-45c1-a67e-1dd7484d15d1.jpeg?im_w=240": {
+      "url": "https://a0.muscache.com/im/pictures/miso/Hosting-1205776777381557756/original/64c55205-4033-45c1-a67e-1dd7484d15d1.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s3-c4.webp",
+      "contentType": "image/webp",
+      "bytes": 93956
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1414629439473669856/original/7942c6fd-2bb2-45d5-a191-c7bd5e7472d1.png?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1414629439473669856/original/7942c6fd-2bb2-45d5-a191-c7bd5e7472d1.png?im_w=720",
+      "localPath": "/sites/airbnb/listings/s3-c2.webp",
+      "contentType": "image/webp",
+      "bytes": 42490
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-51991483/original/70ea603c-7048-4116-8b99-5a6cf451f736.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-51991483/original/70ea603c-7048-4116-8b99-5a6cf451f736.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s2-c7.webp",
+      "contentType": "image/webp",
+      "bytes": 40394
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjAxMzYxNjE2NjAxNDg1Mw==/original/33ebdb36-aa23-4155-a433-f95e38bcaf70.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTUwMjAxMzYxNjE2NjAxNDg1Mw==/original/33ebdb36-aa23-4155-a433-f95e38bcaf70.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s3-c3.webp",
+      "contentType": "image/webp",
+      "bytes": 28158
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1689782296898041625/original/830666c4-5462-4369-a678-3abe308cb669.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1689782296898041625/original/830666c4-5462-4369-a678-3abe308cb669.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s3-c6.webp",
+      "contentType": "image/webp",
+      "bytes": 36390
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1743270055223634893/original/3ba8aa72-662d-47b3-8772-869b2bc219f1.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1743270055223634893/original/3ba8aa72-662d-47b3-8772-869b2bc219f1.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s2-c5.webp",
+      "contentType": "image/webp",
+      "bytes": 25694
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1547658838578081192/original/a853126d-835a-4657-a65e-6d9a7befa086.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1547658838578081192/original/a853126d-835a-4657-a65e-6d9a7befa086.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s3-c5.webp",
+      "contentType": "image/webp",
+      "bytes": 27666
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1660836758818733454/original/3fae346e-cdc9-4d33-adee-94c70517b8f2.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1660836758818733454/original/3fae346e-cdc9-4d33-adee-94c70517b8f2.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s3-c7.webp",
+      "contentType": "image/webp",
+      "bytes": 37394
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1745693932995290937/original/4869e0bd-ef2c-4d81-82c5-36f0f94a9b29.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1745693932995290937/original/4869e0bd-ef2c-4d81-82c5-36f0f94a9b29.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s4-c1.webp",
+      "contentType": "image/webp",
+      "bytes": 31748
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1621182989297601925/original/735a5e9a-0dc1-44bc-a5f3-117641fa548b.png?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1621182989297601925/original/735a5e9a-0dc1-44bc-a5f3-117641fa548b.png?im_w=720",
+      "localPath": "/sites/airbnb/listings/s4-c4.webp",
+      "contentType": "image/webp",
+      "bytes": 21018
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1739206477352648893/original/dfe4d893-a68e-4c72-a433-8d171b23af7e.jpeg?im_w=240": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1739206477352648893/original/dfe4d893-a68e-4c72-a433-8d171b23af7e.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s4-c0.webp",
+      "contentType": "image/webp",
+      "bytes": 61214
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1775550787003369141/original/71d4cebc-6766-4fdb-8a77-77b247fd9804.png?im_w=240": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1775550787003369141/original/71d4cebc-6766-4fdb-8a77-77b247fd9804.png?im_w=720",
+      "localPath": "/sites/airbnb/listings/s4-c7.webp",
+      "contentType": "image/webp",
+      "bytes": 38552
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1689919701825373352/original/d150ea95-207e-4c61-89ce-3353dc5984b1.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1689919701825373352/original/d150ea95-207e-4c61-89ce-3353dc5984b1.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s4-c6.webp",
+      "contentType": "image/webp",
+      "bytes": 34324
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1665861558766980250/original/71b3f616-3ea9-4f69-a90c-3169f458c7c7.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1665861558766980250/original/71b3f616-3ea9-4f69-a90c-3169f458c7c7.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s4-c2.webp",
+      "contentType": "image/webp",
+      "bytes": 42704
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1815751989151902520/original/4db2b502-fd28-4c39-b50e-197aa47113c6.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1815751989151902520/original/4db2b502-fd28-4c39-b50e-197aa47113c6.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s4-c3.webp",
+      "contentType": "image/webp",
+      "bytes": 27220
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1792824000823697014/original/073ce858-6895-4a52-a279-853e85bb60c9.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1792824000823697014/original/073ce858-6895-4a52-a279-853e85bb60c9.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s4-c5.webp",
+      "contentType": "image/webp",
+      "bytes": 21134
+    },
+    "https://a0.muscache.com/im/pictures/miso/Hosting-1355135089636684382/original/3d634b20-f798-4330-978e-3adf2d35b82b.png?im_w=480": {
+      "url": "https://a0.muscache.com/im/pictures/miso/Hosting-1355135089636684382/original/3d634b20-f798-4330-978e-3adf2d35b82b.png?im_w=720",
+      "localPath": "/sites/airbnb/listings/s5-c1.webp",
+      "contentType": "image/webp",
+      "bytes": 37000
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1813904874114061768/original/dcfd0424-14ec-4cbd-9ee8-38656893b4a8.png?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1813904874114061768/original/dcfd0424-14ec-4cbd-9ee8-38656893b4a8.png?im_w=720",
+      "localPath": "/sites/airbnb/listings/s5-c2.webp",
+      "contentType": "image/webp",
+      "bytes": 24798
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1648596827390639181/original/e9b3ea92-8e26-4488-983b-7961900eeec1.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1648596827390639181/original/e9b3ea92-8e26-4488-983b-7961900eeec1.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s5-c0.webp",
+      "contentType": "image/webp",
+      "bytes": 18908
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1617210022983316231/original/f64b72ad-0f98-4c0e-92fc-de903a582ff9.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1617210022983316231/original/f64b72ad-0f98-4c0e-92fc-de903a582ff9.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s5-c3.webp",
+      "contentType": "image/webp",
+      "bytes": 41282
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTM4MjQyNDQ3NzkwNTQ1MTc2MQ==/original/18bdf621-7e59-42c9-bc62-e0f55ffdfd35.jpeg?im_w=240": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTM4MjQyNDQ3NzkwNTQ1MTc2MQ==/original/18bdf621-7e59-42c9-bc62-e0f55ffdfd35.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s5-c5.webp",
+      "contentType": "image/webp",
+      "bytes": 81768
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1806535110833498478/original/4c65ef8b-9c9f-4b36-b5b0-9e52887e5f5d.png?im_w=480": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1806535110833498478/original/4c65ef8b-9c9f-4b36-b5b0-9e52887e5f5d.png?im_w=720",
+      "localPath": "/sites/airbnb/listings/s5-c4.webp",
+      "contentType": "image/webp",
+      "bytes": 29222
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1581805311900937613/original/5a4a03ce-7605-4f4b-9b2f-3eb1d2c9ede6.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1581805311900937613/original/5a4a03ce-7605-4f4b-9b2f-3eb1d2c9ede6.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s6-c1.webp",
+      "contentType": "image/webp",
+      "bytes": 16468
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1675626417395520343/original/9e465abb-7b95-4cee-88f6-20d7859ab874.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1675626417395520343/original/9e465abb-7b95-4cee-88f6-20d7859ab874.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s5-c7.webp",
+      "contentType": "image/webp",
+      "bytes": 21852
+    },
+    "https://a0.muscache.com/im/pictures/miso/Hosting-53303683/original/4b787fae-b841-417c-bc70-5b4dd2f8b586.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/miso/Hosting-53303683/original/4b787fae-b841-417c-bc70-5b4dd2f8b586.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s6-c0.webp",
+      "contentType": "image/webp",
+      "bytes": 33870
+    },
+    "https://a0.muscache.com/im/pictures/prohost-api/Hosting-1204195298315090369/original/cab40a94-91ef-41f3-a239-a366937aacc7.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/prohost-api/Hosting-1204195298315090369/original/cab40a94-91ef-41f3-a239-a366937aacc7.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s6-c3.webp",
+      "contentType": "image/webp",
+      "bytes": 25418
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1776127872080954489/original/c68bce2c-4a68-46f2-a349-327aaab5daad.png?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1776127872080954489/original/c68bce2c-4a68-46f2-a349-327aaab5daad.png?im_w=720",
+      "localPath": "/sites/airbnb/listings/s6-c2.webp",
+      "contentType": "image/webp",
+      "bytes": 41878
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1765898625484511873/original/7f19c497-c284-4279-bed5-e61fbfe2afbe.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1765898625484511873/original/7f19c497-c284-4279-bed5-e61fbfe2afbe.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s6-c4.webp",
+      "contentType": "image/webp",
+      "bytes": 13034
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1188156297655894069/original/fae7bd8f-0636-402e-92d6-03419782e524.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1188156297655894069/original/fae7bd8f-0636-402e-92d6-03419782e524.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s6-c5.webp",
+      "contentType": "image/webp",
+      "bytes": 16074
+    },
+    "https://a0.muscache.com/im/pictures/miso/Hosting-17012416/original/65b8d71c-a60b-431b-89d7-95d4deaad100.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/miso/Hosting-17012416/original/65b8d71c-a60b-431b-89d7-95d4deaad100.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s6-c6.webp",
+      "contentType": "image/webp",
+      "bytes": 36892
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1109540076776322283/original/e6246309-bd4f-4574-9d46-a80cb5434bcb.jpeg?im_w=240": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1109540076776322283/original/e6246309-bd4f-4574-9d46-a80cb5434bcb.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s7-c0.webp",
+      "contentType": "image/webp",
+      "bytes": 111674
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1715733025401042030/original/8cfded6f-e765-4f73-8ce5-d54e9efa08f1.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1715733025401042030/original/8cfded6f-e765-4f73-8ce5-d54e9efa08f1.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s7-c5.webp",
+      "contentType": "image/webp",
+      "bytes": 96820
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1657842346216478199/original/0411c13f-e2aa-43f0-a6e0-8c2b2355002f.jpeg?im_w=240": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1657842346216478199/original/0411c13f-e2aa-43f0-a6e0-8c2b2355002f.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s7-c1.webp",
+      "contentType": "image/webp",
+      "bytes": 80960
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1235529440343632538/original/f4194bb8-e303-45fb-9338-68958e4557af.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1235529440343632538/original/f4194bb8-e303-45fb-9338-68958e4557af.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s7-c7.webp",
+      "contentType": "image/webp",
+      "bytes": 65986
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-51393954/original/5eed87c9-2daa-48b0-a904-8351124c52f2.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-51393954/original/5eed87c9-2daa-48b0-a904-8351124c52f2.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s7-c2.webp",
+      "contentType": "image/webp",
+      "bytes": 71200
+    },
+    "https://a0.muscache.com/im/pictures/miso/Hosting-45132525/original/f3b0b0ff-d149-47e6-8901-fa065d1c2fb2.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/miso/Hosting-45132525/original/f3b0b0ff-d149-47e6-8901-fa065d1c2fb2.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s7-c4.webp",
+      "contentType": "image/webp",
+      "bytes": 52142
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1637056805611139619/original/0a49eb32-91d5-4fc8-b668-333391e1331e.jpeg?im_w=480": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1637056805611139619/original/0a49eb32-91d5-4fc8-b668-333391e1331e.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s7-c3.webp",
+      "contentType": "image/webp",
+      "bytes": 43062
+    },
+    "https://a0.muscache.com/im/pictures/hosting/Hosting-1547817634656007961/original/1a93807d-0c6c-41a5-bb34-bd725ceafc32.jpeg?im_w=320": {
+      "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1547817634656007961/original/1a93807d-0c6c-41a5-bb34-bd725ceafc32.jpeg?im_w=720",
+      "localPath": "/sites/airbnb/listings/s7-c6.webp",
+      "contentType": "image/webp",
+      "bytes": 88394
+    }
+  }
+}

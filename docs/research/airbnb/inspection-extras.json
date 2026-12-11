@@ -1,0 +1,4060 @@
+{
+  "inspTabs": [
+    {
+      "text": "Popular",
+      "role": "tab"
+    },
+    {
+      "text": "Arts & culture",
+      "role": "tab"
+    },
+    {
+      "text": "Beach",
+      "role": "tab"
+    },
+    {
+      "text": "Mountains",
+      "role": "tab"
+    },
+    {
+      "text": "Outdoors",
+      "role": "tab"
+    },
+    {
+      "text": "Things to do",
+      "role": "tab"
+    },
+    {
+      "text": "Travel tips & inspiration",
+      "role": "tab"
+    },
+    {
+      "text": "Airbnb-friendly apartments",
+      "role": "tab"
+    }
+  ],
+  "inspirationData": {
+    "Popular": [
+      {
+        "title": "Kauai",
+        "subtitle": "Cottage rentals",
+        "href": "/kauai-hi/stays/cottages"
+      },
+      {
+        "title": "Whistler",
+        "subtitle": "Monthly Rentals",
+        "href": "/whistler-canada/stays/monthly"
+      },
+      {
+        "title": "Charlotte",
+        "subtitle": "Villa rentals",
+        "href": "/charlotte-nc/stays/villas"
+      },
+      {
+        "title": "Dallas",
+        "subtitle": "Villa rentals",
+        "href": "/dallas-tx/stays/villas"
+      },
+      {
+        "title": "Galveston",
+        "subtitle": "Monthly Rentals",
+        "href": "/galveston-tx/stays/monthly"
+      },
+      {
+        "title": "Daytona Beach",
+        "subtitle": "Apartment rentals",
+        "href": "/daytona-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Sacramento",
+        "subtitle": "Monthly Rentals",
+        "href": "/sacramento-ca/stays/monthly"
+      },
+      {
+        "title": "Jersey City",
+        "subtitle": "Condo rentals",
+        "href": "/jersey-city-nj/stays/condos"
+      },
+      {
+        "title": "Oahu",
+        "subtitle": "Apartment rentals",
+        "href": "/oahu-hi/stays/apartments"
+      },
+      {
+        "title": "Washington",
+        "subtitle": "House rentals",
+        "href": "/washington-dc/stays/houses"
+      },
+      {
+        "title": "Athens",
+        "subtitle": "Condo rentals",
+        "href": "/athens-greece/stays/condos"
+      },
+      {
+        "title": "Honolulu",
+        "subtitle": "House rentals",
+        "href": "/honolulu-hi/stays/houses"
+      },
+      {
+        "title": "Dubai",
+        "subtitle": "Villa rentals",
+        "href": "/dubai-united-arab-emirates/stays/villas"
+      },
+      {
+        "title": "San Jose",
+        "subtitle": "Condo rentals",
+        "href": "/san-jose-ca/stays/condos"
+      },
+      {
+        "title": "Savannah",
+        "subtitle": "House rentals",
+        "href": "/savannah-ga/stays/houses"
+      },
+      {
+        "title": "Manhattan",
+        "subtitle": "Apartment rentals",
+        "href": "/manhattan-new-york-ny/stays/apartments"
+      },
+      {
+        "title": "Kansas City",
+        "subtitle": "Vacation rentals",
+        "href": "/kansas-city-mo/stays"
+      },
+      {
+        "title": "San Diego",
+        "subtitle": "House rentals",
+        "href": "/san-diego-ca/stays/houses"
+      },
+      {
+        "title": "Richmond",
+        "subtitle": "Apartment rentals",
+        "href": "/richmond-va/stays/apartments"
+      },
+      {
+        "title": "Memphis",
+        "subtitle": "House rentals",
+        "href": "/memphis-tn/stays/houses"
+      },
+      {
+        "title": "Wilmington",
+        "subtitle": "Vacation rentals",
+        "href": "/wilmington-nc/stays"
+      },
+      {
+        "title": "Key West",
+        "subtitle": "Condo rentals",
+        "href": "/key-west-fl/stays/condos"
+      },
+      {
+        "title": "Kyoto",
+        "subtitle": "Condo rentals",
+        "href": "/kyoto-japan/stays/condos"
+      },
+      {
+        "title": "Charleston",
+        "subtitle": "House rentals",
+        "href": "/charleston-sc/stays/houses"
+      },
+      {
+        "title": "Destin",
+        "subtitle": "Cottage rentals",
+        "href": "/destin-fl/stays/cottages"
+      },
+      {
+        "title": "Pittsburgh",
+        "subtitle": "Monthly Rentals",
+        "href": "/pittsburgh-pa/stays/monthly"
+      },
+      {
+        "title": "St. Petersburg",
+        "subtitle": "House rentals",
+        "href": "/st-petersburg-fl/stays/houses"
+      },
+      {
+        "title": "Tokyo",
+        "subtitle": "Apartment rentals",
+        "href": "/tokyo-japan/stays/apartments"
+      },
+      {
+        "title": "Cleveland",
+        "subtitle": "Condo rentals",
+        "href": "/cleveland-oh/stays/condos"
+      },
+      {
+        "title": "Cincinnati",
+        "subtitle": "Apartment rentals",
+        "href": "/cincinnati-oh/stays/apartments"
+      },
+      {
+        "title": "Brooklyn",
+        "subtitle": "Condo rentals",
+        "href": "/brooklyn-ny/stays/condos"
+      },
+      {
+        "title": "Raleigh",
+        "subtitle": "Apartment rentals",
+        "href": "/raleigh-nc/stays/apartments"
+      },
+      {
+        "title": "San Antonio",
+        "subtitle": "Cabin rentals",
+        "href": "/san-antonio-tx/stays/cabins"
+      },
+      {
+        "title": "Amsterdam",
+        "subtitle": "House rentals",
+        "href": "/amsterdam-netherlands/stays/houses"
+      },
+      {
+        "title": "Osaka",
+        "subtitle": "Villa rentals",
+        "href": "/osaka-japan/stays/villas"
+      },
+      {
+        "title": "Sarasota",
+        "subtitle": "Vacation rentals",
+        "href": "/sarasota-fl/stays"
+      },
+      {
+        "title": "Branson",
+        "subtitle": "Vacation rentals",
+        "href": "/branson-mo/stays"
+      },
+      {
+        "title": "Portland",
+        "subtitle": "Villa rentals",
+        "href": "/portland-or/stays/villas"
+      },
+      {
+        "title": "Minneapolis",
+        "subtitle": "Condo rentals",
+        "href": "/minneapolis-mn/stays/condos"
+      },
+      {
+        "title": "London",
+        "subtitle": "Monthly Rentals",
+        "href": "/london-united-kingdom/stays/monthly"
+      },
+      {
+        "title": "Madrid",
+        "subtitle": "Vacation rentals",
+        "href": "/madrid-spain/stays"
+      },
+      {
+        "title": "Broken Bow",
+        "subtitle": "House rentals",
+        "href": "/broken-bow-ok/stays/houses"
+      },
+      {
+        "title": "Dublin",
+        "subtitle": "Monthly Rentals",
+        "href": "/dublin-ireland/stays/monthly"
+      },
+      {
+        "title": "Milan",
+        "subtitle": "Apartment rentals",
+        "href": "/milan-italy/stays/apartments"
+      },
+      {
+        "title": "Tampa",
+        "subtitle": "Vacation rentals",
+        "href": "/tampa-fl/stays"
+      },
+      {
+        "title": "Florida Keys",
+        "subtitle": "Vacation rentals",
+        "href": "/florida-keys-fl/stays"
+      },
+      {
+        "title": "Santo Domingo",
+        "subtitle": "Vacation rentals",
+        "href": "/santo-domingo-dominican-republic/stays"
+      },
+      {
+        "title": "Ho Chi Minh City",
+        "subtitle": "Condo rentals",
+        "href": "/ho-chi-minh-city-vietnam/stays/condos"
+      },
+      {
+        "title": "Detroit",
+        "subtitle": "House rentals",
+        "href": "/detroit-mi/stays/houses"
+      },
+      {
+        "title": "Albuquerque",
+        "subtitle": "Monthly Rentals",
+        "href": "/albuquerque-nm/stays/monthly"
+      },
+      {
+        "title": "Chicago",
+        "subtitle": "House rentals",
+        "href": "/chicago-il/stays/houses"
+      },
+      {
+        "title": "Gulf Shores",
+        "subtitle": "Villa rentals",
+        "href": "/gulf-shores-al/stays/villas"
+      },
+      {
+        "title": "Barcelona",
+        "subtitle": "House rentals",
+        "href": "/barcelona-spain/stays/houses"
+      },
+      {
+        "title": "West Palm Beach",
+        "subtitle": "Apartment rentals",
+        "href": "/west-palm-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Philadelphia",
+        "subtitle": "Apartment rentals",
+        "href": "/philadelphia-pa/stays/apartments"
+      },
+      {
+        "title": "Atlanta",
+        "subtitle": "Condo rentals",
+        "href": "/atlanta-ga/stays/condos"
+      },
+      {
+        "title": "Santa Barbara",
+        "subtitle": "Villa rentals",
+        "href": "/santa-barbara-ca/stays/villas"
+      },
+      {
+        "title": "Puerto Vallarta",
+        "subtitle": "Condo rentals",
+        "href": "/puerto-vallarta-mexico/stays/condos"
+      },
+      {
+        "title": "Miami Beach",
+        "subtitle": "Condo rentals",
+        "href": "/miami-beach-fl/stays/condos"
+      },
+      {
+        "title": "Indianapolis",
+        "subtitle": "Apartment rentals",
+        "href": "/indianapolis-in/stays/apartments"
+      },
+      {
+        "title": "Porto",
+        "subtitle": "Vacation rentals",
+        "href": "/porto-portugal/stays"
+      },
+      {
+        "title": "Clearwater",
+        "subtitle": "Monthly Rentals",
+        "href": "/clearwater-fl/stays/monthly"
+      },
+      {
+        "title": "St. Augustine",
+        "subtitle": "Apartment rentals",
+        "href": "/st-augustine-fl/stays/apartments"
+      },
+      {
+        "title": "Miami",
+        "subtitle": "House rentals",
+        "href": "/miami-fl/stays/houses"
+      },
+      {
+        "title": "Hollywood",
+        "subtitle": "House rentals",
+        "href": "/hollywood-fl/stays/houses"
+      },
+      {
+        "title": "Oklahoma City",
+        "subtitle": "Villa rentals",
+        "href": "/oklahoma-city-ok/stays/villas"
+      },
+      {
+        "title": "Big Bear Lake",
+        "subtitle": "Villa rentals",
+        "href": "/big-bear-lake-ca/stays/villas"
+      },
+      {
+        "title": "Cancún",
+        "subtitle": "Villa rentals",
+        "href": "/cancun-mexico/stays/villas"
+      },
+      {
+        "title": "Los Angeles",
+        "subtitle": "Cottage rentals",
+        "href": "/los-angeles-ca/stays/cottages"
+      },
+      {
+        "title": "Chattanooga",
+        "subtitle": "House rentals",
+        "href": "/chattanooga-tn/stays/houses"
+      },
+      {
+        "title": "Kissimmee",
+        "subtitle": "Vacation rentals",
+        "href": "/kissimmee-fl/stays"
+      },
+      {
+        "title": "Fort Lauderdale",
+        "subtitle": "Apartment rentals",
+        "href": "/fort-lauderdale-fl/stays/apartments"
+      },
+      {
+        "title": "Boston",
+        "subtitle": "Apartment rentals",
+        "href": "/boston-ma/stays/apartments"
+      },
+      {
+        "title": "Sydney",
+        "subtitle": "Cabin rentals",
+        "href": "/sydney-australia/stays/cabins"
+      },
+      {
+        "title": "Las Vegas",
+        "subtitle": "Vacation rentals",
+        "href": "/las-vegas-nv/stays"
+      },
+      {
+        "title": "Cartagena",
+        "subtitle": "Condo rentals",
+        "href": "/cartagena-colombia/stays/condos"
+      },
+      {
+        "title": "New Orleans",
+        "subtitle": "Villa rentals",
+        "href": "/new-orleans-la/stays/villas"
+      },
+      {
+        "title": "Bangkok",
+        "subtitle": "House rentals",
+        "href": "/bangkok-thailand/stays/houses"
+      },
+      {
+        "title": "Louisville",
+        "subtitle": "Apartment rentals",
+        "href": "/louisville-ky/stays/apartments"
+      },
+      {
+        "title": "St. Louis",
+        "subtitle": "House rentals",
+        "href": "/st-louis-mo/stays/houses"
+      },
+      {
+        "title": "Myrtle Beach",
+        "subtitle": "Cottage rentals",
+        "href": "/myrtle-beach-sc/stays/cottages"
+      },
+      {
+        "title": "Houston",
+        "subtitle": "Vacation rentals",
+        "href": "/houston-tx/stays"
+      },
+      {
+        "title": "Nashville",
+        "subtitle": "Cabin rentals",
+        "href": "/nashville-tn/stays/cabins"
+      },
+      {
+        "title": "Venice",
+        "subtitle": "Monthly Rentals",
+        "href": "/venice-italy/stays/monthly"
+      },
+      {
+        "title": "South Lake Tahoe",
+        "subtitle": "Villa rentals",
+        "href": "/south-lake-tahoe-ca/stays/villas"
+      },
+      {
+        "title": "Orlando",
+        "subtitle": "Villa rentals",
+        "href": "/orlando-fl/stays/villas"
+      },
+      {
+        "title": "Pocono Mountains",
+        "subtitle": "Cabin rentals",
+        "href": "/pocono-mountains-pa/stays/cabins"
+      },
+      {
+        "title": "Anaheim",
+        "subtitle": "House rentals",
+        "href": "/anaheim-ca/stays/houses"
+      },
+      {
+        "title": "Columbus",
+        "subtitle": "Vacation rentals",
+        "href": "/columbus-oh/stays"
+      },
+      {
+        "title": "Fort Worth",
+        "subtitle": "Condo rentals",
+        "href": "/fort-worth-tx/stays/condos"
+      },
+      {
+        "title": "Breckenridge",
+        "subtitle": "Cabin rentals",
+        "href": "/breckenridge-co/stays/cabins"
+      },
+      {
+        "title": "Rome",
+        "subtitle": "House rentals",
+        "href": "/rome-italy/stays/houses"
+      },
+      {
+        "title": "Mexico City",
+        "subtitle": "Vacation rentals",
+        "href": "/mexico-city/stays"
+      },
+      {
+        "title": "Sevierville",
+        "subtitle": "Monthly Rentals",
+        "href": "/sevierville-tn/stays/monthly"
+      },
+      {
+        "title": "San Juan",
+        "subtitle": "Monthly Rentals",
+        "href": "/san-juan-puerto-rico/stays/monthly"
+      },
+      {
+        "title": "New York City",
+        "subtitle": "House rentals",
+        "href": "/new-york-ny/stays/houses"
+      },
+      {
+        "title": "Salt Lake City",
+        "subtitle": "Cottage rentals",
+        "href": "/salt-lake-city-ut/stays/cottages"
+      },
+      {
+        "title": "Sedona",
+        "subtitle": "House rentals",
+        "href": "/sedona-az/stays/houses"
+      },
+      {
+        "title": "Santa Fe",
+        "subtitle": "Cabin rentals",
+        "href": "/santa-fe-nm/stays/cabins"
+      }
+    ],
+    "Arts & culture": [
+      {
+        "title": "Kauai Cottage rentals",
+        "subtitle": "",
+        "href": "/kauai-hi/stays/cottages"
+      },
+      {
+        "title": "Whistler Monthly Rentals",
+        "subtitle": "",
+        "href": "/whistler-canada/stays/monthly"
+      },
+      {
+        "title": "Charlotte Villa rentals",
+        "subtitle": "",
+        "href": "/charlotte-nc/stays/villas"
+      },
+      {
+        "title": "Dallas Villa rentals",
+        "subtitle": "",
+        "href": "/dallas-tx/stays/villas"
+      },
+      {
+        "title": "Galveston Monthly Rentals",
+        "subtitle": "",
+        "href": "/galveston-tx/stays/monthly"
+      },
+      {
+        "title": "Daytona Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/daytona-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Sacramento Monthly Rentals",
+        "subtitle": "",
+        "href": "/sacramento-ca/stays/monthly"
+      },
+      {
+        "title": "Jersey City Condo rentals",
+        "subtitle": "",
+        "href": "/jersey-city-nj/stays/condos"
+      },
+      {
+        "title": "Oahu Apartment rentals",
+        "subtitle": "",
+        "href": "/oahu-hi/stays/apartments"
+      },
+      {
+        "title": "Washington House rentals",
+        "subtitle": "",
+        "href": "/washington-dc/stays/houses"
+      },
+      {
+        "title": "Athens Condo rentals",
+        "subtitle": "",
+        "href": "/athens-greece/stays/condos"
+      },
+      {
+        "title": "Honolulu House rentals",
+        "subtitle": "",
+        "href": "/honolulu-hi/stays/houses"
+      },
+      {
+        "title": "Dubai Villa rentals",
+        "subtitle": "",
+        "href": "/dubai-united-arab-emirates/stays/villas"
+      },
+      {
+        "title": "San Jose Condo rentals",
+        "subtitle": "",
+        "href": "/san-jose-ca/stays/condos"
+      },
+      {
+        "title": "Savannah House rentals",
+        "subtitle": "",
+        "href": "/savannah-ga/stays/houses"
+      },
+      {
+        "title": "Manhattan Apartment rentals",
+        "subtitle": "",
+        "href": "/manhattan-new-york-ny/stays/apartments"
+      },
+      {
+        "title": "Kansas City Vacation rentals",
+        "subtitle": "",
+        "href": "/kansas-city-mo/stays"
+      },
+      {
+        "title": "San Diego House rentals",
+        "subtitle": "",
+        "href": "/san-diego-ca/stays/houses"
+      },
+      {
+        "title": "Richmond Apartment rentals",
+        "subtitle": "",
+        "href": "/richmond-va/stays/apartments"
+      },
+      {
+        "title": "Memphis House rentals",
+        "subtitle": "",
+        "href": "/memphis-tn/stays/houses"
+      },
+      {
+        "title": "Wilmington Vacation rentals",
+        "subtitle": "",
+        "href": "/wilmington-nc/stays"
+      },
+      {
+        "title": "Key West Condo rentals",
+        "subtitle": "",
+        "href": "/key-west-fl/stays/condos"
+      },
+      {
+        "title": "Kyoto Condo rentals",
+        "subtitle": "",
+        "href": "/kyoto-japan/stays/condos"
+      },
+      {
+        "title": "Charleston House rentals",
+        "subtitle": "",
+        "href": "/charleston-sc/stays/houses"
+      },
+      {
+        "title": "Destin Cottage rentals",
+        "subtitle": "",
+        "href": "/destin-fl/stays/cottages"
+      },
+      {
+        "title": "Pittsburgh Monthly Rentals",
+        "subtitle": "",
+        "href": "/pittsburgh-pa/stays/monthly"
+      },
+      {
+        "title": "St. Petersburg House rentals",
+        "subtitle": "",
+        "href": "/st-petersburg-fl/stays/houses"
+      },
+      {
+        "title": "Tokyo Apartment rentals",
+        "subtitle": "",
+        "href": "/tokyo-japan/stays/apartments"
+      },
+      {
+        "title": "Cleveland Condo rentals",
+        "subtitle": "",
+        "href": "/cleveland-oh/stays/condos"
+      },
+      {
+        "title": "Cincinnati Apartment rentals",
+        "subtitle": "",
+        "href": "/cincinnati-oh/stays/apartments"
+      },
+      {
+        "title": "Brooklyn Condo rentals",
+        "subtitle": "",
+        "href": "/brooklyn-ny/stays/condos"
+      },
+      {
+        "title": "Raleigh Apartment rentals",
+        "subtitle": "",
+        "href": "/raleigh-nc/stays/apartments"
+      },
+      {
+        "title": "San Antonio Cabin rentals",
+        "subtitle": "",
+        "href": "/san-antonio-tx/stays/cabins"
+      },
+      {
+        "title": "Amsterdam House rentals",
+        "subtitle": "",
+        "href": "/amsterdam-netherlands/stays/houses"
+      },
+      {
+        "title": "Osaka Villa rentals",
+        "subtitle": "",
+        "href": "/osaka-japan/stays/villas"
+      },
+      {
+        "title": "Sarasota Vacation rentals",
+        "subtitle": "",
+        "href": "/sarasota-fl/stays"
+      },
+      {
+        "title": "Branson Vacation rentals",
+        "subtitle": "",
+        "href": "/branson-mo/stays"
+      },
+      {
+        "title": "Portland Villa rentals",
+        "subtitle": "",
+        "href": "/portland-or/stays/villas"
+      },
+      {
+        "title": "Minneapolis Condo rentals",
+        "subtitle": "",
+        "href": "/minneapolis-mn/stays/condos"
+      },
+      {
+        "title": "London Monthly Rentals",
+        "subtitle": "",
+        "href": "/london-united-kingdom/stays/monthly"
+      },
+      {
+        "title": "Madrid Vacation rentals",
+        "subtitle": "",
+        "href": "/madrid-spain/stays"
+      },
+      {
+        "title": "Broken Bow House rentals",
+        "subtitle": "",
+        "href": "/broken-bow-ok/stays/houses"
+      },
+      {
+        "title": "Dublin Monthly Rentals",
+        "subtitle": "",
+        "href": "/dublin-ireland/stays/monthly"
+      },
+      {
+        "title": "Milan Apartment rentals",
+        "subtitle": "",
+        "href": "/milan-italy/stays/apartments"
+      },
+      {
+        "title": "Tampa Vacation rentals",
+        "subtitle": "",
+        "href": "/tampa-fl/stays"
+      },
+      {
+        "title": "Florida Keys Vacation rentals",
+        "subtitle": "",
+        "href": "/florida-keys-fl/stays"
+      },
+      {
+        "title": "Santo Domingo Vacation rentals",
+        "subtitle": "",
+        "href": "/santo-domingo-dominican-republic/stays"
+      },
+      {
+        "title": "Ho Chi Minh City Condo rentals",
+        "subtitle": "",
+        "href": "/ho-chi-minh-city-vietnam/stays/condos"
+      },
+      {
+        "title": "Detroit House rentals",
+        "subtitle": "",
+        "href": "/detroit-mi/stays/houses"
+      },
+      {
+        "title": "Albuquerque Monthly Rentals",
+        "subtitle": "",
+        "href": "/albuquerque-nm/stays/monthly"
+      },
+      {
+        "title": "Chicago House rentals",
+        "subtitle": "",
+        "href": "/chicago-il/stays/houses"
+      },
+      {
+        "title": "Gulf Shores Villa rentals",
+        "subtitle": "",
+        "href": "/gulf-shores-al/stays/villas"
+      },
+      {
+        "title": "Barcelona House rentals",
+        "subtitle": "",
+        "href": "/barcelona-spain/stays/houses"
+      },
+      {
+        "title": "West Palm Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/west-palm-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Philadelphia Apartment rentals",
+        "subtitle": "",
+        "href": "/philadelphia-pa/stays/apartments"
+      },
+      {
+        "title": "Atlanta Condo rentals",
+        "subtitle": "",
+        "href": "/atlanta-ga/stays/condos"
+      },
+      {
+        "title": "Santa Barbara Villa rentals",
+        "subtitle": "",
+        "href": "/santa-barbara-ca/stays/villas"
+      },
+      {
+        "title": "Puerto Vallarta Condo rentals",
+        "subtitle": "",
+        "href": "/puerto-vallarta-mexico/stays/condos"
+      },
+      {
+        "title": "Miami Beach Condo rentals",
+        "subtitle": "",
+        "href": "/miami-beach-fl/stays/condos"
+      },
+      {
+        "title": "Indianapolis Apartment rentals",
+        "subtitle": "",
+        "href": "/indianapolis-in/stays/apartments"
+      },
+      {
+        "title": "Porto Vacation rentals",
+        "subtitle": "",
+        "href": "/porto-portugal/stays"
+      },
+      {
+        "title": "Clearwater Monthly Rentals",
+        "subtitle": "",
+        "href": "/clearwater-fl/stays/monthly"
+      },
+      {
+        "title": "St. Augustine Apartment rentals",
+        "subtitle": "",
+        "href": "/st-augustine-fl/stays/apartments"
+      },
+      {
+        "title": "Miami House rentals",
+        "subtitle": "",
+        "href": "/miami-fl/stays/houses"
+      },
+      {
+        "title": "Hollywood House rentals",
+        "subtitle": "",
+        "href": "/hollywood-fl/stays/houses"
+      },
+      {
+        "title": "Oklahoma City Villa rentals",
+        "subtitle": "",
+        "href": "/oklahoma-city-ok/stays/villas"
+      },
+      {
+        "title": "Big Bear Lake Villa rentals",
+        "subtitle": "",
+        "href": "/big-bear-lake-ca/stays/villas"
+      },
+      {
+        "title": "Cancún Villa rentals",
+        "subtitle": "",
+        "href": "/cancun-mexico/stays/villas"
+      },
+      {
+        "title": "Los Angeles Cottage rentals",
+        "subtitle": "",
+        "href": "/los-angeles-ca/stays/cottages"
+      },
+      {
+        "title": "Chattanooga House rentals",
+        "subtitle": "",
+        "href": "/chattanooga-tn/stays/houses"
+      },
+      {
+        "title": "Kissimmee Vacation rentals",
+        "subtitle": "",
+        "href": "/kissimmee-fl/stays"
+      },
+      {
+        "title": "Fort Lauderdale Apartment rentals",
+        "subtitle": "",
+        "href": "/fort-lauderdale-fl/stays/apartments"
+      },
+      {
+        "title": "Boston Apartment rentals",
+        "subtitle": "",
+        "href": "/boston-ma/stays/apartments"
+      },
+      {
+        "title": "Sydney Cabin rentals",
+        "subtitle": "",
+        "href": "/sydney-australia/stays/cabins"
+      },
+      {
+        "title": "Las Vegas Vacation rentals",
+        "subtitle": "",
+        "href": "/las-vegas-nv/stays"
+      },
+      {
+        "title": "Cartagena Condo rentals",
+        "subtitle": "",
+        "href": "/cartagena-colombia/stays/condos"
+      },
+      {
+        "title": "New Orleans Villa rentals",
+        "subtitle": "",
+        "href": "/new-orleans-la/stays/villas"
+      },
+      {
+        "title": "Bangkok House rentals",
+        "subtitle": "",
+        "href": "/bangkok-thailand/stays/houses"
+      },
+      {
+        "title": "Louisville Apartment rentals",
+        "subtitle": "",
+        "href": "/louisville-ky/stays/apartments"
+      },
+      {
+        "title": "St. Louis House rentals",
+        "subtitle": "",
+        "href": "/st-louis-mo/stays/houses"
+      },
+      {
+        "title": "Myrtle Beach Cottage rentals",
+        "subtitle": "",
+        "href": "/myrtle-beach-sc/stays/cottages"
+      },
+      {
+        "title": "Houston Vacation rentals",
+        "subtitle": "",
+        "href": "/houston-tx/stays"
+      },
+      {
+        "title": "Nashville Cabin rentals",
+        "subtitle": "",
+        "href": "/nashville-tn/stays/cabins"
+      },
+      {
+        "title": "Venice Monthly Rentals",
+        "subtitle": "",
+        "href": "/venice-italy/stays/monthly"
+      },
+      {
+        "title": "South Lake Tahoe Villa rentals",
+        "subtitle": "",
+        "href": "/south-lake-tahoe-ca/stays/villas"
+      },
+      {
+        "title": "Orlando Villa rentals",
+        "subtitle": "",
+        "href": "/orlando-fl/stays/villas"
+      },
+      {
+        "title": "Pocono Mountains Cabin rentals",
+        "subtitle": "",
+        "href": "/pocono-mountains-pa/stays/cabins"
+      },
+      {
+        "title": "Anaheim House rentals",
+        "subtitle": "",
+        "href": "/anaheim-ca/stays/houses"
+      },
+      {
+        "title": "Columbus Vacation rentals",
+        "subtitle": "",
+        "href": "/columbus-oh/stays"
+      },
+      {
+        "title": "Fort Worth Condo rentals",
+        "subtitle": "",
+        "href": "/fort-worth-tx/stays/condos"
+      },
+      {
+        "title": "Breckenridge Cabin rentals",
+        "subtitle": "",
+        "href": "/breckenridge-co/stays/cabins"
+      },
+      {
+        "title": "Rome House rentals",
+        "subtitle": "",
+        "href": "/rome-italy/stays/houses"
+      },
+      {
+        "title": "Mexico City Vacation rentals",
+        "subtitle": "",
+        "href": "/mexico-city/stays"
+      },
+      {
+        "title": "Sevierville Monthly Rentals",
+        "subtitle": "",
+        "href": "/sevierville-tn/stays/monthly"
+      },
+      {
+        "title": "San Juan Monthly Rentals",
+        "subtitle": "",
+        "href": "/san-juan-puerto-rico/stays/monthly"
+      },
+      {
+        "title": "New York City House rentals",
+        "subtitle": "",
+        "href": "/new-york-ny/stays/houses"
+      },
+      {
+        "title": "Salt Lake City Cottage rentals",
+        "subtitle": "",
+        "href": "/salt-lake-city-ut/stays/cottages"
+      },
+      {
+        "title": "Sedona House rentals",
+        "subtitle": "",
+        "href": "/sedona-az/stays/houses"
+      },
+      {
+        "title": "Santa Fe Cabin rentals",
+        "subtitle": "",
+        "href": "/santa-fe-nm/stays/cabins"
+      }
+    ],
+    "Beach": [
+      {
+        "title": "Kauai Cottage rentals",
+        "subtitle": "",
+        "href": "/kauai-hi/stays/cottages"
+      },
+      {
+        "title": "Whistler Monthly Rentals",
+        "subtitle": "",
+        "href": "/whistler-canada/stays/monthly"
+      },
+      {
+        "title": "Charlotte Villa rentals",
+        "subtitle": "",
+        "href": "/charlotte-nc/stays/villas"
+      },
+      {
+        "title": "Dallas Villa rentals",
+        "subtitle": "",
+        "href": "/dallas-tx/stays/villas"
+      },
+      {
+        "title": "Galveston Monthly Rentals",
+        "subtitle": "",
+        "href": "/galveston-tx/stays/monthly"
+      },
+      {
+        "title": "Daytona Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/daytona-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Sacramento Monthly Rentals",
+        "subtitle": "",
+        "href": "/sacramento-ca/stays/monthly"
+      },
+      {
+        "title": "Jersey City Condo rentals",
+        "subtitle": "",
+        "href": "/jersey-city-nj/stays/condos"
+      },
+      {
+        "title": "Oahu Apartment rentals",
+        "subtitle": "",
+        "href": "/oahu-hi/stays/apartments"
+      },
+      {
+        "title": "Washington House rentals",
+        "subtitle": "",
+        "href": "/washington-dc/stays/houses"
+      },
+      {
+        "title": "Athens Condo rentals",
+        "subtitle": "",
+        "href": "/athens-greece/stays/condos"
+      },
+      {
+        "title": "Honolulu House rentals",
+        "subtitle": "",
+        "href": "/honolulu-hi/stays/houses"
+      },
+      {
+        "title": "Dubai Villa rentals",
+        "subtitle": "",
+        "href": "/dubai-united-arab-emirates/stays/villas"
+      },
+      {
+        "title": "San Jose Condo rentals",
+        "subtitle": "",
+        "href": "/san-jose-ca/stays/condos"
+      },
+      {
+        "title": "Savannah House rentals",
+        "subtitle": "",
+        "href": "/savannah-ga/stays/houses"
+      },
+      {
+        "title": "Manhattan Apartment rentals",
+        "subtitle": "",
+        "href": "/manhattan-new-york-ny/stays/apartments"
+      },
+      {
+        "title": "Kansas City Vacation rentals",
+        "subtitle": "",
+        "href": "/kansas-city-mo/stays"
+      },
+      {
+        "title": "San Diego House rentals",
+        "subtitle": "",
+        "href": "/san-diego-ca/stays/houses"
+      },
+      {
+        "title": "Richmond Apartment rentals",
+        "subtitle": "",
+        "href": "/richmond-va/stays/apartments"
+      },
+      {
+        "title": "Memphis House rentals",
+        "subtitle": "",
+        "href": "/memphis-tn/stays/houses"
+      },
+      {
+        "title": "Wilmington Vacation rentals",
+        "subtitle": "",
+        "href": "/wilmington-nc/stays"
+      },
+      {
+        "title": "Key West Condo rentals",
+        "subtitle": "",
+        "href": "/key-west-fl/stays/condos"
+      },
+      {
+        "title": "Kyoto Condo rentals",
+        "subtitle": "",
+        "href": "/kyoto-japan/stays/condos"
+      },
+      {
+        "title": "Charleston House rentals",
+        "subtitle": "",
+        "href": "/charleston-sc/stays/houses"
+      },
+      {
+        "title": "Destin Cottage rentals",
+        "subtitle": "",
+        "href": "/destin-fl/stays/cottages"
+      },
+      {
+        "title": "Pittsburgh Monthly Rentals",
+        "subtitle": "",
+        "href": "/pittsburgh-pa/stays/monthly"
+      },
+      {
+        "title": "St. Petersburg House rentals",
+        "subtitle": "",
+        "href": "/st-petersburg-fl/stays/houses"
+      },
+      {
+        "title": "Tokyo Apartment rentals",
+        "subtitle": "",
+        "href": "/tokyo-japan/stays/apartments"
+      },
+      {
+        "title": "Cleveland Condo rentals",
+        "subtitle": "",
+        "href": "/cleveland-oh/stays/condos"
+      },
+      {
+        "title": "Cincinnati Apartment rentals",
+        "subtitle": "",
+        "href": "/cincinnati-oh/stays/apartments"
+      },
+      {
+        "title": "Brooklyn Condo rentals",
+        "subtitle": "",
+        "href": "/brooklyn-ny/stays/condos"
+      },
+      {
+        "title": "Raleigh Apartment rentals",
+        "subtitle": "",
+        "href": "/raleigh-nc/stays/apartments"
+      },
+      {
+        "title": "San Antonio Cabin rentals",
+        "subtitle": "",
+        "href": "/san-antonio-tx/stays/cabins"
+      },
+      {
+        "title": "Amsterdam House rentals",
+        "subtitle": "",
+        "href": "/amsterdam-netherlands/stays/houses"
+      },
+      {
+        "title": "Osaka Villa rentals",
+        "subtitle": "",
+        "href": "/osaka-japan/stays/villas"
+      },
+      {
+        "title": "Sarasota Vacation rentals",
+        "subtitle": "",
+        "href": "/sarasota-fl/stays"
+      },
+      {
+        "title": "Branson Vacation rentals",
+        "subtitle": "",
+        "href": "/branson-mo/stays"
+      },
+      {
+        "title": "Portland Villa rentals",
+        "subtitle": "",
+        "href": "/portland-or/stays/villas"
+      },
+      {
+        "title": "Minneapolis Condo rentals",
+        "subtitle": "",
+        "href": "/minneapolis-mn/stays/condos"
+      },
+      {
+        "title": "London Monthly Rentals",
+        "subtitle": "",
+        "href": "/london-united-kingdom/stays/monthly"
+      },
+      {
+        "title": "Madrid Vacation rentals",
+        "subtitle": "",
+        "href": "/madrid-spain/stays"
+      },
+      {
+        "title": "Broken Bow House rentals",
+        "subtitle": "",
+        "href": "/broken-bow-ok/stays/houses"
+      },
+      {
+        "title": "Dublin Monthly Rentals",
+        "subtitle": "",
+        "href": "/dublin-ireland/stays/monthly"
+      },
+      {
+        "title": "Milan Apartment rentals",
+        "subtitle": "",
+        "href": "/milan-italy/stays/apartments"
+      },
+      {
+        "title": "Tampa Vacation rentals",
+        "subtitle": "",
+        "href": "/tampa-fl/stays"
+      },
+      {
+        "title": "Florida Keys Vacation rentals",
+        "subtitle": "",
+        "href": "/florida-keys-fl/stays"
+      },
+      {
+        "title": "Santo Domingo Vacation rentals",
+        "subtitle": "",
+        "href": "/santo-domingo-dominican-republic/stays"
+      },
+      {
+        "title": "Ho Chi Minh City Condo rentals",
+        "subtitle": "",
+        "href": "/ho-chi-minh-city-vietnam/stays/condos"
+      },
+      {
+        "title": "Detroit House rentals",
+        "subtitle": "",
+        "href": "/detroit-mi/stays/houses"
+      },
+      {
+        "title": "Albuquerque Monthly Rentals",
+        "subtitle": "",
+        "href": "/albuquerque-nm/stays/monthly"
+      },
+      {
+        "title": "Chicago House rentals",
+        "subtitle": "",
+        "href": "/chicago-il/stays/houses"
+      },
+      {
+        "title": "Gulf Shores Villa rentals",
+        "subtitle": "",
+        "href": "/gulf-shores-al/stays/villas"
+      },
+      {
+        "title": "Barcelona House rentals",
+        "subtitle": "",
+        "href": "/barcelona-spain/stays/houses"
+      },
+      {
+        "title": "West Palm Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/west-palm-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Philadelphia Apartment rentals",
+        "subtitle": "",
+        "href": "/philadelphia-pa/stays/apartments"
+      },
+      {
+        "title": "Atlanta Condo rentals",
+        "subtitle": "",
+        "href": "/atlanta-ga/stays/condos"
+      },
+      {
+        "title": "Santa Barbara Villa rentals",
+        "subtitle": "",
+        "href": "/santa-barbara-ca/stays/villas"
+      },
+      {
+        "title": "Puerto Vallarta Condo rentals",
+        "subtitle": "",
+        "href": "/puerto-vallarta-mexico/stays/condos"
+      },
+      {
+        "title": "Miami Beach Condo rentals",
+        "subtitle": "",
+        "href": "/miami-beach-fl/stays/condos"
+      },
+      {
+        "title": "Indianapolis Apartment rentals",
+        "subtitle": "",
+        "href": "/indianapolis-in/stays/apartments"
+      },
+      {
+        "title": "Porto Vacation rentals",
+        "subtitle": "",
+        "href": "/porto-portugal/stays"
+      },
+      {
+        "title": "Clearwater Monthly Rentals",
+        "subtitle": "",
+        "href": "/clearwater-fl/stays/monthly"
+      },
+      {
+        "title": "St. Augustine Apartment rentals",
+        "subtitle": "",
+        "href": "/st-augustine-fl/stays/apartments"
+      },
+      {
+        "title": "Miami House rentals",
+        "subtitle": "",
+        "href": "/miami-fl/stays/houses"
+      },
+      {
+        "title": "Hollywood House rentals",
+        "subtitle": "",
+        "href": "/hollywood-fl/stays/houses"
+      },
+      {
+        "title": "Oklahoma City Villa rentals",
+        "subtitle": "",
+        "href": "/oklahoma-city-ok/stays/villas"
+      },
+      {
+        "title": "Big Bear Lake Villa rentals",
+        "subtitle": "",
+        "href": "/big-bear-lake-ca/stays/villas"
+      },
+      {
+        "title": "Cancún Villa rentals",
+        "subtitle": "",
+        "href": "/cancun-mexico/stays/villas"
+      },
+      {
+        "title": "Los Angeles Cottage rentals",
+        "subtitle": "",
+        "href": "/los-angeles-ca/stays/cottages"
+      },
+      {
+        "title": "Chattanooga House rentals",
+        "subtitle": "",
+        "href": "/chattanooga-tn/stays/houses"
+      },
+      {
+        "title": "Kissimmee Vacation rentals",
+        "subtitle": "",
+        "href": "/kissimmee-fl/stays"
+      },
+      {
+        "title": "Fort Lauderdale Apartment rentals",
+        "subtitle": "",
+        "href": "/fort-lauderdale-fl/stays/apartments"
+      },
+      {
+        "title": "Boston Apartment rentals",
+        "subtitle": "",
+        "href": "/boston-ma/stays/apartments"
+      },
+      {
+        "title": "Sydney Cabin rentals",
+        "subtitle": "",
+        "href": "/sydney-australia/stays/cabins"
+      },
+      {
+        "title": "Las Vegas Vacation rentals",
+        "subtitle": "",
+        "href": "/las-vegas-nv/stays"
+      },
+      {
+        "title": "Cartagena Condo rentals",
+        "subtitle": "",
+        "href": "/cartagena-colombia/stays/condos"
+      },
+      {
+        "title": "New Orleans Villa rentals",
+        "subtitle": "",
+        "href": "/new-orleans-la/stays/villas"
+      },
+      {
+        "title": "Bangkok House rentals",
+        "subtitle": "",
+        "href": "/bangkok-thailand/stays/houses"
+      },
+      {
+        "title": "Louisville Apartment rentals",
+        "subtitle": "",
+        "href": "/louisville-ky/stays/apartments"
+      },
+      {
+        "title": "St. Louis House rentals",
+        "subtitle": "",
+        "href": "/st-louis-mo/stays/houses"
+      },
+      {
+        "title": "Myrtle Beach Cottage rentals",
+        "subtitle": "",
+        "href": "/myrtle-beach-sc/stays/cottages"
+      },
+      {
+        "title": "Houston Vacation rentals",
+        "subtitle": "",
+        "href": "/houston-tx/stays"
+      },
+      {
+        "title": "Nashville Cabin rentals",
+        "subtitle": "",
+        "href": "/nashville-tn/stays/cabins"
+      },
+      {
+        "title": "Venice Monthly Rentals",
+        "subtitle": "",
+        "href": "/venice-italy/stays/monthly"
+      },
+      {
+        "title": "South Lake Tahoe Villa rentals",
+        "subtitle": "",
+        "href": "/south-lake-tahoe-ca/stays/villas"
+      },
+      {
+        "title": "Orlando Villa rentals",
+        "subtitle": "",
+        "href": "/orlando-fl/stays/villas"
+      },
+      {
+        "title": "Pocono Mountains Cabin rentals",
+        "subtitle": "",
+        "href": "/pocono-mountains-pa/stays/cabins"
+      },
+      {
+        "title": "Anaheim House rentals",
+        "subtitle": "",
+        "href": "/anaheim-ca/stays/houses"
+      },
+      {
+        "title": "Columbus Vacation rentals",
+        "subtitle": "",
+        "href": "/columbus-oh/stays"
+      },
+      {
+        "title": "Fort Worth Condo rentals",
+        "subtitle": "",
+        "href": "/fort-worth-tx/stays/condos"
+      },
+      {
+        "title": "Breckenridge Cabin rentals",
+        "subtitle": "",
+        "href": "/breckenridge-co/stays/cabins"
+      },
+      {
+        "title": "Rome House rentals",
+        "subtitle": "",
+        "href": "/rome-italy/stays/houses"
+      },
+      {
+        "title": "Mexico City Vacation rentals",
+        "subtitle": "",
+        "href": "/mexico-city/stays"
+      },
+      {
+        "title": "Sevierville Monthly Rentals",
+        "subtitle": "",
+        "href": "/sevierville-tn/stays/monthly"
+      },
+      {
+        "title": "San Juan Monthly Rentals",
+        "subtitle": "",
+        "href": "/san-juan-puerto-rico/stays/monthly"
+      },
+      {
+        "title": "New York City House rentals",
+        "subtitle": "",
+        "href": "/new-york-ny/stays/houses"
+      },
+      {
+        "title": "Salt Lake City Cottage rentals",
+        "subtitle": "",
+        "href": "/salt-lake-city-ut/stays/cottages"
+      },
+      {
+        "title": "Sedona House rentals",
+        "subtitle": "",
+        "href": "/sedona-az/stays/houses"
+      },
+      {
+        "title": "Santa Fe Cabin rentals",
+        "subtitle": "",
+        "href": "/santa-fe-nm/stays/cabins"
+      }
+    ],
+    "Mountains": [
+      {
+        "title": "Kauai Cottage rentals",
+        "subtitle": "",
+        "href": "/kauai-hi/stays/cottages"
+      },
+      {
+        "title": "Whistler Monthly Rentals",
+        "subtitle": "",
+        "href": "/whistler-canada/stays/monthly"
+      },
+      {
+        "title": "Charlotte Villa rentals",
+        "subtitle": "",
+        "href": "/charlotte-nc/stays/villas"
+      },
+      {
+        "title": "Dallas Villa rentals",
+        "subtitle": "",
+        "href": "/dallas-tx/stays/villas"
+      },
+      {
+        "title": "Galveston Monthly Rentals",
+        "subtitle": "",
+        "href": "/galveston-tx/stays/monthly"
+      },
+      {
+        "title": "Daytona Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/daytona-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Sacramento Monthly Rentals",
+        "subtitle": "",
+        "href": "/sacramento-ca/stays/monthly"
+      },
+      {
+        "title": "Jersey City Condo rentals",
+        "subtitle": "",
+        "href": "/jersey-city-nj/stays/condos"
+      },
+      {
+        "title": "Oahu Apartment rentals",
+        "subtitle": "",
+        "href": "/oahu-hi/stays/apartments"
+      },
+      {
+        "title": "Washington House rentals",
+        "subtitle": "",
+        "href": "/washington-dc/stays/houses"
+      },
+      {
+        "title": "Athens Condo rentals",
+        "subtitle": "",
+        "href": "/athens-greece/stays/condos"
+      },
+      {
+        "title": "Honolulu House rentals",
+        "subtitle": "",
+        "href": "/honolulu-hi/stays/houses"
+      },
+      {
+        "title": "Dubai Villa rentals",
+        "subtitle": "",
+        "href": "/dubai-united-arab-emirates/stays/villas"
+      },
+      {
+        "title": "San Jose Condo rentals",
+        "subtitle": "",
+        "href": "/san-jose-ca/stays/condos"
+      },
+      {
+        "title": "Savannah House rentals",
+        "subtitle": "",
+        "href": "/savannah-ga/stays/houses"
+      },
+      {
+        "title": "Manhattan Apartment rentals",
+        "subtitle": "",
+        "href": "/manhattan-new-york-ny/stays/apartments"
+      },
+      {
+        "title": "Kansas City Vacation rentals",
+        "subtitle": "",
+        "href": "/kansas-city-mo/stays"
+      },
+      {
+        "title": "San Diego House rentals",
+        "subtitle": "",
+        "href": "/san-diego-ca/stays/houses"
+      },
+      {
+        "title": "Richmond Apartment rentals",
+        "subtitle": "",
+        "href": "/richmond-va/stays/apartments"
+      },
+      {
+        "title": "Memphis House rentals",
+        "subtitle": "",
+        "href": "/memphis-tn/stays/houses"
+      },
+      {
+        "title": "Wilmington Vacation rentals",
+        "subtitle": "",
+        "href": "/wilmington-nc/stays"
+      },
+      {
+        "title": "Key West Condo rentals",
+        "subtitle": "",
+        "href": "/key-west-fl/stays/condos"
+      },
+      {
+        "title": "Kyoto Condo rentals",
+        "subtitle": "",
+        "href": "/kyoto-japan/stays/condos"
+      },
+      {
+        "title": "Charleston House rentals",
+        "subtitle": "",
+        "href": "/charleston-sc/stays/houses"
+      },
+      {
+        "title": "Destin Cottage rentals",
+        "subtitle": "",
+        "href": "/destin-fl/stays/cottages"
+      },
+      {
+        "title": "Pittsburgh Monthly Rentals",
+        "subtitle": "",
+        "href": "/pittsburgh-pa/stays/monthly"
+      },
+      {
+        "title": "St. Petersburg House rentals",
+        "subtitle": "",
+        "href": "/st-petersburg-fl/stays/houses"
+      },
+      {
+        "title": "Tokyo Apartment rentals",
+        "subtitle": "",
+        "href": "/tokyo-japan/stays/apartments"
+      },
+      {
+        "title": "Cleveland Condo rentals",
+        "subtitle": "",
+        "href": "/cleveland-oh/stays/condos"
+      },
+      {
+        "title": "Cincinnati Apartment rentals",
+        "subtitle": "",
+        "href": "/cincinnati-oh/stays/apartments"
+      },
+      {
+        "title": "Brooklyn Condo rentals",
+        "subtitle": "",
+        "href": "/brooklyn-ny/stays/condos"
+      },
+      {
+        "title": "Raleigh Apartment rentals",
+        "subtitle": "",
+        "href": "/raleigh-nc/stays/apartments"
+      },
+      {
+        "title": "San Antonio Cabin rentals",
+        "subtitle": "",
+        "href": "/san-antonio-tx/stays/cabins"
+      },
+      {
+        "title": "Amsterdam House rentals",
+        "subtitle": "",
+        "href": "/amsterdam-netherlands/stays/houses"
+      },
+      {
+        "title": "Osaka Villa rentals",
+        "subtitle": "",
+        "href": "/osaka-japan/stays/villas"
+      },
+      {
+        "title": "Sarasota Vacation rentals",
+        "subtitle": "",
+        "href": "/sarasota-fl/stays"
+      },
+      {
+        "title": "Branson Vacation rentals",
+        "subtitle": "",
+        "href": "/branson-mo/stays"
+      },
+      {
+        "title": "Portland Villa rentals",
+        "subtitle": "",
+        "href": "/portland-or/stays/villas"
+      },
+      {
+        "title": "Minneapolis Condo rentals",
+        "subtitle": "",
+        "href": "/minneapolis-mn/stays/condos"
+      },
+      {
+        "title": "London Monthly Rentals",
+        "subtitle": "",
+        "href": "/london-united-kingdom/stays/monthly"
+      },
+      {
+        "title": "Madrid Vacation rentals",
+        "subtitle": "",
+        "href": "/madrid-spain/stays"
+      },
+      {
+        "title": "Broken Bow House rentals",
+        "subtitle": "",
+        "href": "/broken-bow-ok/stays/houses"
+      },
+      {
+        "title": "Dublin Monthly Rentals",
+        "subtitle": "",
+        "href": "/dublin-ireland/stays/monthly"
+      },
+      {
+        "title": "Milan Apartment rentals",
+        "subtitle": "",
+        "href": "/milan-italy/stays/apartments"
+      },
+      {
+        "title": "Tampa Vacation rentals",
+        "subtitle": "",
+        "href": "/tampa-fl/stays"
+      },
+      {
+        "title": "Florida Keys Vacation rentals",
+        "subtitle": "",
+        "href": "/florida-keys-fl/stays"
+      },
+      {
+        "title": "Santo Domingo Vacation rentals",
+        "subtitle": "",
+        "href": "/santo-domingo-dominican-republic/stays"
+      },
+      {
+        "title": "Ho Chi Minh City Condo rentals",
+        "subtitle": "",
+        "href": "/ho-chi-minh-city-vietnam/stays/condos"
+      },
+      {
+        "title": "Detroit House rentals",
+        "subtitle": "",
+        "href": "/detroit-mi/stays/houses"
+      },
+      {
+        "title": "Albuquerque Monthly Rentals",
+        "subtitle": "",
+        "href": "/albuquerque-nm/stays/monthly"
+      },
+      {
+        "title": "Chicago House rentals",
+        "subtitle": "",
+        "href": "/chicago-il/stays/houses"
+      },
+      {
+        "title": "Gulf Shores Villa rentals",
+        "subtitle": "",
+        "href": "/gulf-shores-al/stays/villas"
+      },
+      {
+        "title": "Barcelona House rentals",
+        "subtitle": "",
+        "href": "/barcelona-spain/stays/houses"
+      },
+      {
+        "title": "West Palm Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/west-palm-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Philadelphia Apartment rentals",
+        "subtitle": "",
+        "href": "/philadelphia-pa/stays/apartments"
+      },
+      {
+        "title": "Atlanta Condo rentals",
+        "subtitle": "",
+        "href": "/atlanta-ga/stays/condos"
+      },
+      {
+        "title": "Santa Barbara Villa rentals",
+        "subtitle": "",
+        "href": "/santa-barbara-ca/stays/villas"
+      },
+      {
+        "title": "Puerto Vallarta Condo rentals",
+        "subtitle": "",
+        "href": "/puerto-vallarta-mexico/stays/condos"
+      },
+      {
+        "title": "Miami Beach Condo rentals",
+        "subtitle": "",
+        "href": "/miami-beach-fl/stays/condos"
+      },
+      {
+        "title": "Indianapolis Apartment rentals",
+        "subtitle": "",
+        "href": "/indianapolis-in/stays/apartments"
+      },
+      {
+        "title": "Porto Vacation rentals",
+        "subtitle": "",
+        "href": "/porto-portugal/stays"
+      },
+      {
+        "title": "Clearwater Monthly Rentals",
+        "subtitle": "",
+        "href": "/clearwater-fl/stays/monthly"
+      },
+      {
+        "title": "St. Augustine Apartment rentals",
+        "subtitle": "",
+        "href": "/st-augustine-fl/stays/apartments"
+      },
+      {
+        "title": "Miami House rentals",
+        "subtitle": "",
+        "href": "/miami-fl/stays/houses"
+      },
+      {
+        "title": "Hollywood House rentals",
+        "subtitle": "",
+        "href": "/hollywood-fl/stays/houses"
+      },
+      {
+        "title": "Oklahoma City Villa rentals",
+        "subtitle": "",
+        "href": "/oklahoma-city-ok/stays/villas"
+      },
+      {
+        "title": "Big Bear Lake Villa rentals",
+        "subtitle": "",
+        "href": "/big-bear-lake-ca/stays/villas"
+      },
+      {
+        "title": "Cancún Villa rentals",
+        "subtitle": "",
+        "href": "/cancun-mexico/stays/villas"
+      },
+      {
+        "title": "Los Angeles Cottage rentals",
+        "subtitle": "",
+        "href": "/los-angeles-ca/stays/cottages"
+      },
+      {
+        "title": "Chattanooga House rentals",
+        "subtitle": "",
+        "href": "/chattanooga-tn/stays/houses"
+      },
+      {
+        "title": "Kissimmee Vacation rentals",
+        "subtitle": "",
+        "href": "/kissimmee-fl/stays"
+      },
+      {
+        "title": "Fort Lauderdale Apartment rentals",
+        "subtitle": "",
+        "href": "/fort-lauderdale-fl/stays/apartments"
+      },
+      {
+        "title": "Boston Apartment rentals",
+        "subtitle": "",
+        "href": "/boston-ma/stays/apartments"
+      },
+      {
+        "title": "Sydney Cabin rentals",
+        "subtitle": "",
+        "href": "/sydney-australia/stays/cabins"
+      },
+      {
+        "title": "Las Vegas Vacation rentals",
+        "subtitle": "",
+        "href": "/las-vegas-nv/stays"
+      },
+      {
+        "title": "Cartagena Condo rentals",
+        "subtitle": "",
+        "href": "/cartagena-colombia/stays/condos"
+      },
+      {
+        "title": "New Orleans Villa rentals",
+        "subtitle": "",
+        "href": "/new-orleans-la/stays/villas"
+      },
+      {
+        "title": "Bangkok House rentals",
+        "subtitle": "",
+        "href": "/bangkok-thailand/stays/houses"
+      },
+      {
+        "title": "Louisville Apartment rentals",
+        "subtitle": "",
+        "href": "/louisville-ky/stays/apartments"
+      },
+      {
+        "title": "St. Louis House rentals",
+        "subtitle": "",
+        "href": "/st-louis-mo/stays/houses"
+      },
+      {
+        "title": "Myrtle Beach Cottage rentals",
+        "subtitle": "",
+        "href": "/myrtle-beach-sc/stays/cottages"
+      },
+      {
+        "title": "Houston Vacation rentals",
+        "subtitle": "",
+        "href": "/houston-tx/stays"
+      },
+      {
+        "title": "Nashville Cabin rentals",
+        "subtitle": "",
+        "href": "/nashville-tn/stays/cabins"
+      },
+      {
+        "title": "Venice Monthly Rentals",
+        "subtitle": "",
+        "href": "/venice-italy/stays/monthly"
+      },
+      {
+        "title": "South Lake Tahoe Villa rentals",
+        "subtitle": "",
+        "href": "/south-lake-tahoe-ca/stays/villas"
+      },
+      {
+        "title": "Orlando Villa rentals",
+        "subtitle": "",
+        "href": "/orlando-fl/stays/villas"
+      },
+      {
+        "title": "Pocono Mountains Cabin rentals",
+        "subtitle": "",
+        "href": "/pocono-mountains-pa/stays/cabins"
+      },
+      {
+        "title": "Anaheim House rentals",
+        "subtitle": "",
+        "href": "/anaheim-ca/stays/houses"
+      },
+      {
+        "title": "Columbus Vacation rentals",
+        "subtitle": "",
+        "href": "/columbus-oh/stays"
+      },
+      {
+        "title": "Fort Worth Condo rentals",
+        "subtitle": "",
+        "href": "/fort-worth-tx/stays/condos"
+      },
+      {
+        "title": "Breckenridge Cabin rentals",
+        "subtitle": "",
+        "href": "/breckenridge-co/stays/cabins"
+      },
+      {
+        "title": "Rome House rentals",
+        "subtitle": "",
+        "href": "/rome-italy/stays/houses"
+      },
+      {
+        "title": "Mexico City Vacation rentals",
+        "subtitle": "",
+        "href": "/mexico-city/stays"
+      },
+      {
+        "title": "Sevierville Monthly Rentals",
+        "subtitle": "",
+        "href": "/sevierville-tn/stays/monthly"
+      },
+      {
+        "title": "San Juan Monthly Rentals",
+        "subtitle": "",
+        "href": "/san-juan-puerto-rico/stays/monthly"
+      },
+      {
+        "title": "New York City House rentals",
+        "subtitle": "",
+        "href": "/new-york-ny/stays/houses"
+      },
+      {
+        "title": "Salt Lake City Cottage rentals",
+        "subtitle": "",
+        "href": "/salt-lake-city-ut/stays/cottages"
+      },
+      {
+        "title": "Sedona House rentals",
+        "subtitle": "",
+        "href": "/sedona-az/stays/houses"
+      },
+      {
+        "title": "Santa Fe Cabin rentals",
+        "subtitle": "",
+        "href": "/santa-fe-nm/stays/cabins"
+      }
+    ],
+    "Outdoors": [
+      {
+        "title": "Kauai Cottage rentals",
+        "subtitle": "",
+        "href": "/kauai-hi/stays/cottages"
+      },
+      {
+        "title": "Whistler Monthly Rentals",
+        "subtitle": "",
+        "href": "/whistler-canada/stays/monthly"
+      },
+      {
+        "title": "Charlotte Villa rentals",
+        "subtitle": "",
+        "href": "/charlotte-nc/stays/villas"
+      },
+      {
+        "title": "Dallas Villa rentals",
+        "subtitle": "",
+        "href": "/dallas-tx/stays/villas"
+      },
+      {
+        "title": "Galveston Monthly Rentals",
+        "subtitle": "",
+        "href": "/galveston-tx/stays/monthly"
+      },
+      {
+        "title": "Daytona Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/daytona-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Sacramento Monthly Rentals",
+        "subtitle": "",
+        "href": "/sacramento-ca/stays/monthly"
+      },
+      {
+        "title": "Jersey City Condo rentals",
+        "subtitle": "",
+        "href": "/jersey-city-nj/stays/condos"
+      },
+      {
+        "title": "Oahu Apartment rentals",
+        "subtitle": "",
+        "href": "/oahu-hi/stays/apartments"
+      },
+      {
+        "title": "Washington House rentals",
+        "subtitle": "",
+        "href": "/washington-dc/stays/houses"
+      },
+      {
+        "title": "Athens Condo rentals",
+        "subtitle": "",
+        "href": "/athens-greece/stays/condos"
+      },
+      {
+        "title": "Honolulu House rentals",
+        "subtitle": "",
+        "href": "/honolulu-hi/stays/houses"
+      },
+      {
+        "title": "Dubai Villa rentals",
+        "subtitle": "",
+        "href": "/dubai-united-arab-emirates/stays/villas"
+      },
+      {
+        "title": "San Jose Condo rentals",
+        "subtitle": "",
+        "href": "/san-jose-ca/stays/condos"
+      },
+      {
+        "title": "Savannah House rentals",
+        "subtitle": "",
+        "href": "/savannah-ga/stays/houses"
+      },
+      {
+        "title": "Manhattan Apartment rentals",
+        "subtitle": "",
+        "href": "/manhattan-new-york-ny/stays/apartments"
+      },
+      {
+        "title": "Kansas City Vacation rentals",
+        "subtitle": "",
+        "href": "/kansas-city-mo/stays"
+      },
+      {
+        "title": "San Diego House rentals",
+        "subtitle": "",
+        "href": "/san-diego-ca/stays/houses"
+      },
+      {
+        "title": "Richmond Apartment rentals",
+        "subtitle": "",
+        "href": "/richmond-va/stays/apartments"
+      },
+      {
+        "title": "Memphis House rentals",
+        "subtitle": "",
+        "href": "/memphis-tn/stays/houses"
+      },
+      {
+        "title": "Wilmington Vacation rentals",
+        "subtitle": "",
+        "href": "/wilmington-nc/stays"
+      },
+      {
+        "title": "Key West Condo rentals",
+        "subtitle": "",
+        "href": "/key-west-fl/stays/condos"
+      },
+      {
+        "title": "Kyoto Condo rentals",
+        "subtitle": "",
+        "href": "/kyoto-japan/stays/condos"
+      },
+      {
+        "title": "Charleston House rentals",
+        "subtitle": "",
+        "href": "/charleston-sc/stays/houses"
+      },
+      {
+        "title": "Destin Cottage rentals",
+        "subtitle": "",
+        "href": "/destin-fl/stays/cottages"
+      },
+      {
+        "title": "Pittsburgh Monthly Rentals",
+        "subtitle": "",
+        "href": "/pittsburgh-pa/stays/monthly"
+      },
+      {
+        "title": "St. Petersburg House rentals",
+        "subtitle": "",
+        "href": "/st-petersburg-fl/stays/houses"
+      },
+      {
+        "title": "Tokyo Apartment rentals",
+        "subtitle": "",
+        "href": "/tokyo-japan/stays/apartments"
+      },
+      {
+        "title": "Cleveland Condo rentals",
+        "subtitle": "",
+        "href": "/cleveland-oh/stays/condos"
+      },
+      {
+        "title": "Cincinnati Apartment rentals",
+        "subtitle": "",
+        "href": "/cincinnati-oh/stays/apartments"
+      },
+      {
+        "title": "Brooklyn Condo rentals",
+        "subtitle": "",
+        "href": "/brooklyn-ny/stays/condos"
+      },
+      {
+        "title": "Raleigh Apartment rentals",
+        "subtitle": "",
+        "href": "/raleigh-nc/stays/apartments"
+      },
+      {
+        "title": "San Antonio Cabin rentals",
+        "subtitle": "",
+        "href": "/san-antonio-tx/stays/cabins"
+      },
+      {
+        "title": "Amsterdam House rentals",
+        "subtitle": "",
+        "href": "/amsterdam-netherlands/stays/houses"
+      },
+      {
+        "title": "Osaka Villa rentals",
+        "subtitle": "",
+        "href": "/osaka-japan/stays/villas"
+      },
+      {
+        "title": "Sarasota Vacation rentals",
+        "subtitle": "",
+        "href": "/sarasota-fl/stays"
+      },
+      {
+        "title": "Branson Vacation rentals",
+        "subtitle": "",
+        "href": "/branson-mo/stays"
+      },
+      {
+        "title": "Portland Villa rentals",
+        "subtitle": "",
+        "href": "/portland-or/stays/villas"
+      },
+      {
+        "title": "Minneapolis Condo rentals",
+        "subtitle": "",
+        "href": "/minneapolis-mn/stays/condos"
+      },
+      {
+        "title": "London Monthly Rentals",
+        "subtitle": "",
+        "href": "/london-united-kingdom/stays/monthly"
+      },
+      {
+        "title": "Madrid Vacation rentals",
+        "subtitle": "",
+        "href": "/madrid-spain/stays"
+      },
+      {
+        "title": "Broken Bow House rentals",
+        "subtitle": "",
+        "href": "/broken-bow-ok/stays/houses"
+      },
+      {
+        "title": "Dublin Monthly Rentals",
+        "subtitle": "",
+        "href": "/dublin-ireland/stays/monthly"
+      },
+      {
+        "title": "Milan Apartment rentals",
+        "subtitle": "",
+        "href": "/milan-italy/stays/apartments"
+      },
+      {
+        "title": "Tampa Vacation rentals",
+        "subtitle": "",
+        "href": "/tampa-fl/stays"
+      },
+      {
+        "title": "Florida Keys Vacation rentals",
+        "subtitle": "",
+        "href": "/florida-keys-fl/stays"
+      },
+      {
+        "title": "Santo Domingo Vacation rentals",
+        "subtitle": "",
+        "href": "/santo-domingo-dominican-republic/stays"
+      },
+      {
+        "title": "Ho Chi Minh City Condo rentals",
+        "subtitle": "",
+        "href": "/ho-chi-minh-city-vietnam/stays/condos"
+      },
+      {
+        "title": "Detroit House rentals",
+        "subtitle": "",
+        "href": "/detroit-mi/stays/houses"
+      },
+      {
+        "title": "Albuquerque Monthly Rentals",
+        "subtitle": "",
+        "href": "/albuquerque-nm/stays/monthly"
+      },
+      {
+        "title": "Chicago House rentals",
+        "subtitle": "",
+        "href": "/chicago-il/stays/houses"
+      },
+      {
+        "title": "Gulf Shores Villa rentals",
+        "subtitle": "",
+        "href": "/gulf-shores-al/stays/villas"
+      },
+      {
+        "title": "Barcelona House rentals",
+        "subtitle": "",
+        "href": "/barcelona-spain/stays/houses"
+      },
+      {
+        "title": "West Palm Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/west-palm-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Philadelphia Apartment rentals",
+        "subtitle": "",
+        "href": "/philadelphia-pa/stays/apartments"
+      },
+      {
+        "title": "Atlanta Condo rentals",
+        "subtitle": "",
+        "href": "/atlanta-ga/stays/condos"
+      },
+      {
+        "title": "Santa Barbara Villa rentals",
+        "subtitle": "",
+        "href": "/santa-barbara-ca/stays/villas"
+      },
+      {
+        "title": "Puerto Vallarta Condo rentals",
+        "subtitle": "",
+        "href": "/puerto-vallarta-mexico/stays/condos"
+      },
+      {
+        "title": "Miami Beach Condo rentals",
+        "subtitle": "",
+        "href": "/miami-beach-fl/stays/condos"
+      },
+      {
+        "title": "Indianapolis Apartment rentals",
+        "subtitle": "",
+        "href": "/indianapolis-in/stays/apartments"
+      },
+      {
+        "title": "Porto Vacation rentals",
+        "subtitle": "",
+        "href": "/porto-portugal/stays"
+      },
+      {
+        "title": "Clearwater Monthly Rentals",
+        "subtitle": "",
+        "href": "/clearwater-fl/stays/monthly"
+      },
+      {
+        "title": "St. Augustine Apartment rentals",
+        "subtitle": "",
+        "href": "/st-augustine-fl/stays/apartments"
+      },
+      {
+        "title": "Miami House rentals",
+        "subtitle": "",
+        "href": "/miami-fl/stays/houses"
+      },
+      {
+        "title": "Hollywood House rentals",
+        "subtitle": "",
+        "href": "/hollywood-fl/stays/houses"
+      },
+      {
+        "title": "Oklahoma City Villa rentals",
+        "subtitle": "",
+        "href": "/oklahoma-city-ok/stays/villas"
+      },
+      {
+        "title": "Big Bear Lake Villa rentals",
+        "subtitle": "",
+        "href": "/big-bear-lake-ca/stays/villas"
+      },
+      {
+        "title": "Cancún Villa rentals",
+        "subtitle": "",
+        "href": "/cancun-mexico/stays/villas"
+      },
+      {
+        "title": "Los Angeles Cottage rentals",
+        "subtitle": "",
+        "href": "/los-angeles-ca/stays/cottages"
+      },
+      {
+        "title": "Chattanooga House rentals",
+        "subtitle": "",
+        "href": "/chattanooga-tn/stays/houses"
+      },
+      {
+        "title": "Kissimmee Vacation rentals",
+        "subtitle": "",
+        "href": "/kissimmee-fl/stays"
+      },
+      {
+        "title": "Fort Lauderdale Apartment rentals",
+        "subtitle": "",
+        "href": "/fort-lauderdale-fl/stays/apartments"
+      },
+      {
+        "title": "Boston Apartment rentals",
+        "subtitle": "",
+        "href": "/boston-ma/stays/apartments"
+      },
+      {
+        "title": "Sydney Cabin rentals",
+        "subtitle": "",
+        "href": "/sydney-australia/stays/cabins"
+      },
+      {
+        "title": "Las Vegas Vacation rentals",
+        "subtitle": "",
+        "href": "/las-vegas-nv/stays"
+      },
+      {
+        "title": "Cartagena Condo rentals",
+        "subtitle": "",
+        "href": "/cartagena-colombia/stays/condos"
+      },
+      {
+        "title": "New Orleans Villa rentals",
+        "subtitle": "",
+        "href": "/new-orleans-la/stays/villas"
+      },
+      {
+        "title": "Bangkok House rentals",
+        "subtitle": "",
+        "href": "/bangkok-thailand/stays/houses"
+      },
+      {
+        "title": "Louisville Apartment rentals",
+        "subtitle": "",
+        "href": "/louisville-ky/stays/apartments"
+      },
+      {
+        "title": "St. Louis House rentals",
+        "subtitle": "",
+        "href": "/st-louis-mo/stays/houses"
+      },
+      {
+        "title": "Myrtle Beach Cottage rentals",
+        "subtitle": "",
+        "href": "/myrtle-beach-sc/stays/cottages"
+      },
+      {
+        "title": "Houston Vacation rentals",
+        "subtitle": "",
+        "href": "/houston-tx/stays"
+      },
+      {
+        "title": "Nashville Cabin rentals",
+        "subtitle": "",
+        "href": "/nashville-tn/stays/cabins"
+      },
+      {
+        "title": "Venice Monthly Rentals",
+        "subtitle": "",
+        "href": "/venice-italy/stays/monthly"
+      },
+      {
+        "title": "South Lake Tahoe Villa rentals",
+        "subtitle": "",
+        "href": "/south-lake-tahoe-ca/stays/villas"
+      },
+      {
+        "title": "Orlando Villa rentals",
+        "subtitle": "",
+        "href": "/orlando-fl/stays/villas"
+      },
+      {
+        "title": "Pocono Mountains Cabin rentals",
+        "subtitle": "",
+        "href": "/pocono-mountains-pa/stays/cabins"
+      },
+      {
+        "title": "Anaheim House rentals",
+        "subtitle": "",
+        "href": "/anaheim-ca/stays/houses"
+      },
+      {
+        "title": "Columbus Vacation rentals",
+        "subtitle": "",
+        "href": "/columbus-oh/stays"
+      },
+      {
+        "title": "Fort Worth Condo rentals",
+        "subtitle": "",
+        "href": "/fort-worth-tx/stays/condos"
+      },
+      {
+        "title": "Breckenridge Cabin rentals",
+        "subtitle": "",
+        "href": "/breckenridge-co/stays/cabins"
+      },
+      {
+        "title": "Rome House rentals",
+        "subtitle": "",
+        "href": "/rome-italy/stays/houses"
+      },
+      {
+        "title": "Mexico City Vacation rentals",
+        "subtitle": "",
+        "href": "/mexico-city/stays"
+      },
+      {
+        "title": "Sevierville Monthly Rentals",
+        "subtitle": "",
+        "href": "/sevierville-tn/stays/monthly"
+      },
+      {
+        "title": "San Juan Monthly Rentals",
+        "subtitle": "",
+        "href": "/san-juan-puerto-rico/stays/monthly"
+      },
+      {
+        "title": "New York City House rentals",
+        "subtitle": "",
+        "href": "/new-york-ny/stays/houses"
+      },
+      {
+        "title": "Salt Lake City Cottage rentals",
+        "subtitle": "",
+        "href": "/salt-lake-city-ut/stays/cottages"
+      },
+      {
+        "title": "Sedona House rentals",
+        "subtitle": "",
+        "href": "/sedona-az/stays/houses"
+      },
+      {
+        "title": "Santa Fe Cabin rentals",
+        "subtitle": "",
+        "href": "/santa-fe-nm/stays/cabins"
+      }
+    ],
+    "Things to do": [
+      {
+        "title": "Kauai Cottage rentals",
+        "subtitle": "",
+        "href": "/kauai-hi/stays/cottages"
+      },
+      {
+        "title": "Whistler Monthly Rentals",
+        "subtitle": "",
+        "href": "/whistler-canada/stays/monthly"
+      },
+      {
+        "title": "Charlotte Villa rentals",
+        "subtitle": "",
+        "href": "/charlotte-nc/stays/villas"
+      },
+      {
+        "title": "Dallas Villa rentals",
+        "subtitle": "",
+        "href": "/dallas-tx/stays/villas"
+      },
+      {
+        "title": "Galveston Monthly Rentals",
+        "subtitle": "",
+        "href": "/galveston-tx/stays/monthly"
+      },
+      {
+        "title": "Daytona Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/daytona-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Sacramento Monthly Rentals",
+        "subtitle": "",
+        "href": "/sacramento-ca/stays/monthly"
+      },
+      {
+        "title": "Jersey City Condo rentals",
+        "subtitle": "",
+        "href": "/jersey-city-nj/stays/condos"
+      },
+      {
+        "title": "Oahu Apartment rentals",
+        "subtitle": "",
+        "href": "/oahu-hi/stays/apartments"
+      },
+      {
+        "title": "Washington House rentals",
+        "subtitle": "",
+        "href": "/washington-dc/stays/houses"
+      },
+      {
+        "title": "Athens Condo rentals",
+        "subtitle": "",
+        "href": "/athens-greece/stays/condos"
+      },
+      {
+        "title": "Honolulu House rentals",
+        "subtitle": "",
+        "href": "/honolulu-hi/stays/houses"
+      },
+      {
+        "title": "Dubai Villa rentals",
+        "subtitle": "",
+        "href": "/dubai-united-arab-emirates/stays/villas"
+      },
+      {
+        "title": "San Jose Condo rentals",
+        "subtitle": "",
+        "href": "/san-jose-ca/stays/condos"
+      },
+      {
+        "title": "Savannah House rentals",
+        "subtitle": "",
+        "href": "/savannah-ga/stays/houses"
+      },
+      {
+        "title": "Manhattan Apartment rentals",
+        "subtitle": "",
+        "href": "/manhattan-new-york-ny/stays/apartments"
+      },
+      {
+        "title": "Kansas City Vacation rentals",
+        "subtitle": "",
+        "href": "/kansas-city-mo/stays"
+      },
+      {
+        "title": "San Diego House rentals",
+        "subtitle": "",
+        "href": "/san-diego-ca/stays/houses"
+      },
+      {
+        "title": "Richmond Apartment rentals",
+        "subtitle": "",
+        "href": "/richmond-va/stays/apartments"
+      },
+      {
+        "title": "Memphis House rentals",
+        "subtitle": "",
+        "href": "/memphis-tn/stays/houses"
+      },
+      {
+        "title": "Wilmington Vacation rentals",
+        "subtitle": "",
+        "href": "/wilmington-nc/stays"
+      },
+      {
+        "title": "Key West Condo rentals",
+        "subtitle": "",
+        "href": "/key-west-fl/stays/condos"
+      },
+      {
+        "title": "Kyoto Condo rentals",
+        "subtitle": "",
+        "href": "/kyoto-japan/stays/condos"
+      },
+      {
+        "title": "Charleston House rentals",
+        "subtitle": "",
+        "href": "/charleston-sc/stays/houses"
+      },
+      {
+        "title": "Destin Cottage rentals",
+        "subtitle": "",
+        "href": "/destin-fl/stays/cottages"
+      },
+      {
+        "title": "Pittsburgh Monthly Rentals",
+        "subtitle": "",
+        "href": "/pittsburgh-pa/stays/monthly"
+      },
+      {
+        "title": "St. Petersburg House rentals",
+        "subtitle": "",
+        "href": "/st-petersburg-fl/stays/houses"
+      },
+      {
+        "title": "Tokyo Apartment rentals",
+        "subtitle": "",
+        "href": "/tokyo-japan/stays/apartments"
+      },
+      {
+        "title": "Cleveland Condo rentals",
+        "subtitle": "",
+        "href": "/cleveland-oh/stays/condos"
+      },
+      {
+        "title": "Cincinnati Apartment rentals",
+        "subtitle": "",
+        "href": "/cincinnati-oh/stays/apartments"
+      },
+      {
+        "title": "Brooklyn Condo rentals",
+        "subtitle": "",
+        "href": "/brooklyn-ny/stays/condos"
+      },
+      {
+        "title": "Raleigh Apartment rentals",
+        "subtitle": "",
+        "href": "/raleigh-nc/stays/apartments"
+      },
+      {
+        "title": "San Antonio Cabin rentals",
+        "subtitle": "",
+        "href": "/san-antonio-tx/stays/cabins"
+      },
+      {
+        "title": "Amsterdam House rentals",
+        "subtitle": "",
+        "href": "/amsterdam-netherlands/stays/houses"
+      },
+      {
+        "title": "Osaka Villa rentals",
+        "subtitle": "",
+        "href": "/osaka-japan/stays/villas"
+      },
+      {
+        "title": "Sarasota Vacation rentals",
+        "subtitle": "",
+        "href": "/sarasota-fl/stays"
+      },
+      {
+        "title": "Branson Vacation rentals",
+        "subtitle": "",
+        "href": "/branson-mo/stays"
+      },
+      {
+        "title": "Portland Villa rentals",
+        "subtitle": "",
+        "href": "/portland-or/stays/villas"
+      },
+      {
+        "title": "Minneapolis Condo rentals",
+        "subtitle": "",
+        "href": "/minneapolis-mn/stays/condos"
+      },
+      {
+        "title": "London Monthly Rentals",
+        "subtitle": "",
+        "href": "/london-united-kingdom/stays/monthly"
+      },
+      {
+        "title": "Madrid Vacation rentals",
+        "subtitle": "",
+        "href": "/madrid-spain/stays"
+      },
+      {
+        "title": "Broken Bow House rentals",
+        "subtitle": "",
+        "href": "/broken-bow-ok/stays/houses"
+      },
+      {
+        "title": "Dublin Monthly Rentals",
+        "subtitle": "",
+        "href": "/dublin-ireland/stays/monthly"
+      },
+      {
+        "title": "Milan Apartment rentals",
+        "subtitle": "",
+        "href": "/milan-italy/stays/apartments"
+      },
+      {
+        "title": "Tampa Vacation rentals",
+        "subtitle": "",
+        "href": "/tampa-fl/stays"
+      },
+      {
+        "title": "Florida Keys Vacation rentals",
+        "subtitle": "",
+        "href": "/florida-keys-fl/stays"
+      },
+      {
+        "title": "Santo Domingo Vacation rentals",
+        "subtitle": "",
+        "href": "/santo-domingo-dominican-republic/stays"
+      },
+      {
+        "title": "Ho Chi Minh City Condo rentals",
+        "subtitle": "",
+        "href": "/ho-chi-minh-city-vietnam/stays/condos"
+      },
+      {
+        "title": "Detroit House rentals",
+        "subtitle": "",
+        "href": "/detroit-mi/stays/houses"
+      },
+      {
+        "title": "Albuquerque Monthly Rentals",
+        "subtitle": "",
+        "href": "/albuquerque-nm/stays/monthly"
+      },
+      {
+        "title": "Chicago House rentals",
+        "subtitle": "",
+        "href": "/chicago-il/stays/houses"
+      },
+      {
+        "title": "Gulf Shores Villa rentals",
+        "subtitle": "",
+        "href": "/gulf-shores-al/stays/villas"
+      },
+      {
+        "title": "Barcelona House rentals",
+        "subtitle": "",
+        "href": "/barcelona-spain/stays/houses"
+      },
+      {
+        "title": "West Palm Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/west-palm-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Philadelphia Apartment rentals",
+        "subtitle": "",
+        "href": "/philadelphia-pa/stays/apartments"
+      },
+      {
+        "title": "Atlanta Condo rentals",
+        "subtitle": "",
+        "href": "/atlanta-ga/stays/condos"
+      },
+      {
+        "title": "Santa Barbara Villa rentals",
+        "subtitle": "",
+        "href": "/santa-barbara-ca/stays/villas"
+      },
+      {
+        "title": "Puerto Vallarta Condo rentals",
+        "subtitle": "",
+        "href": "/puerto-vallarta-mexico/stays/condos"
+      },
+      {
+        "title": "Miami Beach Condo rentals",
+        "subtitle": "",
+        "href": "/miami-beach-fl/stays/condos"
+      },
+      {
+        "title": "Indianapolis Apartment rentals",
+        "subtitle": "",
+        "href": "/indianapolis-in/stays/apartments"
+      },
+      {
+        "title": "Porto Vacation rentals",
+        "subtitle": "",
+        "href": "/porto-portugal/stays"
+      },
+      {
+        "title": "Clearwater Monthly Rentals",
+        "subtitle": "",
+        "href": "/clearwater-fl/stays/monthly"
+      },
+      {
+        "title": "St. Augustine Apartment rentals",
+        "subtitle": "",
+        "href": "/st-augustine-fl/stays/apartments"
+      },
+      {
+        "title": "Miami House rentals",
+        "subtitle": "",
+        "href": "/miami-fl/stays/houses"
+      },
+      {
+        "title": "Hollywood House rentals",
+        "subtitle": "",
+        "href": "/hollywood-fl/stays/houses"
+      },
+      {
+        "title": "Oklahoma City Villa rentals",
+        "subtitle": "",
+        "href": "/oklahoma-city-ok/stays/villas"
+      },
+      {
+        "title": "Big Bear Lake Villa rentals",
+        "subtitle": "",
+        "href": "/big-bear-lake-ca/stays/villas"
+      },
+      {
+        "title": "Cancún Villa rentals",
+        "subtitle": "",
+        "href": "/cancun-mexico/stays/villas"
+      },
+      {
+        "title": "Los Angeles Cottage rentals",
+        "subtitle": "",
+        "href": "/los-angeles-ca/stays/cottages"
+      },
+      {
+        "title": "Chattanooga House rentals",
+        "subtitle": "",
+        "href": "/chattanooga-tn/stays/houses"
+      },
+      {
+        "title": "Kissimmee Vacation rentals",
+        "subtitle": "",
+        "href": "/kissimmee-fl/stays"
+      },
+      {
+        "title": "Fort Lauderdale Apartment rentals",
+        "subtitle": "",
+        "href": "/fort-lauderdale-fl/stays/apartments"
+      },
+      {
+        "title": "Boston Apartment rentals",
+        "subtitle": "",
+        "href": "/boston-ma/stays/apartments"
+      },
+      {
+        "title": "Sydney Cabin rentals",
+        "subtitle": "",
+        "href": "/sydney-australia/stays/cabins"
+      },
+      {
+        "title": "Las Vegas Vacation rentals",
+        "subtitle": "",
+        "href": "/las-vegas-nv/stays"
+      },
+      {
+        "title": "Cartagena Condo rentals",
+        "subtitle": "",
+        "href": "/cartagena-colombia/stays/condos"
+      },
+      {
+        "title": "New Orleans Villa rentals",
+        "subtitle": "",
+        "href": "/new-orleans-la/stays/villas"
+      },
+      {
+        "title": "Bangkok House rentals",
+        "subtitle": "",
+        "href": "/bangkok-thailand/stays/houses"
+      },
+      {
+        "title": "Louisville Apartment rentals",
+        "subtitle": "",
+        "href": "/louisville-ky/stays/apartments"
+      },
+      {
+        "title": "St. Louis House rentals",
+        "subtitle": "",
+        "href": "/st-louis-mo/stays/houses"
+      },
+      {
+        "title": "Myrtle Beach Cottage rentals",
+        "subtitle": "",
+        "href": "/myrtle-beach-sc/stays/cottages"
+      },
+      {
+        "title": "Houston Vacation rentals",
+        "subtitle": "",
+        "href": "/houston-tx/stays"
+      },
+      {
+        "title": "Nashville Cabin rentals",
+        "subtitle": "",
+        "href": "/nashville-tn/stays/cabins"
+      },
+      {
+        "title": "Venice Monthly Rentals",
+        "subtitle": "",
+        "href": "/venice-italy/stays/monthly"
+      },
+      {
+        "title": "South Lake Tahoe Villa rentals",
+        "subtitle": "",
+        "href": "/south-lake-tahoe-ca/stays/villas"
+      },
+      {
+        "title": "Orlando Villa rentals",
+        "subtitle": "",
+        "href": "/orlando-fl/stays/villas"
+      },
+      {
+        "title": "Pocono Mountains Cabin rentals",
+        "subtitle": "",
+        "href": "/pocono-mountains-pa/stays/cabins"
+      },
+      {
+        "title": "Anaheim House rentals",
+        "subtitle": "",
+        "href": "/anaheim-ca/stays/houses"
+      },
+      {
+        "title": "Columbus Vacation rentals",
+        "subtitle": "",
+        "href": "/columbus-oh/stays"
+      },
+      {
+        "title": "Fort Worth Condo rentals",
+        "subtitle": "",
+        "href": "/fort-worth-tx/stays/condos"
+      },
+      {
+        "title": "Breckenridge Cabin rentals",
+        "subtitle": "",
+        "href": "/breckenridge-co/stays/cabins"
+      },
+      {
+        "title": "Rome House rentals",
+        "subtitle": "",
+        "href": "/rome-italy/stays/houses"
+      },
+      {
+        "title": "Mexico City Vacation rentals",
+        "subtitle": "",
+        "href": "/mexico-city/stays"
+      },
+      {
+        "title": "Sevierville Monthly Rentals",
+        "subtitle": "",
+        "href": "/sevierville-tn/stays/monthly"
+      },
+      {
+        "title": "San Juan Monthly Rentals",
+        "subtitle": "",
+        "href": "/san-juan-puerto-rico/stays/monthly"
+      },
+      {
+        "title": "New York City House rentals",
+        "subtitle": "",
+        "href": "/new-york-ny/stays/houses"
+      },
+      {
+        "title": "Salt Lake City Cottage rentals",
+        "subtitle": "",
+        "href": "/salt-lake-city-ut/stays/cottages"
+      },
+      {
+        "title": "Sedona House rentals",
+        "subtitle": "",
+        "href": "/sedona-az/stays/houses"
+      },
+      {
+        "title": "Santa Fe Cabin rentals",
+        "subtitle": "",
+        "href": "/santa-fe-nm/stays/cabins"
+      }
+    ],
+    "Travel tips & inspiration": [
+      {
+        "title": "Kauai Cottage rentals",
+        "subtitle": "",
+        "href": "/kauai-hi/stays/cottages"
+      },
+      {
+        "title": "Whistler Monthly Rentals",
+        "subtitle": "",
+        "href": "/whistler-canada/stays/monthly"
+      },
+      {
+        "title": "Charlotte Villa rentals",
+        "subtitle": "",
+        "href": "/charlotte-nc/stays/villas"
+      },
+      {
+        "title": "Dallas Villa rentals",
+        "subtitle": "",
+        "href": "/dallas-tx/stays/villas"
+      },
+      {
+        "title": "Galveston Monthly Rentals",
+        "subtitle": "",
+        "href": "/galveston-tx/stays/monthly"
+      },
+      {
+        "title": "Daytona Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/daytona-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Sacramento Monthly Rentals",
+        "subtitle": "",
+        "href": "/sacramento-ca/stays/monthly"
+      },
+      {
+        "title": "Jersey City Condo rentals",
+        "subtitle": "",
+        "href": "/jersey-city-nj/stays/condos"
+      },
+      {
+        "title": "Oahu Apartment rentals",
+        "subtitle": "",
+        "href": "/oahu-hi/stays/apartments"
+      },
+      {
+        "title": "Washington House rentals",
+        "subtitle": "",
+        "href": "/washington-dc/stays/houses"
+      },
+      {
+        "title": "Athens Condo rentals",
+        "subtitle": "",
+        "href": "/athens-greece/stays/condos"
+      },
+      {
+        "title": "Honolulu House rentals",
+        "subtitle": "",
+        "href": "/honolulu-hi/stays/houses"
+      },
+      {
+        "title": "Dubai Villa rentals",
+        "subtitle": "",
+        "href": "/dubai-united-arab-emirates/stays/villas"
+      },
+      {
+        "title": "San Jose Condo rentals",
+        "subtitle": "",
+        "href": "/san-jose-ca/stays/condos"
+      },
+      {
+        "title": "Savannah House rentals",
+        "subtitle": "",
+        "href": "/savannah-ga/stays/houses"
+      },
+      {
+        "title": "Manhattan Apartment rentals",
+        "subtitle": "",
+        "href": "/manhattan-new-york-ny/stays/apartments"
+      },
+      {
+        "title": "Kansas City Vacation rentals",
+        "subtitle": "",
+        "href": "/kansas-city-mo/stays"
+      },
+      {
+        "title": "San Diego House rentals",
+        "subtitle": "",
+        "href": "/san-diego-ca/stays/houses"
+      },
+      {
+        "title": "Richmond Apartment rentals",
+        "subtitle": "",
+        "href": "/richmond-va/stays/apartments"
+      },
+      {
+        "title": "Memphis House rentals",
+        "subtitle": "",
+        "href": "/memphis-tn/stays/houses"
+      },
+      {
+        "title": "Wilmington Vacation rentals",
+        "subtitle": "",
+        "href": "/wilmington-nc/stays"
+      },
+      {
+        "title": "Key West Condo rentals",
+        "subtitle": "",
+        "href": "/key-west-fl/stays/condos"
+      },
+      {
+        "title": "Kyoto Condo rentals",
+        "subtitle": "",
+        "href": "/kyoto-japan/stays/condos"
+      },
+      {
+        "title": "Charleston House rentals",
+        "subtitle": "",
+        "href": "/charleston-sc/stays/houses"
+      },
+      {
+        "title": "Destin Cottage rentals",
+        "subtitle": "",
+        "href": "/destin-fl/stays/cottages"
+      },
+      {
+        "title": "Pittsburgh Monthly Rentals",
+        "subtitle": "",
+        "href": "/pittsburgh-pa/stays/monthly"
+      },
+      {
+        "title": "St. Petersburg House rentals",
+        "subtitle": "",
+        "href": "/st-petersburg-fl/stays/houses"
+      },
+      {
+        "title": "Tokyo Apartment rentals",
+        "subtitle": "",
+        "href": "/tokyo-japan/stays/apartments"
+      },
+      {
+        "title": "Cleveland Condo rentals",
+        "subtitle": "",
+        "href": "/cleveland-oh/stays/condos"
+      },
+      {
+        "title": "Cincinnati Apartment rentals",
+        "subtitle": "",
+        "href": "/cincinnati-oh/stays/apartments"
+      },
+      {
+        "title": "Brooklyn Condo rentals",
+        "subtitle": "",
+        "href": "/brooklyn-ny/stays/condos"
+      },
+      {
+        "title": "Raleigh Apartment rentals",
+        "subtitle": "",
+        "href": "/raleigh-nc/stays/apartments"
+      },
+      {
+        "title": "San Antonio Cabin rentals",
+        "subtitle": "",
+        "href": "/san-antonio-tx/stays/cabins"
+      },
+      {
+        "title": "Amsterdam House rentals",
+        "subtitle": "",
+        "href": "/amsterdam-netherlands/stays/houses"
+      },
+      {
+        "title": "Osaka Villa rentals",
+        "subtitle": "",
+        "href": "/osaka-japan/stays/villas"
+      },
+      {
+        "title": "Sarasota Vacation rentals",
+        "subtitle": "",
+        "href": "/sarasota-fl/stays"
+      },
+      {
+        "title": "Branson Vacation rentals",
+        "subtitle": "",
+        "href": "/branson-mo/stays"
+      },
+      {
+        "title": "Portland Villa rentals",
+        "subtitle": "",
+        "href": "/portland-or/stays/villas"
+      },
+      {
+        "title": "Minneapolis Condo rentals",
+        "subtitle": "",
+        "href": "/minneapolis-mn/stays/condos"
+      },
+      {
+        "title": "London Monthly Rentals",
+        "subtitle": "",
+        "href": "/london-united-kingdom/stays/monthly"
+      },
+      {
+        "title": "Madrid Vacation rentals",
+        "subtitle": "",
+        "href": "/madrid-spain/stays"
+      },
+      {
+        "title": "Broken Bow House rentals",
+        "subtitle": "",
+        "href": "/broken-bow-ok/stays/houses"
+      },
+      {
+        "title": "Dublin Monthly Rentals",
+        "subtitle": "",
+        "href": "/dublin-ireland/stays/monthly"
+      },
+      {
+        "title": "Milan Apartment rentals",
+        "subtitle": "",
+        "href": "/milan-italy/stays/apartments"
+      },
+      {
+        "title": "Tampa Vacation rentals",
+        "subtitle": "",
+        "href": "/tampa-fl/stays"
+      },
+      {
+        "title": "Florida Keys Vacation rentals",
+        "subtitle": "",
+        "href": "/florida-keys-fl/stays"
+      },
+      {
+        "title": "Santo Domingo Vacation rentals",
+        "subtitle": "",
+        "href": "/santo-domingo-dominican-republic/stays"
+      },
+      {
+        "title": "Ho Chi Minh City Condo rentals",
+        "subtitle": "",
+        "href": "/ho-chi-minh-city-vietnam/stays/condos"
+      },
+      {
+        "title": "Detroit House rentals",
+        "subtitle": "",
+        "href": "/detroit-mi/stays/houses"
+      },
+      {
+        "title": "Albuquerque Monthly Rentals",
+        "subtitle": "",
+        "href": "/albuquerque-nm/stays/monthly"
+      },
+      {
+        "title": "Chicago House rentals",
+        "subtitle": "",
+        "href": "/chicago-il/stays/houses"
+      },
+      {
+        "title": "Gulf Shores Villa rentals",
+        "subtitle": "",
+        "href": "/gulf-shores-al/stays/villas"
+      },
+      {
+        "title": "Barcelona House rentals",
+        "subtitle": "",
+        "href": "/barcelona-spain/stays/houses"
+      },
+      {
+        "title": "West Palm Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/west-palm-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Philadelphia Apartment rentals",
+        "subtitle": "",
+        "href": "/philadelphia-pa/stays/apartments"
+      },
+      {
+        "title": "Atlanta Condo rentals",
+        "subtitle": "",
+        "href": "/atlanta-ga/stays/condos"
+      },
+      {
+        "title": "Santa Barbara Villa rentals",
+        "subtitle": "",
+        "href": "/santa-barbara-ca/stays/villas"
+      },
+      {
+        "title": "Puerto Vallarta Condo rentals",
+        "subtitle": "",
+        "href": "/puerto-vallarta-mexico/stays/condos"
+      },
+      {
+        "title": "Miami Beach Condo rentals",
+        "subtitle": "",
+        "href": "/miami-beach-fl/stays/condos"
+      },
+      {
+        "title": "Indianapolis Apartment rentals",
+        "subtitle": "",
+        "href": "/indianapolis-in/stays/apartments"
+      },
+      {
+        "title": "Porto Vacation rentals",
+        "subtitle": "",
+        "href": "/porto-portugal/stays"
+      },
+      {
+        "title": "Clearwater Monthly Rentals",
+        "subtitle": "",
+        "href": "/clearwater-fl/stays/monthly"
+      },
+      {
+        "title": "St. Augustine Apartment rentals",
+        "subtitle": "",
+        "href": "/st-augustine-fl/stays/apartments"
+      },
+      {
+        "title": "Miami House rentals",
+        "subtitle": "",
+        "href": "/miami-fl/stays/houses"
+      },
+      {
+        "title": "Hollywood House rentals",
+        "subtitle": "",
+        "href": "/hollywood-fl/stays/houses"
+      },
+      {
+        "title": "Oklahoma City Villa rentals",
+        "subtitle": "",
+        "href": "/oklahoma-city-ok/stays/villas"
+      },
+      {
+        "title": "Big Bear Lake Villa rentals",
+        "subtitle": "",
+        "href": "/big-bear-lake-ca/stays/villas"
+      },
+      {
+        "title": "Cancún Villa rentals",
+        "subtitle": "",
+        "href": "/cancun-mexico/stays/villas"
+      },
+      {
+        "title": "Los Angeles Cottage rentals",
+        "subtitle": "",
+        "href": "/los-angeles-ca/stays/cottages"
+      },
+      {
+        "title": "Chattanooga House rentals",
+        "subtitle": "",
+        "href": "/chattanooga-tn/stays/houses"
+      },
+      {
+        "title": "Kissimmee Vacation rentals",
+        "subtitle": "",
+        "href": "/kissimmee-fl/stays"
+      },
+      {
+        "title": "Fort Lauderdale Apartment rentals",
+        "subtitle": "",
+        "href": "/fort-lauderdale-fl/stays/apartments"
+      },
+      {
+        "title": "Boston Apartment rentals",
+        "subtitle": "",
+        "href": "/boston-ma/stays/apartments"
+      },
+      {
+        "title": "Sydney Cabin rentals",
+        "subtitle": "",
+        "href": "/sydney-australia/stays/cabins"
+      },
+      {
+        "title": "Las Vegas Vacation rentals",
+        "subtitle": "",
+        "href": "/las-vegas-nv/stays"
+      },
+      {
+        "title": "Cartagena Condo rentals",
+        "subtitle": "",
+        "href": "/cartagena-colombia/stays/condos"
+      },
+      {
+        "title": "New Orleans Villa rentals",
+        "subtitle": "",
+        "href": "/new-orleans-la/stays/villas"
+      },
+      {
+        "title": "Bangkok House rentals",
+        "subtitle": "",
+        "href": "/bangkok-thailand/stays/houses"
+      },
+      {
+        "title": "Louisville Apartment rentals",
+        "subtitle": "",
+        "href": "/louisville-ky/stays/apartments"
+      },
+      {
+        "title": "St. Louis House rentals",
+        "subtitle": "",
+        "href": "/st-louis-mo/stays/houses"
+      },
+      {
+        "title": "Myrtle Beach Cottage rentals",
+        "subtitle": "",
+        "href": "/myrtle-beach-sc/stays/cottages"
+      },
+      {
+        "title": "Houston Vacation rentals",
+        "subtitle": "",
+        "href": "/houston-tx/stays"
+      },
+      {
+        "title": "Nashville Cabin rentals",
+        "subtitle": "",
+        "href": "/nashville-tn/stays/cabins"
+      },
+      {
+        "title": "Venice Monthly Rentals",
+        "subtitle": "",
+        "href": "/venice-italy/stays/monthly"
+      },
+      {
+        "title": "South Lake Tahoe Villa rentals",
+        "subtitle": "",
+        "href": "/south-lake-tahoe-ca/stays/villas"
+      },
+      {
+        "title": "Orlando Villa rentals",
+        "subtitle": "",
+        "href": "/orlando-fl/stays/villas"
+      },
+      {
+        "title": "Pocono Mountains Cabin rentals",
+        "subtitle": "",
+        "href": "/pocono-mountains-pa/stays/cabins"
+      },
+      {
+        "title": "Anaheim House rentals",
+        "subtitle": "",
+        "href": "/anaheim-ca/stays/houses"
+      },
+      {
+        "title": "Columbus Vacation rentals",
+        "subtitle": "",
+        "href": "/columbus-oh/stays"
+      },
+      {
+        "title": "Fort Worth Condo rentals",
+        "subtitle": "",
+        "href": "/fort-worth-tx/stays/condos"
+      },
+      {
+        "title": "Breckenridge Cabin rentals",
+        "subtitle": "",
+        "href": "/breckenridge-co/stays/cabins"
+      },
+      {
+        "title": "Rome House rentals",
+        "subtitle": "",
+        "href": "/rome-italy/stays/houses"
+      },
+      {
+        "title": "Mexico City Vacation rentals",
+        "subtitle": "",
+        "href": "/mexico-city/stays"
+      },
+      {
+        "title": "Sevierville Monthly Rentals",
+        "subtitle": "",
+        "href": "/sevierville-tn/stays/monthly"
+      },
+      {
+        "title": "San Juan Monthly Rentals",
+        "subtitle": "",
+        "href": "/san-juan-puerto-rico/stays/monthly"
+      },
+      {
+        "title": "New York City House rentals",
+        "subtitle": "",
+        "href": "/new-york-ny/stays/houses"
+      },
+      {
+        "title": "Salt Lake City Cottage rentals",
+        "subtitle": "",
+        "href": "/salt-lake-city-ut/stays/cottages"
+      },
+      {
+        "title": "Sedona House rentals",
+        "subtitle": "",
+        "href": "/sedona-az/stays/houses"
+      },
+      {
+        "title": "Santa Fe Cabin rentals",
+        "subtitle": "",
+        "href": "/santa-fe-nm/stays/cabins"
+      }
+    ],
+    "Airbnb-friendly apartments": [
+      {
+        "title": "Kauai Cottage rentals",
+        "subtitle": "",
+        "href": "/kauai-hi/stays/cottages"
+      },
+      {
+        "title": "Whistler Monthly Rentals",
+        "subtitle": "",
+        "href": "/whistler-canada/stays/monthly"
+      },
+      {
+        "title": "Charlotte Villa rentals",
+        "subtitle": "",
+        "href": "/charlotte-nc/stays/villas"
+      },
+      {
+        "title": "Dallas Villa rentals",
+        "subtitle": "",
+        "href": "/dallas-tx/stays/villas"
+      },
+      {
+        "title": "Galveston Monthly Rentals",
+        "subtitle": "",
+        "href": "/galveston-tx/stays/monthly"
+      },
+      {
+        "title": "Daytona Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/daytona-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Sacramento Monthly Rentals",
+        "subtitle": "",
+        "href": "/sacramento-ca/stays/monthly"
+      },
+      {
+        "title": "Jersey City Condo rentals",
+        "subtitle": "",
+        "href": "/jersey-city-nj/stays/condos"
+      },
+      {
+        "title": "Oahu Apartment rentals",
+        "subtitle": "",
+        "href": "/oahu-hi/stays/apartments"
+      },
+      {
+        "title": "Washington House rentals",
+        "subtitle": "",
+        "href": "/washington-dc/stays/houses"
+      },
+      {
+        "title": "Athens Condo rentals",
+        "subtitle": "",
+        "href": "/athens-greece/stays/condos"
+      },
+      {
+        "title": "Honolulu House rentals",
+        "subtitle": "",
+        "href": "/honolulu-hi/stays/houses"
+      },
+      {
+        "title": "Dubai Villa rentals",
+        "subtitle": "",
+        "href": "/dubai-united-arab-emirates/stays/villas"
+      },
+      {
+        "title": "San Jose Condo rentals",
+        "subtitle": "",
+        "href": "/san-jose-ca/stays/condos"
+      },
+      {
+        "title": "Savannah House rentals",
+        "subtitle": "",
+        "href": "/savannah-ga/stays/houses"
+      },
+      {
+        "title": "Manhattan Apartment rentals",
+        "subtitle": "",
+        "href": "/manhattan-new-york-ny/stays/apartments"
+      },
+      {
+        "title": "Kansas City Vacation rentals",
+        "subtitle": "",
+        "href": "/kansas-city-mo/stays"
+      },
+      {
+        "title": "San Diego House rentals",
+        "subtitle": "",
+        "href": "/san-diego-ca/stays/houses"
+      },
+      {
+        "title": "Richmond Apartment rentals",
+        "subtitle": "",
+        "href": "/richmond-va/stays/apartments"
+      },
+      {
+        "title": "Memphis House rentals",
+        "subtitle": "",
+        "href": "/memphis-tn/stays/houses"
+      },
+      {
+        "title": "Wilmington Vacation rentals",
+        "subtitle": "",
+        "href": "/wilmington-nc/stays"
+      },
+      {
+        "title": "Key West Condo rentals",
+        "subtitle": "",
+        "href": "/key-west-fl/stays/condos"
+      },
+      {
+        "title": "Kyoto Condo rentals",
+        "subtitle": "",
+        "href": "/kyoto-japan/stays/condos"
+      },
+      {
+        "title": "Charleston House rentals",
+        "subtitle": "",
+        "href": "/charleston-sc/stays/houses"
+      },
+      {
+        "title": "Destin Cottage rentals",
+        "subtitle": "",
+        "href": "/destin-fl/stays/cottages"
+      },
+      {
+        "title": "Pittsburgh Monthly Rentals",
+        "subtitle": "",
+        "href": "/pittsburgh-pa/stays/monthly"
+      },
+      {
+        "title": "St. Petersburg House rentals",
+        "subtitle": "",
+        "href": "/st-petersburg-fl/stays/houses"
+      },
+      {
+        "title": "Tokyo Apartment rentals",
+        "subtitle": "",
+        "href": "/tokyo-japan/stays/apartments"
+      },
+      {
+        "title": "Cleveland Condo rentals",
+        "subtitle": "",
+        "href": "/cleveland-oh/stays/condos"
+      },
+      {
+        "title": "Cincinnati Apartment rentals",
+        "subtitle": "",
+        "href": "/cincinnati-oh/stays/apartments"
+      },
+      {
+        "title": "Brooklyn Condo rentals",
+        "subtitle": "",
+        "href": "/brooklyn-ny/stays/condos"
+      },
+      {
+        "title": "Raleigh Apartment rentals",
+        "subtitle": "",
+        "href": "/raleigh-nc/stays/apartments"
+      },
+      {
+        "title": "San Antonio Cabin rentals",
+        "subtitle": "",
+        "href": "/san-antonio-tx/stays/cabins"
+      },
+      {
+        "title": "Amsterdam House rentals",
+        "subtitle": "",
+        "href": "/amsterdam-netherlands/stays/houses"
+      },
+      {
+        "title": "Osaka Villa rentals",
+        "subtitle": "",
+        "href": "/osaka-japan/stays/villas"
+      },
+      {
+        "title": "Sarasota Vacation rentals",
+        "subtitle": "",
+        "href": "/sarasota-fl/stays"
+      },
+      {
+        "title": "Branson Vacation rentals",
+        "subtitle": "",
+        "href": "/branson-mo/stays"
+      },
+      {
+        "title": "Portland Villa rentals",
+        "subtitle": "",
+        "href": "/portland-or/stays/villas"
+      },
+      {
+        "title": "Minneapolis Condo rentals",
+        "subtitle": "",
+        "href": "/minneapolis-mn/stays/condos"
+      },
+      {
+        "title": "London Monthly Rentals",
+        "subtitle": "",
+        "href": "/london-united-kingdom/stays/monthly"
+      },
+      {
+        "title": "Madrid Vacation rentals",
+        "subtitle": "",
+        "href": "/madrid-spain/stays"
+      },
+      {
+        "title": "Broken Bow House rentals",
+        "subtitle": "",
+        "href": "/broken-bow-ok/stays/houses"
+      },
+      {
+        "title": "Dublin Monthly Rentals",
+        "subtitle": "",
+        "href": "/dublin-ireland/stays/monthly"
+      },
+      {
+        "title": "Milan Apartment rentals",
+        "subtitle": "",
+        "href": "/milan-italy/stays/apartments"
+      },
+      {
+        "title": "Tampa Vacation rentals",
+        "subtitle": "",
+        "href": "/tampa-fl/stays"
+      },
+      {
+        "title": "Florida Keys Vacation rentals",
+        "subtitle": "",
+        "href": "/florida-keys-fl/stays"
+      },
+      {
+        "title": "Santo Domingo Vacation rentals",
+        "subtitle": "",
+        "href": "/santo-domingo-dominican-republic/stays"
+      },
+      {
+        "title": "Ho Chi Minh City Condo rentals",
+        "subtitle": "",
+        "href": "/ho-chi-minh-city-vietnam/stays/condos"
+      },
+      {
+        "title": "Detroit House rentals",
+        "subtitle": "",
+        "href": "/detroit-mi/stays/houses"
+      },
+      {
+        "title": "Albuquerque Monthly Rentals",
+        "subtitle": "",
+        "href": "/albuquerque-nm/stays/monthly"
+      },
+      {
+        "title": "Chicago House rentals",
+        "subtitle": "",
+        "href": "/chicago-il/stays/houses"
+      },
+      {
+        "title": "Gulf Shores Villa rentals",
+        "subtitle": "",
+        "href": "/gulf-shores-al/stays/villas"
+      },
+      {
+        "title": "Barcelona House rentals",
+        "subtitle": "",
+        "href": "/barcelona-spain/stays/houses"
+      },
+      {
+        "title": "West Palm Beach Apartment rentals",
+        "subtitle": "",
+        "href": "/west-palm-beach-fl/stays/apartments"
+      },
+      {
+        "title": "Philadelphia Apartment rentals",
+        "subtitle": "",
+        "href": "/philadelphia-pa/stays/apartments"
+      },
+      {
+        "title": "Atlanta Condo rentals",
+        "subtitle": "",
+        "href": "/atlanta-ga/stays/condos"
+      },
+      {
+        "title": "Santa Barbara Villa rentals",
+        "subtitle": "",
+        "href": "/santa-barbara-ca/stays/villas"
+      },
+      {
+        "title": "Puerto Vallarta Condo rentals",
+        "subtitle": "",
+        "href": "/puerto-vallarta-mexico/stays/condos"
+      },
+      {
+        "title": "Miami Beach Condo rentals",
+        "subtitle": "",
+        "href": "/miami-beach-fl/stays/condos"
+      },
+      {
+        "title": "Indianapolis Apartment rentals",
+        "subtitle": "",
+        "href": "/indianapolis-in/stays/apartments"
+      },
+      {
+        "title": "Porto Vacation rentals",
+        "subtitle": "",
+        "href": "/porto-portugal/stays"
+      },
+      {
+        "title": "Clearwater Monthly Rentals",
+        "subtitle": "",
+        "href": "/clearwater-fl/stays/monthly"
+      },
+      {
+        "title": "St. Augustine Apartment rentals",
+        "subtitle": "",
+        "href": "/st-augustine-fl/stays/apartments"
+      },
+      {
+        "title": "Miami House rentals",
+        "subtitle": "",
+        "href": "/miami-fl/stays/houses"
+      },
+      {
+        "title": "Hollywood House rentals",
+        "subtitle": "",
+        "href": "/hollywood-fl/stays/houses"
+      },
+      {
+        "title": "Oklahoma City Villa rentals",
+        "subtitle": "",
+        "href": "/oklahoma-city-ok/stays/villas"
+      },
+      {
+        "title": "Big Bear Lake Villa rentals",
+        "subtitle": "",
+        "href": "/big-bear-lake-ca/stays/villas"
+      },
+      {
+        "title": "Cancún Villa rentals",
+        "subtitle": "",
+        "href": "/cancun-mexico/stays/villas"
+      },
+      {
+        "title": "Los Angeles Cottage rentals",
+        "subtitle": "",
+        "href": "/los-angeles-ca/stays/cottages"
+      },
+      {
+        "title": "Chattanooga House rentals",
+        "subtitle": "",
+        "href": "/chattanooga-tn/stays/houses"
+      },
+      {
+        "title": "Kissimmee Vacation rentals",
+        "subtitle": "",
+        "href": "/kissimmee-fl/stays"
+      },
+      {
+        "title": "Fort Lauderdale Apartment rentals",
+        "subtitle": "",
+        "href": "/fort-lauderdale-fl/stays/apartments"
+      },
+      {
+        "title": "Boston Apartment rentals",
+        "subtitle": "",
+        "href": "/boston-ma/stays/apartments"
+      },
+      {
+        "title": "Sydney Cabin rentals",
+        "subtitle": "",
+        "href": "/sydney-australia/stays/cabins"
+      },
+      {
+        "title": "Las Vegas Vacation rentals",
+        "subtitle": "",
+        "href": "/las-vegas-nv/stays"
+      },
+      {
+        "title": "Cartagena Condo rentals",
+        "subtitle": "",
+        "href": "/cartagena-colombia/stays/condos"
+      },
+      {
+        "title": "New Orleans Villa rentals",
+        "subtitle": "",
+        "href": "/new-orleans-la/stays/villas"
+      },
+      {
+        "title": "Bangkok House rentals",
+        "subtitle": "",
+        "href": "/bangkok-thailand/stays/houses"
+      },
+      {
+        "title": "Louisville Apartment rentals",
+        "subtitle": "",
+        "href": "/louisville-ky/stays/apartments"
+      },
+      {
+        "title": "St. Louis House rentals",
+        "subtitle": "",
+        "href": "/st-louis-mo/stays/houses"
+      },
+      {
+        "title": "Myrtle Beach Cottage rentals",
+        "subtitle": "",
+        "href": "/myrtle-beach-sc/stays/cottages"
+      },
+      {
+        "title": "Houston Vacation rentals",
+        "subtitle": "",
+        "href": "/houston-tx/stays"
+      },
+      {
+        "title": "Nashville Cabin rentals",
+        "subtitle": "",
+        "href": "/nashville-tn/stays/cabins"
+      },
+      {
+        "title": "Venice Monthly Rentals",
+        "subtitle": "",
+        "href": "/venice-italy/stays/monthly"
+      },
+      {
+        "title": "South Lake Tahoe Villa rentals",
+        "subtitle": "",
+        "href": "/south-lake-tahoe-ca/stays/villas"
+      },
+      {
+        "title": "Orlando Villa rentals",
+        "subtitle": "",
+        "href": "/orlando-fl/stays/villas"
+      },
+      {
+        "title": "Pocono Mountains Cabin rentals",
+        "subtitle": "",
+        "href": "/pocono-mountains-pa/stays/cabins"
+      },
+      {
+        "title": "Anaheim House rentals",
+        "subtitle": "",
+        "href": "/anaheim-ca/stays/houses"
+      },
+      {
+        "title": "Columbus Vacation rentals",
+        "subtitle": "",
+        "href": "/columbus-oh/stays"
+      },
+      {
+        "title": "Fort Worth Condo rentals",
+        "subtitle": "",
+        "href": "/fort-worth-tx/stays/condos"
+      },
+      {
+        "title": "Breckenridge Cabin rentals",
+        "subtitle": "",
+        "href": "/breckenridge-co/stays/cabins"
+      },
+      {
+        "title": "Rome House rentals",
+        "subtitle": "",
+        "href": "/rome-italy/stays/houses"
+      },
+      {
+        "title": "Mexico City Vacation rentals",
+        "subtitle": "",
+        "href": "/mexico-city/stays"
+      },
+      {
+        "title": "Sevierville Monthly Rentals",
+        "subtitle": "",
+        "href": "/sevierville-tn/stays/monthly"
+      },
+      {
+        "title": "San Juan Monthly Rentals",
+        "subtitle": "",
+        "href": "/san-juan-puerto-rico/stays/monthly"
+      },
+      {
+        "title": "New York City House rentals",
+        "subtitle": "",
+        "href": "/new-york-ny/stays/houses"
+      },
+      {
+        "title": "Salt Lake City Cottage rentals",
+        "subtitle": "",
+        "href": "/salt-lake-city-ut/stays/cottages"
+      },
+      {
+        "title": "Sedona House rentals",
+        "subtitle": "",
+        "href": "/sedona-az/stays/houses"
+      },
+      {
+        "title": "Santa Fe Cabin rentals",
+        "subtitle": "",
+        "href": "/santa-fe-nm/stays/cabins"
+      }
+    ]
+  },
+  "headerDetails": {
+    "grads": [
+      {
+        "tag": "DIV",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1425,
+          "h": 200
+        },
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImage": "linear-gradient(in srgb, rgb(255, 255, 255) 39.9%, color(srgb 0.972471 0.972471 0.972471) 100%)",
+        "borderBottom": "0px none rgb(34, 34, 34)",
+        "position": "absolute"
+      }
+    ],
+    "pill": {
+      "rect": {
+        "x": 288,
+        "y": 102,
+        "w": 278,
+        "h": 66
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px none rgb(34, 34, 34)",
+      "borderRadius": "0px",
+      "boxShadow": "none"
+    },
+    "activeBar": {
+      "rect": {
+        "x": 399.234375,
+        "y": 30,
+        "width": 65.984375,
+        "height": 36,
+        "top": 30,
+        "right": 465.21875,
+        "bottom": 66,
+        "left": 399.234375
+      },
+      "afterBg": "rgba(0, 0, 0, 0)",
+      "afterH": "auto",
+      "borderBottom": "0px none rgb(34, 34, 34)"
+    }
+  },
+  "suggestedDestinations": [],
+  "navTabUrls": []
+}
