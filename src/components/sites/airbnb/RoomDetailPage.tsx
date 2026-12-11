@@ -252,15 +252,14 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                   <GlobeIcon className="w-4 h-4" />
                   <span>Languages &amp; currency</span>
                 </button>
-                <a
-                  href="https://www.airbnb.com/help"
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  href="/info/help-center"
+                  onClick={() => setMenuOpen(false)}
                   className="w-full flex items-center gap-3 px-5 py-2.5 text-[14px] hover:bg-[#F7F7F7]"
                 >
                   <HelpCircleIcon className="w-4 h-4" />
                   <span>Help Center</span>
-                </a>
+                </Link>
                 <div className="my-2 border-t border-[#EBEBEB]" />
                 <button
                   type="button"

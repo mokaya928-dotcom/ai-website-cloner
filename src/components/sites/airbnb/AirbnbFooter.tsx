@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   ChevronDownIcon,
   FacebookIcon,
@@ -77,11 +78,9 @@ export function AirbnbFooter({ currency, onOpenCurrency }: AirbnbFooterProps) {
           className="grid grid-cols-2 min-[744px]:grid-cols-3 min-[1128px]:grid-cols-6 gap-x-6 gap-y-6 pt-8"
         >
           {visibleItems.map((item, idx) => (
-            <a
+            <Link
               key={`${item.title}-${idx}`}
               href={item.href}
-              target="_blank"
-              rel="noreferrer"
               className="group flex flex-col min-w-0"
             >
               <span className="text-[14px] font-medium leading-[18px] text-[#222222] truncate group-hover:underline">
@@ -92,7 +91,7 @@ export function AirbnbFooter({ currency, onOpenCurrency }: AirbnbFooterProps) {
                   {item.subtitle}
                 </span>
               )}
-            </a>
+            </Link>
           ))}
 
           {canShowMore && (
@@ -126,14 +125,12 @@ export function AirbnbFooter({ currency, onOpenCurrency }: AirbnbFooterProps) {
               <ul className="space-y-3">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <Link
                       href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
                       className="text-[14px] font-normal leading-[18px] text-[#222222] hover:underline"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -149,33 +146,27 @@ export function AirbnbFooter({ currency, onOpenCurrency }: AirbnbFooterProps) {
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] leading-[18px] text-[#222222]">
             <span>© 2026 Airbnb, Inc.</span>
             <span aria-hidden="true">·</span>
-            <a
-              href="https://www.airbnb.com/help/article/2855"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/info/privacy"
               className="hover:underline"
             >
               Privacy
-            </a>
+            </Link>
             <span aria-hidden="true">·</span>
-            <a
-              href="https://www.airbnb.com/terms"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/info/terms"
               className="hover:underline"
             >
               Terms
-            </a>
+            </Link>
             <span aria-hidden="true">·</span>
-            <a
-              href="https://www.airbnb.com/help/sale-share-opt-out"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/info/privacy-choices"
               className="inline-flex items-center gap-2 hover:underline"
             >
               <span>Your Privacy Choices</span>
               <PrivacyChoicesIcon />
-            </a>
+            </Link>
           </div>
 
           {/* Right Utility & Social */}

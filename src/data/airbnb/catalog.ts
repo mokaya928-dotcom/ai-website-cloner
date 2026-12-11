@@ -97,152 +97,152 @@ export const INSPIRATION_TABS: InspirationTab[] = [
       {
         "title": "Kauai",
         "subtitle": "Cottage rentals",
-        "href": "https://www.airbnb.com/kauai-hi/stays/cottages"
+        "href": "/destinations/kauai-cottage"
       },
       {
         "title": "Whistler",
         "subtitle": "Monthly Rentals",
-        "href": "https://www.airbnb.com/whistler-canada/stays/monthly"
+        "href": "/destinations/whistler-monthly"
       },
       {
         "title": "Charlotte",
         "subtitle": "Villa rentals",
-        "href": "https://www.airbnb.com/charlotte-nc/stays/villas"
+        "href": "/destinations/charlotte-villa"
       },
       {
         "title": "Dallas",
         "subtitle": "Villa rentals",
-        "href": "https://www.airbnb.com/dallas-tx/stays/villas"
+        "href": "/destinations/dallas-villa"
       },
       {
         "title": "Galveston",
         "subtitle": "Monthly Rentals",
-        "href": "https://www.airbnb.com/galveston-tx/stays/monthly"
+        "href": "/destinations/galveston-monthly"
       },
       {
         "title": "Daytona Beach",
         "subtitle": "Apartment rentals",
-        "href": "https://www.airbnb.com/daytona-beach-fl/stays/apartments"
+        "href": "/destinations/daytona-beach-apartment"
       },
       {
         "title": "Sacramento",
         "subtitle": "Monthly Rentals",
-        "href": "https://www.airbnb.com/sacramento-ca/stays/monthly"
+        "href": "/destinations/sacramento-monthly"
       },
       {
         "title": "Jersey City",
         "subtitle": "Condo rentals",
-        "href": "https://www.airbnb.com/jersey-city-nj/stays/condos"
+        "href": "/destinations/jersey-city-condo"
       },
       {
         "title": "Oahu",
         "subtitle": "Apartment rentals",
-        "href": "https://www.airbnb.com/oahu-hi/stays/apartments"
+        "href": "/destinations/oahu-apartment"
       },
       {
         "title": "Washington",
         "subtitle": "House rentals",
-        "href": "https://www.airbnb.com/washington-dc/stays/houses"
+        "href": "/destinations/washington-house"
       },
       {
         "title": "Athens",
         "subtitle": "Condo rentals",
-        "href": "https://www.airbnb.com/athens-greece/stays/condos"
+        "href": "/destinations/athens-condo"
       },
       {
         "title": "Honolulu",
         "subtitle": "House rentals",
-        "href": "https://www.airbnb.com/honolulu-hi/stays/houses"
+        "href": "/destinations/honolulu-house"
       },
       {
         "title": "Dubai",
         "subtitle": "Villa rentals",
-        "href": "https://www.airbnb.com/dubai-united-arab-emirates/stays/villas"
+        "href": "/destinations/dubai-villa"
       },
       {
         "title": "San Jose",
         "subtitle": "Condo rentals",
-        "href": "https://www.airbnb.com/san-jose-ca/stays/condos"
+        "href": "/destinations/san-jose-condo"
       },
       {
         "title": "Savannah",
         "subtitle": "House rentals",
-        "href": "https://www.airbnb.com/savannah-ga/stays/houses"
+        "href": "/destinations/savannah-house"
       },
       {
         "title": "Manhattan",
         "subtitle": "Apartment rentals",
-        "href": "https://www.airbnb.com/manhattan-new-york-ny/stays/apartments"
+        "href": "/destinations/manhattan-apartment"
       },
       {
         "title": "Kansas City",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/kansas-city-mo/stays"
+        "href": "/destinations/kansas-city-vacation"
       },
       {
         "title": "San Diego",
         "subtitle": "House rentals",
-        "href": "https://www.airbnb.com/san-diego-ca/stays/houses"
+        "href": "/destinations/san-diego-house"
       },
       {
         "title": "Richmond",
         "subtitle": "Apartment rentals",
-        "href": "https://www.airbnb.com/richmond-va/stays/apartments"
+        "href": "/destinations/richmond-apartment"
       },
       {
         "title": "Memphis",
         "subtitle": "House rentals",
-        "href": "https://www.airbnb.com/memphis-tn/stays/houses"
+        "href": "/destinations/memphis-house"
       },
       {
         "title": "Wilmington",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/wilmington-nc/stays"
+        "href": "/destinations/wilmington-vacation"
       },
       {
         "title": "Key West",
         "subtitle": "Condo rentals",
-        "href": "https://www.airbnb.com/key-west-fl/stays/condos"
+        "href": "/destinations/key-west-condo"
       },
       {
         "title": "Kyoto",
         "subtitle": "Condo rentals",
-        "href": "https://www.airbnb.com/kyoto-japan/stays/condos"
+        "href": "/destinations/kyoto-condo"
       },
       {
         "title": "Charleston",
         "subtitle": "House rentals",
-        "href": "https://www.airbnb.com/charleston-sc/stays/houses"
+        "href": "/destinations/charleston-house"
       },
       {
         "title": "Destin",
         "subtitle": "Cottage rentals",
-        "href": "https://www.airbnb.com/destin-fl/stays/cottages"
+        "href": "/destinations/destin-cottage"
       },
       {
         "title": "Pittsburgh",
         "subtitle": "Monthly Rentals",
-        "href": "https://www.airbnb.com/pittsburgh-pa/stays/monthly"
+        "href": "/destinations/pittsburgh-monthly"
       },
       {
         "title": "St. Petersburg",
         "subtitle": "House rentals",
-        "href": "https://www.airbnb.com/st-petersburg-fl/stays/houses"
+        "href": "/destinations/st-petersburg-house"
       },
       {
         "title": "Tokyo",
         "subtitle": "Apartment rentals",
-        "href": "https://www.airbnb.com/tokyo-japan/stays/apartments"
+        "href": "/destinations/tokyo-apartment"
       },
       {
         "title": "Cleveland",
         "subtitle": "Condo rentals",
-        "href": "https://www.airbnb.com/cleveland-oh/stays/condos"
+        "href": "/destinations/cleveland-condo"
       },
       {
         "title": "Cincinnati",
         "subtitle": "Apartment rentals",
-        "href": "https://www.airbnb.com/cincinnati-oh/stays/apartments"
+        "href": "/destinations/cincinnati-apartment"
       }
     ]
   },
@@ -253,102 +253,102 @@ export const INSPIRATION_TABS: InspirationTab[] = [
       {
         "title": "Phoenix",
         "subtitle": "Villa rentals",
-        "href": "https://www.airbnb.com/phoenix-az/stays/villas"
+        "href": "/destinations/phoenix-villa"
       },
       {
         "title": "Hot Springs",
         "subtitle": "Lakehouse rentals",
-        "href": "https://www.airbnb.com/hot-springs-ar/stays/lake-houses"
+        "href": "/destinations/hot-springs-lakehouse"
       },
       {
         "title": "Los Angeles",
         "subtitle": "Beachfront rentals",
-        "href": "https://www.airbnb.com/los-angeles-ca/stays/beachfront"
+        "href": "/destinations/los-angeles-beachfront"
       },
       {
         "title": "San Diego",
         "subtitle": "Monthly Rentals",
-        "href": "https://www.airbnb.com/san-diego-ca/stays/monthly"
+        "href": "/destinations/san-diego-monthly"
       },
       {
         "title": "San Francisco",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/san-francisco-ca/stays"
+        "href": "/destinations/san-francisco-vacation"
       },
       {
         "title": "Barcelona",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/barcelona-spain/stays"
+        "href": "/destinations/barcelona-vacation"
       },
       {
         "title": "Prague",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/prague-czech-republic/stays"
+        "href": "/destinations/prague-vacation"
       },
       {
         "title": "Washington",
         "subtitle": "Pet-friendly rentals",
-        "href": "https://www.airbnb.com/washington-dc/stays/pet-friendly"
+        "href": "/destinations/washington-pet-friendly"
       },
       {
         "title": "Keswick",
         "subtitle": "Cottage rentals",
-        "href": "https://www.airbnb.com/keswick-united-kingdom/stays/cottages"
+        "href": "/destinations/keswick-cottage"
       },
       {
         "title": "London",
         "subtitle": "Villa rentals",
-        "href": "https://www.airbnb.com/london-united-kingdom/stays/villas"
+        "href": "/destinations/london-villa"
       },
       {
         "title": "Scarborough",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/scarborough-united-kingdom/stays"
+        "href": "/destinations/scarborough-vacation"
       },
       {
         "title": "Sherwood Forest",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/sherwood-forest-united-kingdom/stays/cabins"
+        "href": "/destinations/sherwood-forest-cabin"
       },
       {
         "title": "York",
         "subtitle": "House rentals",
-        "href": "https://www.airbnb.com/york-united-kingdom/stays/houses"
+        "href": "/destinations/york-house"
       },
       {
         "title": "Paris",
         "subtitle": "Apartment rentals",
-        "href": "https://www.airbnb.com/paris-france/stays/apartments"
+        "href": "/destinations/paris-apartment"
       },
       {
         "title": "Rhodes",
         "subtitle": "Cottage rentals",
-        "href": "https://www.airbnb.com/rhodes-greece/stays/cottages"
+        "href": "/destinations/rhodes-cottage"
       },
       {
         "title": "Nashville",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/nashville-tn/stays"
+        "href": "/destinations/nashville-vacation"
       },
       {
         "title": "Dublin",
         "subtitle": "House rentals",
-        "href": "https://www.airbnb.com/dublin-ireland/stays/houses"
+        "href": "/destinations/dublin-house"
       },
       {
         "title": "Florence",
         "subtitle": "Apartment rentals",
-        "href": "https://www.airbnb.com/florence-italy/stays/apartments"
+        "href": "/destinations/florence-apartment"
       },
       {
         "title": "Venice",
         "subtitle": "Apartment rentals",
-        "href": "https://www.airbnb.com/venice-italy/stays/apartments"
+        "href": "/destinations/venice-apartment"
       },
       {
         "title": "Lisbon",
         "subtitle": "Condo rentals",
-        "href": "https://www.airbnb.com/lisbon-portugal/stays/condos"
+        "href": "/destinations/lisbon-condo"
       }
     ]
   },
@@ -359,92 +359,92 @@ export const INSPIRATION_TABS: InspirationTab[] = [
       {
         "title": "Dauphin Island",
         "subtitle": "Beach house rentals",
-        "href": "https://www.airbnb.com/dauphin-island-al/stays/beach-houses"
+        "href": "/destinations/dauphin-island-beach"
       },
       {
         "title": "Fort Morgan",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/fort-morgan-al/stays"
+        "href": "/destinations/fort-morgan-vacation"
       },
       {
         "title": "Gulf Shores",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/gulf-shores-al/stays"
+        "href": "/destinations/gulf-shores-vacation"
       },
       {
         "title": "Bruny Island",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/bruny-island-australia/stays"
+        "href": "/destinations/bruny-island-vacation"
       },
       {
         "title": "Crescent Head",
         "subtitle": "Beach house rentals",
-        "href": "https://www.airbnb.com/crescent-head-australia/stays/beach-houses"
+        "href": "/destinations/crescent-head-beach"
       },
       {
         "title": "Gerringong",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/gerringong-australia/stays"
+        "href": "/destinations/gerringong-vacation"
       },
       {
         "title": "Hamilton Island",
         "subtitle": "House rentals",
-        "href": "https://www.airbnb.com/hamilton-island-australia/stays/houses"
+        "href": "/destinations/hamilton-island-house"
       },
       {
         "title": "Lancelin",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/lancelin-australia/stays"
+        "href": "/destinations/lancelin-vacation"
       },
       {
         "title": "Melbourne Beach",
         "subtitle": "Beachfront rentals",
-        "href": "https://www.airbnb.com/melbourne-beach-fl/stays/beachfront"
+        "href": "/destinations/melbourne-beach-beachfront"
       },
       {
         "title": "Moonta Bay",
         "subtitle": "Beachfront rentals",
-        "href": "https://www.airbnb.com/moonta-bay-australia/stays/beachfront"
+        "href": "/destinations/moonta-bay-beachfront"
       },
       {
         "title": "Ocean Grove",
         "subtitle": "Pet-friendly rentals",
-        "href": "https://www.airbnb.com/ocean-grove-australia/stays/pet-friendly"
+        "href": "/destinations/ocean-grove-pet-friendly"
       },
       {
         "title": "Majorca",
         "subtitle": "Bungalow rentals",
-        "href": "https://www.airbnb.com/majorca-spain/stays/bungalows"
+        "href": "/destinations/majorca-bungalow"
       },
       {
         "title": "Big Sur",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/big-sur-ca/stays/cabins"
+        "href": "/destinations/big-sur-cabin"
       },
       {
         "title": "Bodega Bay",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/bodega-bay-ca/stays"
+        "href": "/destinations/bodega-bay-vacation"
       },
       {
         "title": "Cambria",
         "subtitle": "Beachfront rentals",
-        "href": "https://www.airbnb.com/cambria-ca/stays/beachfront"
+        "href": "/destinations/cambria-beachfront"
       },
       {
         "title": "Cayucos",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/cayucos-ca/stays"
+        "href": "/destinations/cayucos-vacation"
       },
       {
         "title": "Huntington Beach",
         "subtitle": "Condo rentals",
-        "href": "https://www.airbnb.com/huntington-beach-ca/stays/condos"
+        "href": "/destinations/huntington-beach-condo"
       },
       {
         "title": "La Jolla Shores",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/la-jolla-ca/stays"
+        "href": "/destinations/la-jolla-shores-vacation"
       }
     ]
   },
@@ -455,92 +455,92 @@ export const INSPIRATION_TABS: InspirationTab[] = [
       {
         "title": "Mentone",
         "subtitle": "Cottage rentals",
-        "href": "https://www.airbnb.com/mentone-al/stays/cottages"
+        "href": "/destinations/mentone-cottage"
       },
       {
         "title": "Sedona",
         "subtitle": "Villa rentals",
-        "href": "https://www.airbnb.com/sedona-az/stays/villas"
+        "href": "/destinations/sedona-villa"
       },
       {
         "title": "Helen",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/helen-ga/stays/cabins"
+        "href": "/destinations/helen-cabin"
       },
       {
         "title": "Pine Mountain",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/pine-mountain-ga/stays"
+        "href": "/destinations/pine-mountain-vacation"
       },
       {
         "title": "Stone Mountain",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/stone-mountain-ga/stays/cabins"
+        "href": "/destinations/stone-mountain-cabin"
       },
       {
         "title": "Island Park",
         "subtitle": "House rentals",
-        "href": "https://www.airbnb.com/island-park-id/stays/houses"
+        "href": "/destinations/island-park-house"
       },
       {
         "title": "Blue Mountains",
         "subtitle": "Chalet rentals",
-        "href": "https://www.airbnb.com/blue-mountains-australia/stays/chalets"
+        "href": "/destinations/blue-mountains-chalet"
       },
       {
         "title": "Asheville",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/asheville-nc/stays/cabins"
+        "href": "/destinations/asheville-cabin"
       },
       {
         "title": "Blowing Rock",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/blowing-rock-nc/stays/cabins"
+        "href": "/destinations/blowing-rock-cabin"
       },
       {
         "title": "Boone",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/boone-nc/stays"
+        "href": "/destinations/boone-vacation"
       },
       {
         "title": "Hochatown",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/hochatown-ok/stays"
+        "href": "/destinations/hochatown-vacation"
       },
       {
         "title": "Pigeon Forge",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/pigeon-forge-tn/stays"
+        "href": "/destinations/pigeon-forge-vacation"
       },
       {
         "title": "Townsend",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/townsend-tn/stays"
+        "href": "/destinations/townsend-vacation"
       },
       {
         "title": "Wears Valley",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/wears-valley-tn/stays"
+        "href": "/destinations/wears-valley-vacation"
       },
       {
         "title": "Cabins",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/stays/cabins"
+        "href": "/destinations/cabins-vacation"
       },
       {
         "title": "Aspen",
         "subtitle": "Chalet rentals",
-        "href": "https://www.airbnb.com/aspen-co/stays/chalets"
+        "href": "/destinations/aspen-chalet"
       },
       {
         "title": "Breckenridge",
         "subtitle": "Ski-in/ski-out",
-        "href": "https://www.airbnb.com/breckenridge-co/stays"
+        "href": "/destinations/breckenridge-ski-in-ski-out"
       },
       {
         "title": "Lake Tahoe",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/lake-tahoe-ca/stays/cabins"
+        "href": "/destinations/lake-tahoe-cabin"
       }
     ]
   },
@@ -551,92 +551,92 @@ export const INSPIRATION_TABS: InspirationTab[] = [
       {
         "title": "Lake Martin",
         "subtitle": "Pet-friendly rentals",
-        "href": "https://www.airbnb.com/lake-martin-al/stays/pet-friendly"
+        "href": "/destinations/lake-martin-pet-friendly"
       },
       {
         "title": "Banff",
         "subtitle": "Chalet rentals",
-        "href": "https://www.airbnb.com/banff-canada/stays/chalets"
+        "href": "/destinations/banff-chalet"
       },
       {
         "title": "Nerja",
         "subtitle": "House rentals",
-        "href": "https://www.airbnb.com/nerja-spain/stays/houses"
+        "href": "/destinations/nerja-house"
       },
       {
         "title": "Greer",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/greer-az/stays/cabins"
+        "href": "/destinations/greer-cabin"
       },
       {
         "title": "Lake Havasu City",
         "subtitle": "Condo rentals",
-        "href": "https://www.airbnb.com/lake-havasu-city-az/stays/condos"
+        "href": "/destinations/lake-havasu-city-condo"
       },
       {
         "title": "Lake Powell",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/lake-powell-ut/stays"
+        "href": "/destinations/lake-powell-vacation"
       },
       {
         "title": "North Rim",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/north-rim-az/stays"
+        "href": "/destinations/north-rim-vacation"
       },
       {
         "title": "Payson",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/payson-az/stays"
+        "href": "/destinations/payson-vacation"
       },
       {
         "title": "Pinetop-Lakeside",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/pinetop-lakeside-az/stays/cabins"
+        "href": "/destinations/pinetop-lakeside-cabin"
       },
       {
         "title": "Red Rock",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/red-rock-az/stays/cabins"
+        "href": "/destinations/red-rock-cabin"
       },
       {
         "title": "Dinner Plain",
         "subtitle": "Pet-friendly rentals",
-        "href": "https://www.airbnb.com/dinner-plain-australia/stays/pet-friendly"
+        "href": "/destinations/dinner-plain-pet-friendly"
       },
       {
         "title": "Streaky Bay",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/streaky-bay-australia/stays"
+        "href": "/destinations/streaky-bay-vacation"
       },
       {
         "title": "Emerald Lake",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/emerald-lake-canada/stays/cabins"
+        "href": "/destinations/emerald-lake-cabin"
       },
       {
         "title": "Vancouver Island",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/vancouver-island-canada/stays/cabins"
+        "href": "/destinations/vancouver-island-cabin"
       },
       {
         "title": "Victoria",
         "subtitle": "Beachfront rentals",
-        "href": "https://www.airbnb.com/victoria-canada/stays/beachfront"
+        "href": "/destinations/victoria-beachfront"
       },
       {
         "title": "Idyllwild-Pine Cove",
         "subtitle": "Cabin rentals",
-        "href": "https://www.airbnb.com/idyllwild-pine-cove-ca/stays/cabins"
+        "href": "/destinations/idyllwild-pine-cove-cabin"
       },
       {
         "title": "Mammoth Lakes",
         "subtitle": "Vacation rentals",
-        "href": "https://www.airbnb.com/mammoth-lakes-ca/stays"
+        "href": "/destinations/mammoth-lakes-vacation"
       },
       {
         "title": "Palm Desert",
         "subtitle": "Villa rentals",
-        "href": "https://www.airbnb.com/palm-desert-ca/stays/villas"
+        "href": "/destinations/palm-desert-villa"
       }
     ]
   },
@@ -647,92 +647,92 @@ export const INSPIRATION_TABS: InspirationTab[] = [
       {
         "title": "London",
         "subtitle": "England",
-        "href": "https://www.airbnb.com/s/London--United-Kingdom/experiences"
+        "href": "/destinations/london-england"
       },
       {
         "title": "Paris",
         "subtitle": "Île-de-France",
-        "href": "https://www.airbnb.com/s/Paris--France/experiences"
+        "href": "/destinations/paris-le-de-france"
       },
       {
         "title": "New York",
         "subtitle": "New York",
-        "href": "https://www.airbnb.com/s/New-York--NY/experiences"
+        "href": "/destinations/new-york-new"
       },
       {
         "title": "Barcelona",
         "subtitle": "Catalonia",
-        "href": "https://www.airbnb.com/s/Barcelona--Spain/experiences"
+        "href": "/destinations/barcelona-catalonia"
       },
       {
         "title": "Istanbul",
         "subtitle": "Istanbul",
-        "href": "https://www.airbnb.com/s/Istanbul--Turkey/experiences"
+        "href": "/destinations/istanbul-istanbul"
       },
       {
         "title": "Bali",
         "subtitle": "Indonesia",
-        "href": "https://www.airbnb.com/s/Bali--Indonesia/experiences"
+        "href": "/destinations/bali-indonesia"
       },
       {
         "title": "Amsterdam",
         "subtitle": "North Holland",
-        "href": "https://www.airbnb.com/s/Amsterdam--Netherlands/experiences"
+        "href": "/destinations/amsterdam-north"
       },
       {
         "title": "Miami",
         "subtitle": "Florida",
-        "href": "https://www.airbnb.com/s/Miami--FL/experiences"
+        "href": "/destinations/miami-florida"
       },
       {
         "title": "Madrid",
         "subtitle": "Community of Madrid",
-        "href": "https://www.airbnb.com/s/Madrid--Spain/experiences"
+        "href": "/destinations/madrid-community"
       },
       {
         "title": "Los Angeles",
         "subtitle": "California",
-        "href": "https://www.airbnb.com/s/Los-Angeles--CA/experiences"
+        "href": "/destinations/los-angeles-california"
       },
       {
         "title": "Rome",
         "subtitle": "Lazio",
-        "href": "https://www.airbnb.com/s/Rome--Italy/experiences"
+        "href": "/destinations/rome-lazio"
       },
       {
         "title": "Lisbon",
         "subtitle": "Lisbon",
-        "href": "https://www.airbnb.com/s/Lisbon--Portugal/experiences"
+        "href": "/destinations/lisbon-lisbon"
       },
       {
         "title": "Tokyo",
         "subtitle": "Tokyo",
-        "href": "https://www.airbnb.com/s/Tokyo--Japan/experiences"
+        "href": "/destinations/tokyo-tokyo"
       },
       {
         "title": "Vienna",
         "subtitle": "Vienna",
-        "href": "https://www.airbnb.com/s/Vienna--Austria/experiences"
+        "href": "/destinations/vienna-vienna"
       },
       {
         "title": "Athens",
         "subtitle": "Greece",
-        "href": "https://www.airbnb.com/s/Athens--Greece/experiences"
+        "href": "/destinations/athens-greece"
       },
       {
         "title": "Prague",
         "subtitle": "Czechia",
-        "href": "https://www.airbnb.com/s/Prague--Czechia/experiences"
+        "href": "/destinations/prague-czechia"
       },
       {
         "title": "Orlando",
         "subtitle": "Florida",
-        "href": "https://www.airbnb.com/s/Orlando--FL/experiences"
+        "href": "/destinations/orlando-florida"
       },
       {
         "title": "Cancún",
         "subtitle": "Quintana Roo",
-        "href": "https://www.airbnb.com/s/Cancun--Mexico/experiences"
+        "href": "/destinations/canc-n-quintana"
       }
     ]
   },
@@ -743,37 +743,37 @@ export const INSPIRATION_TABS: InspirationTab[] = [
       {
         "title": "Family travel hub",
         "subtitle": "Tips and inspiration",
-        "href": "https://www.airbnb.com/e/family-travel"
+        "href": "/destinations/family-travel-hub-tips"
       },
       {
         "title": "Family budget travel",
         "subtitle": "Get there for less",
-        "href": "https://www.airbnb.com/e/family-budget-travel"
+        "href": "/destinations/family-budget-travel-get"
       },
       {
         "title": "Vacation ideas for any budget",
         "subtitle": "Make it special without making it spendy",
-        "href": "https://www.airbnb.com/e/vacation-ideas"
+        "href": "/destinations/vacation-ideas-for-any-budget-make"
       },
       {
         "title": "Travel Europe on a budget",
         "subtitle": "How to take the kids to Europe for less",
-        "href": "https://www.airbnb.com/e/europe-budget"
+        "href": "/destinations/travel-europe-on-a-budget-how"
       },
       {
         "title": "Outdoor adventure",
         "subtitle": "Explore nature with the family",
-        "href": "https://www.airbnb.com/e/outdoor-adventure"
+        "href": "/destinations/outdoor-adventure-explore"
       },
       {
         "title": "Bucket list national parks",
         "subtitle": "Must-see parks for family travel",
-        "href": "https://www.airbnb.com/e/national-parks"
+        "href": "/destinations/bucket-list-national-parks-must-see"
       },
       {
         "title": "Kid-friendly state parks",
         "subtitle": "Check out these family-friendly hikes",
-        "href": "https://www.airbnb.com/e/state-parks"
+        "href": "/destinations/kid-friendly-state-parks-check"
       }
     ]
   },
@@ -784,92 +784,92 @@ export const INSPIRATION_TABS: InspirationTab[] = [
       {
         "title": "Atlanta Metro",
         "subtitle": "Georgia",
-        "href": "https://www.airbnb.com/airbnb-friendly/atlanta"
+        "href": "/destinations/atlanta-metro-georgia"
       },
       {
         "title": "Augusta",
         "subtitle": "Georgia",
-        "href": "https://www.airbnb.com/airbnb-friendly/augusta"
+        "href": "/destinations/augusta-georgia"
       },
       {
         "title": "Austin Metro",
         "subtitle": "Texas",
-        "href": "https://www.airbnb.com/airbnb-friendly/austin"
+        "href": "/destinations/austin-metro-texas"
       },
       {
         "title": "Baton Rouge",
         "subtitle": "Louisiana",
-        "href": "https://www.airbnb.com/airbnb-friendly/baton-rouge"
+        "href": "/destinations/baton-rouge-louisiana"
       },
       {
         "title": "Birmingham",
         "subtitle": "Alabama",
-        "href": "https://www.airbnb.com/airbnb-friendly/birmingham"
+        "href": "/destinations/birmingham-alabama"
       },
       {
         "title": "Boise",
         "subtitle": "Idaho",
-        "href": "https://www.airbnb.com/airbnb-friendly/boise"
+        "href": "/destinations/boise-idaho"
       },
       {
         "title": "Boston Metro",
         "subtitle": "Massachusetts",
-        "href": "https://www.airbnb.com/airbnb-friendly/boston"
+        "href": "/destinations/boston-metro-massachusetts"
       },
       {
         "title": "Boulder",
         "subtitle": "Colorado",
-        "href": "https://www.airbnb.com/airbnb-friendly/boulder"
+        "href": "/destinations/boulder-colorado"
       },
       {
         "title": "Charlotte",
         "subtitle": "North Carolina",
-        "href": "https://www.airbnb.com/airbnb-friendly/charlotte"
+        "href": "/destinations/charlotte-north"
       },
       {
         "title": "Chicago Metro",
         "subtitle": "Illinois",
-        "href": "https://www.airbnb.com/airbnb-friendly/chicago"
+        "href": "/destinations/chicago-metro-illinois"
       },
       {
         "title": "Cincinnati",
         "subtitle": "Ohio",
-        "href": "https://www.airbnb.com/airbnb-friendly/cincinnati"
+        "href": "/destinations/cincinnati-ohio"
       },
       {
         "title": "Columbus",
         "subtitle": "Ohio",
-        "href": "https://www.airbnb.com/airbnb-friendly/columbus"
+        "href": "/destinations/columbus-ohio"
       },
       {
         "title": "Dallas",
         "subtitle": "Texas",
-        "href": "https://www.airbnb.com/airbnb-friendly/dallas"
+        "href": "/destinations/dallas-texas"
       },
       {
         "title": "Denver",
         "subtitle": "Colorado",
-        "href": "https://www.airbnb.com/airbnb-friendly/denver"
+        "href": "/destinations/denver-colorado"
       },
       {
         "title": "Gainesville",
         "subtitle": "Florida",
-        "href": "https://www.airbnb.com/airbnb-friendly/gainesville"
+        "href": "/destinations/gainesville-florida"
       },
       {
         "title": "Houston Metro",
         "subtitle": "Texas",
-        "href": "https://www.airbnb.com/airbnb-friendly/houston"
+        "href": "/destinations/houston-metro-texas"
       },
       {
         "title": "Indianapolis",
         "subtitle": "Indiana",
-        "href": "https://www.airbnb.com/airbnb-friendly/indianapolis"
+        "href": "/destinations/indianapolis-indiana"
       },
       {
         "title": "Jacksonville",
         "subtitle": "Florida",
-        "href": "https://www.airbnb.com/airbnb-friendly/jacksonville"
+        "href": "/destinations/jacksonville-florida"
       }
     ]
   }
@@ -881,35 +881,35 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     "links": [
       {
         "label": "Help Center",
-        "href": "https://www.airbnb.com/help/home?from=footer"
+        "href": "/info/help-center"
       },
       {
         "label": "Get help with a safety issue",
-        "href": "https://www.airbnb.com/help/contact-us?entry=DESKTOP_FOOTER_SAFETY"
+        "href": "/info/get-help-with-a-safety-issue"
       },
       {
         "label": "AirCover",
-        "href": "https://www.airbnb.com/help/article/3218"
+        "href": "/info/aircover"
       },
       {
         "label": "Travel insurance",
-        "href": "https://www.airbnb.com/travelinsurance"
+        "href": "/info/travel-insurance"
       },
       {
         "label": "Anti-discrimination",
-        "href": "https://www.airbnb.com/against-discrimination"
+        "href": "/info/anti-discrimination"
       },
       {
         "label": "Disability support",
-        "href": "https://www.airbnb.com/accessibility"
+        "href": "/info/disability-support"
       },
       {
         "label": "Cancellation options",
-        "href": "https://www.airbnb.com/help/article/2701/extenuating-circumstances-policy-and-the-coronavirus-covid19"
+        "href": "/info/cancellation-options"
       },
       {
         "label": "Report neighborhood concern",
-        "href": "https://www.airbnb.com/neighbors"
+        "href": "/info/report-neighborhood-concern"
       }
     ]
   },
@@ -918,55 +918,55 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     "links": [
       {
         "label": "Airbnb your home",
-        "href": "https://www.airbnb.com/host/homes?from_footer=1"
+        "href": "/info/airbnb-your-home"
       },
       {
         "label": "Airbnb your hotel",
-        "href": "https://www.airbnb.com/e/host-hotels"
+        "href": "/info/airbnb-your-hotel"
       },
       {
         "label": "Airbnb your experience",
-        "href": "https://www.airbnb.com/host/experiences"
+        "href": "/info/airbnb-your-experience"
       },
       {
         "label": "Airbnb your service",
-        "href": "https://www.airbnb.com/host/services"
+        "href": "/info/airbnb-your-service"
       },
       {
         "label": "AirCover for Hosts",
-        "href": "https://www.airbnb.com/aircover-for-hosts"
+        "href": "/info/aircover-for-hosts"
       },
       {
         "label": "Earnings Protection",
-        "href": "https://www.airbnb.com/earnings-protection-insurance"
+        "href": "/info/earnings-protection"
       },
       {
         "label": "Hosting resources",
-        "href": "https://www.airbnb.com/resources"
+        "href": "/info/hosting-resources"
       },
       {
         "label": "Community Center",
-        "href": "https://community.withairbnb.com/t5/Community-Center/ct-p/community-center"
+        "href": "/info/community-center"
       },
       {
         "label": "Hosting responsibly",
-        "href": "https://www.airbnb.com/help/responsible-hosting"
+        "href": "/info/hosting-responsibly"
       },
       {
         "label": "Airbnb-friendly apartments",
-        "href": "https://www.airbnb.com/airbnb-friendly"
+        "href": "/info/airbnb-friendly-apartments"
       },
       {
         "label": "Join a free hosting class",
-        "href": "https://www.airbnb.com/e/intro-to-hosting"
+        "href": "/info/join-a-free-hosting-class"
       },
       {
         "label": "Find a co‑host",
-        "href": "https://www.airbnb.com/host/co-hosts"
+        "href": "/info/find-a-co-host"
       },
       {
         "label": "Refer a host",
-        "href": "https://www.airbnb.com/refer"
+        "href": "/info/refer-a-host"
       }
     ]
   },
@@ -975,35 +975,35 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     "links": [
       {
         "label": "2026 Summer Release",
-        "href": "https://www.airbnb.com/release"
+        "href": "/info/2026-summer-release"
       },
       {
         "label": "Newsroom",
-        "href": "https://www.airbnb.com/press/news"
+        "href": "/info/newsroom"
       },
       {
         "label": "Careers",
-        "href": "https://www.airbnb.com/careers"
+        "href": "/info/careers"
       },
       {
         "label": "Investors",
-        "href": "https://investors.airbnb.com"
+        "href": "/info/investors"
       },
       {
         "label": "Gift cards",
-        "href": "https://www.airbnb.com/giftcards"
+        "href": "/info/gift-cards"
       },
       {
         "label": "Refer a friend to try experiences",
-        "href": "https://www.airbnb.com/invite/experiences"
+        "href": "/info/refer-a-friend-to-try-experiences"
       },
       {
         "label": "Refer a friend to try services",
-        "href": "https://www.airbnb.com/invite/services"
+        "href": "/info/refer-a-friend-to-try-services"
       },
       {
         "label": "Airbnb.org emergency stays",
-        "href": "https://www.airbnb.org?locale=en"
+        "href": "/info/airbnb-org-emergency-stays"
       }
     ]
   }

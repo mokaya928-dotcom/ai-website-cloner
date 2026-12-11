@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   AirbnbBeloMark,
   AirbnbLogo,
@@ -358,16 +359,15 @@ export function AirbnbHeader({
                     <span>Languages &amp; currency</span>
                   </button>
 
-                  <a
-                    href="https://www.airbnb.com/help"
-                    target="_blank"
-                    rel="noreferrer"
+                  <Link
+                    href="/info/help-center"
+                    onClick={() => setMenuOpen(false)}
                     role="menuitem"
                     className="w-full flex items-center gap-3 px-5 py-2.5 text-[14px] hover:bg-[#F7F7F7]"
                   >
                     <HelpCircleIcon className="w-4 h-4 shrink-0" />
                     <span>Help Center</span>
-                  </a>
+                  </Link>
 
                   <div className="my-2 border-t border-[#EBEBEB]" />
 
@@ -395,33 +395,30 @@ export function AirbnbHeader({
 
                   <div className="my-2 border-t border-[#EBEBEB]" />
 
-                  <a
-                    href="https://www.airbnb.com/refer?r=62"
-                    target="_blank"
-                    rel="noreferrer"
+                  <Link
+                    href="/info/refer-a-host"
+                    onClick={() => setMenuOpen(false)}
                     role="menuitem"
                     className="block px-5 py-2.5 text-[14px] hover:bg-[#F7F7F7]"
                   >
                     Refer a Host
-                  </a>
-                  <a
-                    href="https://www.airbnb.com/host/co-hosts"
-                    target="_blank"
-                    rel="noreferrer"
+                  </Link>
+                  <Link
+                    href="/info/find-a-co-host"
+                    onClick={() => setMenuOpen(false)}
                     role="menuitem"
                     className="block px-5 py-2.5 text-[14px] hover:bg-[#F7F7F7]"
                   >
                     Find a co-host
-                  </a>
-                  <a
-                    href="https://www.airbnb.com/giftcards"
-                    target="_blank"
-                    rel="noreferrer"
+                  </Link>
+                  <Link
+                    href="/info/gift-cards"
+                    onClick={() => setMenuOpen(false)}
                     role="menuitem"
                     className="block px-5 py-2.5 text-[14px] hover:bg-[#F7F7F7]"
                   >
                     Gift cards
-                  </a>
+                  </Link>
 
                   <div className="my-2 border-t border-[#EBEBEB]" />
 
@@ -851,14 +848,12 @@ export function AirbnbHeader({
                 </div>
               </div>
             </div>
-            <a
-              href="https://www.airbnb.com/mobile"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/info/mobile-app"
               className="px-3 py-1.5 rounded-full bg-[#0070F3] text-white text-[12px] font-semibold tracking-wide shrink-0"
             >
               USE APP
-            </a>
+            </Link>
           </div>
         )}
 

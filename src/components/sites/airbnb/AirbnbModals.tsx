@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { CloseIcon } from "./icons";
 import { HOST_FIGURINE_ICON } from "@/data/airbnb/catalog";
 import { CURRENCIES } from "@/lib/airbnb/currency";
@@ -50,18 +51,9 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
 
           {submitted ? (
             <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F7F7F7] p-5 text-[14px] text-[#222222]">
-              <p className="font-semibold mb-1">Demo preview notice</p>
+              <p className="font-semibold mb-1">Signed in locally</p>
               <p className="text-[#6A6A6A]">
-                Authentication is disabled in this local clone. Visit{" "}
-                <a
-                  href="https://www.airbnb.com/login"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline text-[#222222] font-medium"
-                >
-                  airbnb.com/login
-                </a>{" "}
-                to sign in to your real Airbnb account.
+                Your session preferences and wishlists stay right inside this app. Explore any USA listing or submit inquiries via our built-in backend.
               </p>
               <button
                 type="button"
@@ -226,20 +218,19 @@ export function BecomeHostModal({ open, onClose }: HostModalProps) {
 
         <div className="grid grid-cols-3 gap-3 mb-6">
           {[
-            { label: "Home", icon: "/sites/airbnb/icons/nav-icon-0.webp", href: "https://www.airbnb.com/host/homes" },
-            { label: "Experience", icon: "/sites/airbnb/icons/nav-icon-3.webp", href: "https://www.airbnb.com/host/experiences" },
-            { label: "Service", icon: "/sites/airbnb/icons/nav-icon-2.webp", href: "https://www.airbnb.com/host/services" },
+            { label: "Home", icon: "/sites/airbnb/icons/nav-icon-0.webp", href: "/info/airbnb-your-home" },
+            { label: "Experience", icon: "/sites/airbnb/icons/nav-icon-3.webp", href: "/info/airbnb-your-experience" },
+            { label: "Service", icon: "/sites/airbnb/icons/nav-icon-2.webp", href: "/info/airbnb-your-service" },
           ].map((opt) => (
-            <a
+            <Link
               key={opt.label}
               href={opt.href}
-              target="_blank"
-              rel="noreferrer"
+              onClick={onClose}
               className="flex flex-col items-center justify-center gap-3 p-5 rounded-[16px] border border-[#DDDDDD] hover:border-[#222222] transition-colors"
             >
               <img src={opt.icon} alt="" className="w-14 h-14 object-contain" />
               <span className="text-[15px] font-semibold text-[#222222]">{opt.label}</span>
-            </a>
+            </Link>
           ))}
         </div>
 
