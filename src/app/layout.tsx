@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AirbnbStoreProvider } from "@/components/sites/airbnb/AirbnbStoreProvider";
-import { CrispChat } from "@/components/sites/airbnb/CrispChat";
+import { TawkChat } from "@/components/sites/airbnb/TawkChat";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function RootLayout({
       <body className="min-h-full bg-white text-[#222222] font-sans selection:bg-[#FF385C]/15 selection:text-[#222222]">
         <AirbnbStoreProvider>
           {children}
-          <CrispChat />
+          <TawkChat />
         </AirbnbStoreProvider>
       </body>
     </html>

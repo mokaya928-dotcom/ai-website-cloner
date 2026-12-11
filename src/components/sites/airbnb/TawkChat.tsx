@@ -6,10 +6,29 @@ import { MessageCircle, Send } from "lucide-react";
 import { CloseIcon } from "./icons";
 import { useAirbnbStore } from "./AirbnbStoreProvider";
 
+interface TawkApi {
+  onLoad?: () => void;
+  maximize?: () => void;
+  toggle?: () => void;
+  setAttributes?: (
+    attributes: Record<string, string>,
+    callback?: (error?: unknown) => void
+  ) => void;
+  addEvent?: (
+    eventName: string,
+    metadata?: Record<string, string>,
+    callback?: (error?: unknown) => void
+  ) => void;
+  visitor?: {
+    name?: string;
+    email?: string;
+  };
+}
+
 declare global {
   interface Window {
-    $crisp?: unknown[];
-    CRISP_WEBSITE_ID?: string;
+    Tawk_API?: TawkApi;
+    Tawk_LoadStart?: Date;
     openAirbnbLiveChat?: (prefillMessage?: string) => void;
   }
 }
@@ -21,7 +40,31 @@ interface ChatMessage {
   time: string;
 }
 
-const CRISP_WEBSITE_ID = process.env.NEXT_PUBLIC_CRISP_WEBSITE_ID?.trim() || "";
+function parseTawkConfig(): { propertyId: string; widgetId: string } | null {
+  const rawProperty = process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID?.trim() || "";
+  const rawWidget = process.env.NEXT_PUBLIC_TAWK_WIDGET_ID?.trim() || "";
+
+  if (!rawProperty) return null;
+
+  // Support pasting the full embed URL, "propertyId/widgetId", or separate env vars
+  const cleaned = rawProperty
+    .replace(/^https?:\/\/embed\.tawk\.to\//i, "")
+    .replace(/^\/+|\/+$/g, "");
+
+  if (cleaned.includes("/")) {
+    const [prop, wid] = cleaned.split("/");
+    if (prop && wid) {
+      return { propertyId: prop, widgetId: wid };
+    }
+  }
+
+  return {
+    propertyId: cleaned,
+    widgetId: rawWidget || "default",
+  };
+}
+
+const TAWK_CONFIG = parseTawkConfig();
 
 const QUICK_PROMPTS = [
   "Is this listing available for my dates?",
@@ -36,11 +79,11 @@ function nowTimeLabel(): string {
   });
 }
 
-export function CrispChat() {
+export function TawkChat() {
   const pathname = usePathname();
   const { user, currency, wishlistedIds, trips } = useAirbnbStore();
 
-  // Fallback interactive Airbnb chat drawer (active until NEXT_PUBLIC_CRISP_WEBSITE_ID is set)
+  // Fallback interactive Airbnb chat drawer (active until NEXT_PUBLIC_TAWK_PROPERTY_ID is set)
   const [open, setOpen] = useState(false);
   const [guestEmail, setGuestEmail] = useState("");
   const [input, setInput] = useState("");
@@ -49,64 +92,106 @@ export function CrispChat() {
     {
       id: "welcome",
       sender: "agent",
-      text: "Hi there! 👋 I'm online now and happy to help you find or book a USA stay. What are you looking for?",
+      text: "Hi there! I'm online now and happy to help you find or book a USA stay. What are you looking for?",
       time: "Just now",
     },
   ]);
 
   const listEndRef = useRef<HTMLDivElement>(null);
   const msgSeqRef = useRef(1);
+  const tawkReadyRef = useRef(false);
+  const latestContextRef = useRef({
+    pathname: pathname || "/",
+    currencyCode: currency.code,
+    wishlistedCount: String(wishlistedIds.size),
+    tripsCount: String(trips.length),
+    userName: user?.name || "",
+    userEmail: user?.contact?.includes("@") ? user.contact : "",
+  });
 
-  // 1. Load official Crisp script whenever NEXT_PUBLIC_CRISP_WEBSITE_ID is configured
   useEffect(() => {
-    if (!CRISP_WEBSITE_ID) return;
+    latestContextRef.current = {
+      pathname: pathname || "/",
+      currencyCode: currency.code,
+      wishlistedCount: String(wishlistedIds.size),
+      tripsCount: String(trips.length),
+      userName: user?.name || "",
+      userEmail: user?.contact?.includes("@") ? user.contact : "",
+    };
+  }, [pathname, currency.code, wishlistedIds.size, trips.length, user]);
 
-    window.$crisp = window.$crisp || [];
-    window.CRISP_WEBSITE_ID = CRISP_WEBSITE_ID;
+  // 1. Load official Tawk.to script whenever NEXT_PUBLIC_TAWK_PROPERTY_ID is configured
+  useEffect(() => {
+    if (!TAWK_CONFIG) return;
 
-    // Position Crisp cleanly and style to match Airbnb
-    window.$crisp.push(["config", "position:reverse", [false]]);
-    window.$crisp.push(["config", "color:theme", ["red"]]);
+    window.Tawk_API = window.Tawk_API || {};
+    window.Tawk_LoadStart = new Date();
 
-    if (!document.getElementById("crisp-chat-script")) {
+    const syncAttributes = () => {
+      const api = window.Tawk_API;
+      if (!api?.setAttributes) return;
+      const ctx = latestContextRef.current;
+      const attrs: Record<string, string> = {
+        current_page: ctx.pathname,
+        currency: ctx.currencyCode,
+        wishlisted_stays: ctx.wishlistedCount,
+        booked_trips: ctx.tripsCount,
+      };
+      if (ctx.userName) attrs.name = ctx.userName;
+      if (ctx.userEmail) attrs.email = ctx.userEmail;
+      api.setAttributes(attrs, () => {});
+    };
+
+    window.Tawk_API.onLoad = () => {
+      tawkReadyRef.current = true;
+      syncAttributes();
+    };
+
+    if (!document.getElementById("tawk-chat-script")) {
       const s = document.createElement("script");
-      s.id = "crisp-chat-script";
-      s.src = "https://client.crisp.chat/l.js";
+      s.id = "tawk-chat-script";
       s.async = true;
+      s.src = `https://embed.tawk.to/${TAWK_CONFIG.propertyId}/${TAWK_CONFIG.widgetId}`;
+      s.charset = "UTF-8";
+      s.setAttribute("crossorigin", "*");
       document.head.appendChild(s);
     }
   }, []);
 
-  // 2. Keep Crisp synced with live visitor context (current listing URL, user profile, currency, trips)
+  // 2. Keep Tawk.to synced with live visitor context as they browse listings
   useEffect(() => {
-    if (!CRISP_WEBSITE_ID || !window.$crisp) return;
-    window.$crisp.push([
-      "set",
-      "session:data",
-      [
-        [
-          ["current_page", pathname || "/"],
-          ["currency", currency.code],
-          ["wishlisted_stays", String(wishlistedIds.size)],
-          ["booked_trips", String(trips.length)],
-        ],
-      ],
-    ]);
-    if (user?.name) {
-      window.$crisp.push(["set", "user:nickname", [user.name]]);
+    if (!TAWK_CONFIG || !tawkReadyRef.current || !window.Tawk_API?.setAttributes) {
+      return;
     }
-    if (user?.contact && user.contact.includes("@")) {
-      window.$crisp.push(["set", "user:email", [user.contact]]);
-    }
+    const attrs: Record<string, string> = {
+      current_page: pathname || "/",
+      currency: currency.code,
+      wishlisted_stays: String(wishlistedIds.size),
+      booked_trips: String(trips.length),
+    };
+    if (user?.name) attrs.name = user.name;
+    if (user?.contact?.includes("@")) attrs.email = user.contact;
+    window.Tawk_API.setAttributes(attrs, () => {});
   }, [pathname, currency.code, wishlistedIds.size, trips.length, user]);
 
-  // 3. Expose global trigger so "Message Host / Live Chat" buttons on /rooms/[id] open chat directly
+  // 3. Expose global trigger so "Message host" / "Chat with us before booking" opens chat directly
   useEffect(() => {
     window.openAirbnbLiveChat = (prefillMessage?: string) => {
-      if (CRISP_WEBSITE_ID && window.$crisp) {
-        window.$crisp.push(["do", "chat:open"]);
-        if (prefillMessage) {
-          window.$crisp.push(["set", "message:text", [prefillMessage]]);
+      if (TAWK_CONFIG && window.Tawk_API) {
+        if (prefillMessage && window.Tawk_API.addEvent) {
+          window.Tawk_API.addEvent(
+            "booking-inquiry",
+            {
+              inquiry: prefillMessage.slice(0, 240),
+              page: latestContextRef.current.pathname,
+            },
+            () => {}
+          );
+        }
+        if (window.Tawk_API.maximize) {
+          window.Tawk_API.maximize();
+        } else if (window.Tawk_API.toggle) {
+          window.Tawk_API.toggle();
         }
       } else {
         setOpen(true);
@@ -126,8 +211,8 @@ export function CrispChat() {
     }
   }, [messages, open]);
 
-  // When Crisp Website ID is active, Crisp renders its own native floating launcher + live inbox
-  if (CRISP_WEBSITE_ID) {
+  // When Tawk.to Property ID is active, Tawk.to renders its own native floating launcher + Online indicator
+  if (TAWK_CONFIG) {
     return null;
   }
 
@@ -171,7 +256,7 @@ export function CrispChat() {
         {
           id: `a-${msgSeqRef.current}`,
           sender: "agent",
-          text: `Thanks! Your message has been logged (${data.referenceId ?? "CHAT"}). Once your Crisp Website ID is connected in Vercel, you'll receive instant email replies right inside this chat.`,
+          text: `Thanks! Your message has been logged (${data.referenceId ?? "CHAT"}). Once your Tawk.to Property & Widget ID are set in Vercel, live replies go straight to this chat and your email/mobile app.`,
           time: nowTimeLabel(),
         },
       ]);
@@ -193,7 +278,7 @@ export function CrispChat() {
 
   return (
     <>
-      {/* Floating Live Chat Launcher with Green "Active now" Dot */}
+      {/* Floating Live Chat Launcher with Green "Active" Dot */}
       {!open && (
         <button
           type="button"
@@ -232,7 +317,7 @@ export function CrispChat() {
                 </div>
                 <div className="text-[12px] text-white/90 flex items-center gap-1.5 mt-0.5">
                   <span className="w-2 h-2 rounded-full bg-[#4ADE80]" />
-                  <span>Active now · Replies via email</span>
+                  <span>Active now · Live chat</span>
                 </div>
               </div>
             </div>
