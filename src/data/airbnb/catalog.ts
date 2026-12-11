@@ -46,46 +46,46 @@ export const SUGGESTED_DESTINATIONS: SuggestedDestination[] = [
     "query": ""
   },
   {
-    "id": "nairobi",
-    "name": "Nairobi, Kenya",
-    "subtitle": "For sights like Uhuru Park",
+    "id": "los-angeles",
+    "name": "Los Angeles, California",
+    "subtitle": "For iconic beaches & Hollywood",
     "icon": "/sites/airbnb/icons/dest-nairobi.webp",
-    "query": "Nairobi"
+    "query": "Los Angeles"
   },
   {
-    "id": "mombasa",
-    "name": "Mombasa, Kenya",
+    "id": "new-york",
+    "name": "New York, New York",
+    "subtitle": "For sights like Central Park",
+    "icon": "/sites/airbnb/icons/dest-dar.webp",
+    "query": "New York"
+  },
+  {
+    "id": "miami-beach",
+    "name": "Miami Beach, Florida",
     "subtitle": "For its seaside allure",
     "icon": "/sites/airbnb/icons/dest-mombasa.webp",
-    "query": "Malindi"
+    "query": "Miami Beach"
   },
   {
-    "id": "dar-es-salaam",
-    "name": "Dar es Salaam, Tanzania",
-    "subtitle": "For a trip abroad",
-    "icon": "/sites/airbnb/icons/dest-dar.webp",
-    "query": "Dar es Salaam"
-  },
-  {
-    "id": "cape-town",
-    "name": "Cape Town, South Africa",
-    "subtitle": "For nature-lovers",
-    "icon": "/sites/airbnb/icons/dest-capetown.webp",
-    "query": "Johannesburg"
-  },
-  {
-    "id": "palm-beach",
-    "name": "Palm Beach, Kenya",
-    "subtitle": "For its seaside allure",
-    "icon": "/sites/airbnb/icons/dest-palmbeach.webp",
-    "query": "Palm Beach"
-  },
-  {
-    "id": "nakuru",
-    "name": "Nakuru, Kenya",
-    "subtitle": "Known for its lakes",
+    "id": "lake-tahoe",
+    "name": "Lake Tahoe, California",
+    "subtitle": "Known for its alpine lakes",
     "icon": "/sites/airbnb/icons/dest-nakuru.webp",
-    "query": "Nakuru"
+    "query": "Lake Tahoe"
+  },
+  {
+    "id": "austin",
+    "name": "Austin, Texas",
+    "subtitle": "For live music & food",
+    "icon": "/sites/airbnb/icons/dest-capetown.webp",
+    "query": "Austin"
+  },
+  {
+    "id": "aspen",
+    "name": "Aspen, Colorado",
+    "subtitle": "For mountain getaways",
+    "icon": "/sites/airbnb/icons/dest-palmbeach.webp",
+    "query": "Aspen"
   }
 ];
 

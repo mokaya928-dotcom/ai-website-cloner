@@ -85,7 +85,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
               <div className="rounded-[8px] border border-[#B0B0B0] overflow-hidden">
                 <div className="px-3.5 py-2.5 border-b border-[#B0B0B0]">
                   <div className="text-[12px] text-[#6A6A6A]">Country/Region</div>
-                  <div className="text-[15px] text-[#222222]">Kenya (+254)</div>
+                  <div className="text-[15px] text-[#222222]">United States (+1)</div>
                 </div>
                 <div className="px-3.5 py-3">
                   <input

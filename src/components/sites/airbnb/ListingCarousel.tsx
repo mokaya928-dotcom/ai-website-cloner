@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from "./icons";
 import { ListingCard } from "./ListingCard";
 import type { CurrencyOption, ListingSection } from "@/types/airbnb";
@@ -49,10 +50,8 @@ export function ListingCarousel({
     <section aria-label={section.heading} className="w-full">
       {/* Section Header Row */}
       <div className="flex items-center justify-between mb-3.5 px-6 min-[950px]:px-10 min-[1200px]:px-12">
-        <a
-          href={section.href}
-          target="_blank"
-          rel="noreferrer"
+        <Link
+          href={`/s/${section.id}`}
           className="group inline-flex items-center gap-2 min-w-0 max-w-full"
         >
           <h2 className="text-[20px] font-semibold leading-[24px] tracking-[-0.015em] text-[#222222] truncate">
@@ -62,18 +61,16 @@ export function ListingCarousel({
           <span className="hidden min-[744px]:inline-flex w-6 h-6 rounded-full bg-[#F2F2F2] group-hover:bg-[#E5E5E5] items-center justify-center text-[#222222] shrink-0 transition-colors">
             <ArrowRightIcon className="w-3 h-3" />
           </span>
-        </a>
+        </Link>
 
         {/* Mobile right-aligned arrow button */}
-        <a
-          href={section.href}
-          target="_blank"
-          rel="noreferrer"
+        <Link
+          href={`/s/${section.id}`}
           aria-label={`See all ${section.heading}`}
           className="min-[744px]:hidden inline-flex w-7 h-7 rounded-full bg-[#F2F2F2] items-center justify-center text-[#222222] shrink-0"
         >
           <ArrowRightIcon className="w-3 h-3" />
-        </a>
+        </Link>
 
         {/* Desktop/Tablet Carousel Prev / Next Controls */}
         <div className="hidden min-[744px]:flex items-center gap-1.5 shrink-0">
@@ -129,10 +126,8 @@ export function ListingCarousel({
 
           {/* "See all" fanned photo card at end of carousel (matches live page-2 screenshot) */}
           <div className="snap-start shrink-0 w-[calc((100%-12px)/2.12)] min-[744px]:w-[calc((100%-36px)/4)] min-[950px]:w-[calc((100%-48px)/5)] min-[1200px]:w-[calc((100%-60px)/6)] min-[1400px]:w-[calc((100%-72px)/7)]">
-            <a
-              href={section.href}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href={`/s/${section.id}`}
               className="group flex flex-col items-center justify-center w-full aspect-[20/19] rounded-[20px] bg-white border border-[#EBEBEB] shadow-[0_2px_10px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-shadow p-4"
             >
               <div className="relative w-[108px] h-[72px] mb-4">
@@ -159,7 +154,7 @@ export function ListingCarousel({
                 )}
               </div>
               <span className="text-[14px] font-semibold text-[#222222]">See all</span>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

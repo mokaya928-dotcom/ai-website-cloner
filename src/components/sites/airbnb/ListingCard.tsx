@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { HeartIcon, StarIcon } from "./icons";
 import { formatPrice } from "@/lib/airbnb/currency";
 import type { CurrencyOption, ListingItem } from "@/types/airbnb";
@@ -22,10 +23,8 @@ export function ListingCard({
     <article className="group relative flex flex-col">
       {/* Image Container: exact 20/19 aspect ratio + 20px border radius */}
       <div className="relative w-full aspect-[20/19] rounded-[20px] overflow-hidden bg-[#F2F2F2]">
-        <a
-          href={listing.href}
-          target="_blank"
-          rel="noreferrer"
+        <Link
+          href={`/rooms/${listing.id}`}
           className="block w-full h-full"
           aria-label={listing.title}
         >
@@ -35,7 +34,7 @@ export function ListingCard({
             loading="lazy"
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
-        </a>
+        </Link>
 
         {/* Guest favorite frosted glass badge */}
         {listing.isGuestFavorite && (
@@ -67,10 +66,8 @@ export function ListingCard({
       </div>
 
       {/* Text Metadata */}
-      <a
-        href={listing.href}
-        target="_blank"
-        rel="noreferrer"
+      <Link
+        href={`/rooms/${listing.id}`}
         className="mt-2 flex flex-col gap-[2px] px-[2px]"
       >
         <h3 className="text-[13px] font-medium leading-[17px] text-[#222222] line-clamp-2">
@@ -88,7 +85,7 @@ export function ListingCard({
             <span>{listing.rating}</span>
           </span>
         </div>
-      </a>
+      </Link>
     </article>
   );
 }

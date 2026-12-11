@@ -249,7 +249,7 @@ export function AirbnbHomePage({ initialSections }: AirbnbHomePageProps) {
               No exact matches for &ldquo;{appliedQuery}&rdquo;
             </h2>
             <p className="text-[14px] text-[#6A6A6A] mb-6">
-              Try searching for Thika, Nairobi, Malindi, Palm Beach, Dar es Salaam, Johannesburg, or Sandton.
+              Try searching for Los Angeles, New York, Miami Beach, Lake Tahoe, Austin, Nashville, Scottsdale, or Aspen.
             </p>
             <button
               type="button"

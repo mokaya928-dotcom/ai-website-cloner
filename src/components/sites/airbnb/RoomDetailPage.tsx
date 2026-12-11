@@ -1,0 +1,1058 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  Check,
+  ChevronDown,
+  DoorOpen,
+  Grid,
+  Heart,
+  MapPin,
+  MessageSquare,
+  Share,
+  Sparkles,
+  Tag,
+  Wifi,
+  Utensils,
+  Laptop,
+  Car,
+  Tv,
+  Wind,
+  Sun,
+  Droplets,
+  KeyRound,
+  Flag,
+  ChevronLeft,
+  ChevronRight,
+  Award,
+} from "lucide-react";
+import {
+  AirbnbLogo,
+  CloseIcon,
+  GlobeIcon,
+  HamburgerIcon,
+  HelpCircleIcon,
+  ProfileIcon,
+  SearchIcon,
+  StarIcon,
+} from "./icons";
+import { ListingCard } from "./ListingCard";
+import { AirbnbFooter } from "./AirbnbFooter";
+import {
+  AuthModal,
+  BecomeHostModal,
+  LanguageCurrencyModal,
+} from "./AirbnbModals";
+import {
+  COMPACT_SEARCH_ICON,
+  HOST_FIGURINE_ICON,
+} from "@/data/airbnb/catalog";
+import { CURRENCIES, formatPrice } from "@/lib/airbnb/currency";
+import type {
+  CurrencyOption,
+  ListingItem,
+  RoomDetail,
+} from "@/types/airbnb";
+
+interface RoomDetailPageProps {
+  room: RoomDetail;
+  relatedListings: ListingItem[];
+}
+
+const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
+
+function formatShortDate(dayIdx: number): string {
+  if (dayIdx <= 31) return `12/${dayIdx}/2026`;
+  return `1/${dayIdx - 31}/2027`;
+}
+
+function formatReadableDate(dayIdx: number): string {
+  if (dayIdx <= 31) return `Dec ${dayIdx}, 2026`;
+  return `Jan ${dayIdx - 31}, 2027`;
+}
+
+function AmenityIcon({ label }: { label: string }) {
+  const lower = label.toLowerCase();
+  const cls = "w-6 h-6 text-[#222222] stroke-[1.6] shrink-0";
+  if (lower.includes("wifi")) return <Wifi className={cls} />;
+  if (lower.includes("kitchen")) return <Utensils className={cls} />;
+  if (lower.includes("workspace")) return <Laptop className={cls} />;
+  if (lower.includes("parking")) return <Car className={cls} />;
+  if (lower.includes("tv")) return <Tv className={cls} />;
+  if (lower.includes("air")) return <Wind className={cls} />;
+  if (lower.includes("patio") || lower.includes("balcony")) return <Sun className={cls} />;
+  if (lower.includes("water") || lower.includes("washer")) return <Droplets className={cls} />;
+  if (lower.includes("check-in")) return <KeyRound className={cls} />;
+  return <Sparkles className={cls} />;
+}
+
+function LaurelIcon({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 28 48"
+      fill="none"
+      className={`w-6 h-10 text-[#222222] shrink-0 ${flip ? "-scale-x-100" : ""}`}
+      aria-hidden="true"
+    >
+      <path
+        d="M20 42C12 36 8 27 8 18C8 11 11 6 15 3"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <ellipse cx="14" cy="11" rx="3.5" ry="2" transform="rotate(-35 14 11)" fill="currentColor" />
+      <ellipse cx="6" cy="14" rx="3.5" ry="2" transform="rotate(25 6 14)" fill="currentColor" />
+      <ellipse cx="13" cy="20" rx="3.8" ry="2.1" transform="rotate(-30 13 20)" fill="currentColor" />
+      <ellipse cx="5.5" cy="24" rx="3.8" ry="2.1" transform="rotate(20 5.5 24)" fill="currentColor" />
+      <ellipse cx="14.5" cy="29.5" rx="3.8" ry="2.1" transform="rotate(-25 14.5 29.5)" fill="currentColor" />
+      <ellipse cx="8" cy="34" rx="3.6" ry="2" transform="rotate(15 8 34)" fill="currentColor" />
+      <ellipse cx="17.5" cy="38" rx="3.5" ry="1.9" transform="rotate(-15 17.5 38)" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
+  const [currency, setCurrency] = useState<CurrencyOption>(CURRENCIES[0]);
+  const [saved, setSaved] = useState(false);
+  const [wishlistedRelated, setWishlistedRelated] = useState<Set<string>>(() => new Set());
+  const [shareCopied, setShareCopied] = useState(false);
+
+  // Dates & guests synced between calendar and reservation card
+  const [checkIn, setCheckIn] = useState<number>(18); // Dec 18, 2026
+  const [checkOut, setCheckOut] = useState<number | null>(20); // Dec 20, 2026
+  const [guestsOpen, setGuestsOpen] = useState(false);
+  const [adults, setAdults] = useState(1);
+  const [children, setChildren] = useState(0);
+  const [infants, setInfants] = useState(0);
+
+  // Modals & UI state
+  const [showStickyNav, setShowStickyNav] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [amenitiesModalOpen, setAmenitiesModalOpen] = useState(false);
+  const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [currencyOpen, setCurrencyOpen] = useState(false);
+  const [hostOpen, setHostOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowStickyNav(window.scrollY > 560);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const nights = checkOut && checkOut > checkIn ? checkOut - checkIn : 2;
+  const nightlyKes = Math.round(room.priceKes / 2);
+  const totalKes = nightlyKes * nights;
+  const totalGuests = adults + children;
+
+  const handleDaySelect = (dayIdx: number) => {
+    if (dayIdx < 11) return;
+    if (!checkOut || dayIdx <= checkIn) {
+      setCheckIn(dayIdx);
+      setCheckOut(null);
+    } else {
+      setCheckOut(dayIdx);
+    }
+  };
+
+  const handleShare = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.href).catch(() => {});
+    }
+    setShareCopied(true);
+    setTimeout(() => setShareCopied(false), 2200);
+  };
+
+  const toggleRelatedWishlist = (id: string) => {
+    setWishlistedRelated((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-[#222222] pb-20 lg:pb-0">
+      {/* Compact Desktop Header */}
+      <header className="sticky top-0 z-40 bg-white border-b border-[#EBEBEB]">
+        <div className="max-w-[1120px] mx-auto px-6 h-[72px] sm:h-[80px] flex items-center justify-between gap-4">
+          {/* Logo back to local home */}
+          <Link
+            href="/"
+            aria-label="Airbnb homepage"
+            className="text-[#FF385C] flex items-center shrink-0"
+          >
+            <AirbnbLogo className="w-[102px] h-[32px]" />
+          </Link>
+
+          {/* Compact Search Pill linking back to Explore */}
+          <Link
+            href="/"
+            className="hidden md:inline-flex items-center h-[48px] bg-white border border-[#DDDDDD] rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_2px_4px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.08)] transition-shadow pl-2 pr-2"
+          >
+            <span className="flex items-center gap-2 pl-2 pr-4 text-[14px] font-medium text-[#222222]">
+              <img
+                src={COMPACT_SEARCH_ICON}
+                alt=""
+                className="w-7 h-7 object-contain scale-[1.45]"
+              />
+              Anywhere
+            </span>
+            <span className="h-6 w-[1px] bg-[#DDDDDD]" />
+            <span className="px-4 text-[14px] font-medium text-[#222222]">Anytime</span>
+            <span className="h-6 w-[1px] bg-[#DDDDDD]" />
+            <span className="pl-4 pr-3 text-[14px] text-[#6A6A6A]">Add guests</span>
+            <span className="w-8 h-8 rounded-full bg-[#FF385C] text-white flex items-center justify-center">
+              <SearchIcon className="w-3 h-3" strokeWidth={5.3} />
+            </span>
+          </Link>
+
+          {/* Right Actions */}
+          <div className="relative flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setHostOpen(true)}
+              className="hidden lg:inline-flex items-center px-3.5 py-2 rounded-full text-[14px] font-medium text-[#222222] hover:bg-[#F2F2F2] cursor-pointer"
+            >
+              Become a host
+            </button>
+            <button
+              type="button"
+              onClick={() => setAuthOpen(true)}
+              aria-label="Log in or sign up"
+              className="w-10 h-10 rounded-full bg-[#F2F2F2] hover:bg-[#EBEBEB] flex items-center justify-center cursor-pointer"
+            >
+              <ProfileIcon className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label="Main navigation menu"
+              className="w-10 h-10 rounded-full bg-[#F2F2F2] hover:bg-[#EBEBEB] flex items-center justify-center cursor-pointer"
+            >
+              <HamburgerIcon className="w-4 h-4" />
+            </button>
+
+            {menuOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 top-[52px] w-[264px] bg-white rounded-[16px] shadow-[0_6px_24px_rgba(0,0,0,0.12),0_0_0_1px_rgba(0,0,0,0.06)] py-2.5 z-50"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setCurrencyOpen(true);
+                  }}
+                  className="w-full flex items-center gap-3 px-5 py-2.5 text-[14px] hover:bg-[#F7F7F7] text-left cursor-pointer"
+                >
+                  <GlobeIcon className="w-4 h-4" />
+                  <span>Languages &amp; currency</span>
+                </button>
+                <a
+                  href="https://www.airbnb.com/help"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full flex items-center gap-3 px-5 py-2.5 text-[14px] hover:bg-[#F7F7F7]"
+                >
+                  <HelpCircleIcon className="w-4 h-4" />
+                  <span>Help Center</span>
+                </a>
+                <div className="my-2 border-t border-[#EBEBEB]" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setHostOpen(true);
+                  }}
+                  className="w-full flex items-center justify-between gap-3 px-5 py-2.5 hover:bg-[#F7F7F7] text-left cursor-pointer"
+                >
+                  <div>
+                    <div className="text-[14px] font-semibold">Become a host</div>
+                    <div className="text-[12px] text-[#6A6A6A]">
+                      It&apos;s easy to start hosting and earn extra income.
+                    </div>
+                  </div>
+                  <img src={HOST_FIGURINE_ICON} alt="" className="w-10 h-10 object-contain" />
+                </button>
+                <div className="my-2 border-t border-[#EBEBEB]" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setAuthOpen(true);
+                  }}
+                  className="w-full text-left px-5 py-2.5 text-[14px] hover:bg-[#F7F7F7] cursor-pointer"
+                >
+                  Log in or sign up
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Sticky Section Anchor Bar when scrolled past photos */}
+        {showStickyNav && (
+          <div className="hidden md:block border-t border-[#EBEBEB] bg-white">
+            <div className="max-w-[1120px] mx-auto px-6 h-[56px] flex items-center justify-between">
+              <nav className="flex items-center gap-6 text-[14px] font-medium text-[#222222]">
+                <a href="#photos" className="hover:underline">Photos</a>
+                <a href="#amenities" className="hover:underline">Amenities</a>
+                <a href="#reviews" className="hover:underline">Reviews</a>
+                <a href="#location" className="hover:underline">Location</a>
+              </nav>
+              <div className="flex items-center gap-4">
+                <div className="text-right">
+                  <div className="text-[15px] font-semibold leading-tight">
+                    {formatPrice(totalKes, currency)}{" "}
+                    <span className="font-normal text-[13px] text-[#6A6A6A]">
+                      for {nights} nights
+                    </span>
+                  </div>
+                  <div className="text-[12px] text-[#222222] inline-flex items-center gap-1">
+                    <StarIcon className="w-2.5 h-2.5" />
+                    <span className="font-medium">{room.rating}</span>
+                    <span className="text-[#6A6A6A]">· {room.reviewCount} reviews</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setBookingConfirmed(true)}
+                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[14px] font-semibold cursor-pointer"
+                >
+                  Reserve
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main className="flex-1 w-full max-w-[1120px] mx-auto px-6 pt-6">
+        {/* Back Breadcrumb */}
+        <div className="mb-3">
+          <Link
+            href={`/s/${room.sectionId}`}
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#6A6A6A] hover:text-[#222222] transition-colors"
+          >
+            <ChevronLeft className="w-4 h-4" />
+            <span>{room.sectionHeading}</span>
+          </Link>
+        </div>
+
+        {/* Title Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <h1 className="text-[24px] sm:text-[26px] font-semibold leading-[30px] tracking-[-0.015em] text-[#222222]">
+            {room.fullTitle}
+          </h1>
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={handleShare}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[8px] hover:bg-[#F7F7F7] text-[14px] font-medium underline cursor-pointer"
+            >
+              {shareCopied ? (
+                <>
+                  <Check className="w-4 h-4 text-[#008A05]" />
+                  <span>Link copied</span>
+                </>
+              ) : (
+                <>
+                  <Share className="w-4 h-4" />
+                  <span>Share</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setSaved((s) => !s)}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[8px] hover:bg-[#F7F7F7] text-[14px] font-medium underline cursor-pointer"
+            >
+              <Heart
+                className={`w-4 h-4 ${
+                  saved ? "fill-[#FF385C] text-[#FF385C]" : "text-[#222222]"
+                }`}
+              />
+              <span>{saved ? "Saved" : "Save"}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* 5-Photo Bento Gallery */}
+        <section id="photos" className="relative rounded-[16px] overflow-hidden mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-2 h-[300px] sm:h-[400px] md:h-[440px]">
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(0)}
+              className="md:col-span-2 md:row-span-2 relative overflow-hidden bg-[#F2F2F2] cursor-pointer group"
+            >
+              <img
+                src={room.photos[0]}
+                alt={room.fullTitle}
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            </button>
+            {room.photos.slice(1, 5).map((photo, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setLightboxIndex(idx + 1)}
+                className="hidden md:block relative overflow-hidden bg-[#F2F2F2] cursor-pointer group"
+              >
+                <img
+                  src={photo}
+                  alt={`${room.fullTitle} photo ${idx + 2}`}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setLightboxIndex(0)}
+            className="absolute bottom-4 right-4 inline-flex items-center gap-2 px-4 py-2 rounded-[8px] bg-white border border-[#222222] text-[14px] font-medium text-[#222222] shadow-sm hover:bg-[#F7F7F7] cursor-pointer"
+          >
+            <Grid className="w-4 h-4" />
+            <span>Show all photos</span>
+          </button>
+        </section>
+
+        {/* Two-Column Main Content + Sticky Reservation Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_372px] gap-12 lg:gap-16 items-start">
+          {/* LEFT COLUMN */}
+          <div>
+            {/* Subtitle & Property Specs */}
+            <div className="pb-6">
+              <h2 className="text-[22px] font-semibold leading-[26px] text-[#222222]">
+                {room.locationLabel}
+              </h2>
+              <p className="text-[16px] leading-[22px] text-[#222222] mt-1">
+                {room.guests} guests · {room.bedrooms} bedroom{room.bedrooms > 1 ? "s" : ""} ·{" "}
+                {room.beds} bed{room.beds > 1 ? "s" : ""} · {room.baths} bath
+                {room.baths > 1 ? "s" : ""}
+              </p>
+            </div>
+
+            {/* Guest Favorite Laurel Card */}
+            {room.isGuestFavorite && (
+              <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 px-6 py-5 mb-6 rounded-[12px] border border-[#DDDDDD]">
+                <div className="flex items-center gap-2">
+                  <LaurelIcon />
+                  <div className="text-center leading-[18px] text-[15px] font-semibold text-[#222222]">
+                    <div>Guest</div>
+                    <div>favorite</div>
+                  </div>
+                  <LaurelIcon flip />
+                </div>
+
+                <p className="text-[15px] font-medium leading-[20px] text-[#222222] max-w-[260px]">
+                  One of the most loved homes on Airbnb, according to guests
+                </p>
+
+                <div className="flex items-center gap-6 shrink-0">
+                  <div className="text-center">
+                    <div className="text-[22px] font-semibold leading-tight text-[#222222]">
+                      {room.rating}
+                    </div>
+                    <div className="flex items-center justify-center gap-0.5 mt-0.5">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <StarIcon key={i} className="w-2.5 h-2.5 text-[#222222]" />
+                      ))}
+                    </div>
+                  </div>
+                  <span className="h-9 w-[1px] bg-[#DDDDDD]" />
+                  <a href="#reviews" className="text-center hover:underline">
+                    <div className="text-[22px] font-semibold leading-tight text-[#222222]">
+                      {room.reviewCount}
+                    </div>
+                    <div className="text-[12px] font-medium text-[#222222]">Reviews</div>
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {/* Host Row */}
+            <div className="flex items-center gap-4 py-6 border-b border-[#EBEBEB]">
+              <div
+                className="relative w-11 h-11 rounded-full text-white font-semibold text-[18px] flex items-center justify-center shrink-0"
+                style={{ backgroundColor: room.hostColor }}
+              >
+                {room.hostInitials}
+                {room.isSuperhost && (
+                  <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#FF385C] border-2 border-white flex items-center justify-center">
+                    <Award className="w-2.5 h-2.5 text-white" />
+                  </span>
+                )}
+              </div>
+              <div>
+                <div className="text-[16px] font-semibold text-[#222222]">
+                  Hosted by {room.hostName}
+                </div>
+                <div className="text-[14px] text-[#6A6A6A]">
+                  {room.isSuperhost ? "Superhost · " : ""}
+                  {room.hostYears} years hosting
+                </div>
+              </div>
+            </div>
+
+            {/* Listing Highlights */}
+            <div className="py-7 border-b border-[#EBEBEB] space-y-5">
+              {room.highlights.map((h) => (
+                <div key={h.title} className="flex items-start gap-5">
+                  <div className="mt-0.5 text-[#222222] shrink-0">
+                    {h.icon === "location" && <MapPin className="w-6 h-6 stroke-[1.6]" />}
+                    {h.icon === "key" && <DoorOpen className="w-6 h-6 stroke-[1.6]" />}
+                    {h.icon === "chat" && <MessageSquare className="w-6 h-6 stroke-[1.6]" />}
+                    {h.icon === "sparkle" && <Sparkles className="w-6 h-6 stroke-[1.6]" />}
+                  </div>
+                  <div>
+                    <div className="text-[16px] font-medium text-[#222222]">{h.title}</div>
+                    <div className="text-[14px] text-[#6A6A6A] mt-0.5">{h.subtitle}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Description */}
+            <div className="py-8 border-b border-[#EBEBEB] space-y-4 text-[16px] leading-[24px] text-[#222222]">
+              {room.description.map((para, i) => (
+                <p key={i}>{para}</p>
+              ))}
+            </div>
+
+            {/* What this place offers (Amenities) */}
+            <section id="amenities" className="py-8 border-b border-[#EBEBEB]">
+              <h2 className="text-[22px] font-semibold text-[#222222] mb-6">
+                What this place offers
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
+                {room.amenities.slice(0, 8).map((amenity) => (
+                  <div key={amenity} className="flex items-center gap-4 text-[16px] text-[#222222]">
+                    <AmenityIcon label={amenity} />
+                    <span>{amenity}</span>
+                  </div>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setAmenitiesModalOpen(true)}
+                className="mt-7 px-6 py-3 rounded-[8px] border border-[#222222] text-[15px] font-medium text-[#222222] hover:bg-[#F7F7F7] transition-colors cursor-pointer"
+              >
+                Show all {room.amenities.length} amenities
+              </button>
+            </section>
+
+            {/* Interactive Stay Calendar */}
+            <section className="py-8 border-b border-[#EBEBEB]">
+              <h2 className="text-[22px] font-semibold text-[#222222]">
+                {nights} night{nights > 1 ? "s" : ""} in {room.city}
+              </h2>
+              <p className="text-[14px] text-[#6A6A6A] mt-1 mb-6">
+                {formatReadableDate(checkIn)} – {formatReadableDate(checkOut ?? checkIn + 2)}
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
+                {/* December 2026 */}
+                <div>
+                  <h3 className="text-[16px] font-semibold text-center mb-3">December 2026</h3>
+                  <div className="grid grid-cols-7 text-center text-[12px] font-medium text-[#6A6A6A] mb-1">
+                    {WEEKDAYS.map((d, i) => (
+                      <span key={i} className="py-1">{d}</span>
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-7 gap-y-1 text-center text-[14px]">
+                    <span />
+                    <span />
+                    {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => {
+                      const disabled = day < 11;
+                      const selected = day === checkIn || day === checkOut;
+                      const inRange = checkOut !== null && day > checkIn && day < checkOut;
+                      return (
+                        <button
+                          key={day}
+                          type="button"
+                          disabled={disabled}
+                          onClick={() => handleDaySelect(day)}
+                          className={`h-9 w-9 mx-auto rounded-full font-medium transition-colors ${
+                            disabled
+                              ? "text-[#CCCCCC] line-through cursor-default"
+                              : selected
+                                ? "bg-[#222222] text-white cursor-pointer"
+                                : inRange
+                                  ? "bg-[#F2F2F2] text-[#222222] cursor-pointer"
+                                  : "text-[#222222] hover:border hover:border-[#222222] cursor-pointer"
+                          }`}
+                        >
+                          {day}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* January 2027 */}
+                <div>
+                  <h3 className="text-[16px] font-semibold text-center mb-3">January 2027</h3>
+                  <div className="grid grid-cols-7 text-center text-[12px] font-medium text-[#6A6A6A] mb-1">
+                    {WEEKDAYS.map((d, i) => (
+                      <span key={i} className="py-1">{d}</span>
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-7 gap-y-1 text-center text-[14px]">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => {
+                      const idx = 31 + day;
+                      const selected = idx === checkIn || idx === checkOut;
+                      const inRange = checkOut !== null && idx > checkIn && idx < checkOut;
+                      return (
+                        <button
+                          key={day}
+                          type="button"
+                          onClick={() => handleDaySelect(idx)}
+                          className={`h-9 w-9 mx-auto rounded-full font-medium transition-colors cursor-pointer ${
+                            selected
+                              ? "bg-[#222222] text-white"
+                              : inRange
+                                ? "bg-[#F2F2F2] text-[#222222]"
+                                : "text-[#222222] hover:border hover:border-[#222222]"
+                          }`}
+                        >
+                          {day}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCheckIn(18);
+                    setCheckOut(20);
+                  }}
+                  className="text-[14px] font-medium underline text-[#222222] cursor-pointer"
+                >
+                  Reset dates
+                </button>
+              </div>
+            </section>
+          </div>
+
+          {/* RIGHT COLUMN: Sticky Reservation Card */}
+          <aside className="hidden lg:block sticky top-[148px]">
+            {/* "Prices include all fees" pill banner */}
+            <div className="flex items-center justify-center gap-2.5 py-3.5 px-5 mb-5 rounded-[12px] bg-white border border-[#EBEBEB] shadow-[0_6px_16px_rgba(0,0,0,0.08)]">
+              <Tag className="w-5 h-5 text-[#FF385C] fill-[#FF385C]/20" />
+              <span className="text-[14px] font-medium text-[#222222]">
+                Prices include all fees
+              </span>
+            </div>
+
+            {/* Booking Widget */}
+            <div className="rounded-[12px] border border-[#DDDDDD] bg-white shadow-[0_6px_16px_rgba(0,0,0,0.12)] p-6">
+              <div className="flex items-baseline gap-1.5 mb-5">
+                <span className="text-[22px] font-semibold underline decoration-[1.5px] underline-offset-4 text-[#222222]">
+                  {formatPrice(totalKes, currency)}
+                </span>
+                <span className="text-[15px] text-[#222222]">
+                  for {nights} night{nights > 1 ? "s" : ""}
+                </span>
+              </div>
+
+              {/* Check-in / Checkout / Guests Grid */}
+              <div className="rounded-[8px] border border-[#B0B0B0] mb-4">
+                <div className="grid grid-cols-2 border-b border-[#B0B0B0]">
+                  <div className="p-3 border-r border-[#B0B0B0]">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#222222]">
+                      Check-in
+                    </div>
+                    <div className="text-[14px] text-[#222222] mt-0.5">
+                      {formatShortDate(checkIn)}
+                    </div>
+                  </div>
+                  <div className="p-3">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#222222]">
+                      Checkout
+                    </div>
+                    <div className="text-[14px] text-[#222222] mt-0.5">
+                      {formatShortDate(checkOut ?? checkIn + 2)}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Guests Picker */}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setGuestsOpen((v) => !v)}
+                    className="w-full p-3 flex items-center justify-between text-left cursor-pointer"
+                  >
+                    <div>
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#222222]">
+                        Guests
+                      </div>
+                      <div className="text-[14px] text-[#222222] mt-0.5">
+                        {totalGuests} guest{totalGuests > 1 ? "s" : ""}
+                        {infants > 0 ? `, ${infants} infant${infants > 1 ? "s" : ""}` : ""}
+                      </div>
+                    </div>
+                    <ChevronDown
+                      className={`w-5 h-5 text-[#222222] transition-transform ${
+                        guestsOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {guestsOpen && (
+                    <div className="absolute left-0 right-0 top-full mt-1 bg-white rounded-[12px] border border-[#DDDDDD] shadow-xl p-4 z-30 space-y-4">
+                      {[
+                        { label: "Adults", sub: "Age 13+", val: adults, min: 1, max: room.guests, set: setAdults },
+                        { label: "Children", sub: "Ages 2–12", val: children, min: 0, max: Math.max(0, room.guests - adults), set: setChildren },
+                        { label: "Infants", sub: "Under 2", val: infants, min: 0, max: 4, set: setInfants },
+                      ].map((row) => (
+                        <div key={row.label} className="flex items-center justify-between">
+                          <div>
+                            <div className="text-[14px] font-semibold">{row.label}</div>
+                            <div className="text-[12px] text-[#6A6A6A]">{row.sub}</div>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <button
+                              type="button"
+                              disabled={row.val <= row.min}
+                              onClick={() => row.set(Math.max(row.min, row.val - 1))}
+                              className="w-7 h-7 rounded-full border border-[#B0B0B0] disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                            >
+                              −
+                            </button>
+                            <span className="w-4 text-center text-[14px]">{row.val}</span>
+                            <button
+                              type="button"
+                              disabled={row.val >= row.max}
+                              onClick={() => row.set(Math.min(row.max, row.val + 1))}
+                              className="w-7 h-7 rounded-full border border-[#B0B0B0] disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                            >
+                              +
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                      <div className="flex justify-end pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setGuestsOpen(false)}
+                          className="text-[14px] font-semibold underline cursor-pointer"
+                        >
+                          Close
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Pink Gradient Reserve Button */}
+              <button
+                type="button"
+                onClick={() => setBookingConfirmed(true)}
+                className="w-full h-[48px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 text-white text-[16px] font-semibold transition-opacity cursor-pointer"
+              >
+                Reserve
+              </button>
+
+              <p className="text-center text-[14px] text-[#222222] mt-3.5">
+                You won&apos;t be charged yet
+              </p>
+
+              {/* Price Breakdown */}
+              <div className="mt-5 pt-5 border-t border-[#EBEBEB] space-y-2.5 text-[14px]">
+                <div className="flex justify-between">
+                  <span className="underline text-[#222222]">
+                    {formatPrice(nightlyKes, currency)} × {nights} nights
+                  </span>
+                  <span>{formatPrice(totalKes, currency)}</span>
+                </div>
+                <div className="flex justify-between font-semibold text-[15px] pt-3 border-t border-[#EBEBEB]">
+                  <span>Total (all fees included)</span>
+                  <span>{formatPrice(totalKes, currency)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-5 text-center">
+              <button
+                type="button"
+                onClick={() => setAuthOpen(true)}
+                className="inline-flex items-center gap-2 text-[14px] font-medium text-[#6A6A6A] underline hover:text-[#222222] cursor-pointer"
+              >
+                <Flag className="w-4 h-4" />
+                <span>Report this listing</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        {/* REVIEWS SECTION */}
+        <section id="reviews" className="py-10 border-b border-[#EBEBEB]">
+          <div className="flex items-center gap-2 text-[22px] font-semibold text-[#222222] mb-6">
+            <StarIcon className="w-5 h-5" />
+            <span>
+              {room.rating} · {room.reviewCount} reviews
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8">
+            {room.reviews.map((rev) => (
+              <div key={rev.id} className="space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#222222] text-white font-semibold flex items-center justify-center text-[15px]">
+                    {rev.author.slice(0, 1)}
+                  </div>
+                  <div>
+                    <div className="text-[15px] font-semibold text-[#222222]">{rev.author}</div>
+                    <div className="text-[13px] text-[#6A6A6A]">{rev.location}</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 text-[13px] text-[#222222]">
+                  <span className="inline-flex gap-0.5">
+                    {Array.from({ length: rev.rating }).map((_, i) => (
+                      <StarIcon key={i} className="w-2.5 h-2.5" />
+                    ))}
+                  </span>
+                  <span>·</span>
+                  <span className="font-medium">{rev.date}</span>
+                </div>
+                <p className="text-[15px] leading-[22px] text-[#222222]">{rev.comment}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* LOCATION / NEARBY STAYS */}
+        <section id="location" className="py-10">
+          <div className="flex items-center justify-between mb-5">
+            <h2 className="text-[22px] font-semibold text-[#222222]">
+              More places to stay in {room.city}
+            </h2>
+            <Link
+              href={`/s/${room.sectionId}`}
+              className="text-[14px] font-semibold underline text-[#222222]"
+            >
+              See all
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {relatedListings.map((item) => (
+              <ListingCard
+                key={item.id}
+                listing={item}
+                currency={currency}
+                isWishlisted={wishlistedRelated.has(item.id)}
+                onToggleWishlist={toggleRelatedWishlist}
+              />
+            ))}
+          </div>
+        </section>
+      </main>
+
+      {/* Mobile Sticky Reserve Bar */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#EBEBEB] px-6 py-3.5 flex items-center justify-between">
+        <div>
+          <div className="text-[16px] font-semibold underline">
+            {formatPrice(totalKes, currency)}
+          </div>
+          <div className="text-[13px] text-[#6A6A6A]">
+            {formatReadableDate(checkIn)} – {formatReadableDate(checkOut ?? checkIn + 2)}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setBookingConfirmed(true)}
+          className="px-7 py-3 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[15px] font-semibold cursor-pointer"
+        >
+          Reserve
+        </button>
+      </div>
+
+      <AirbnbFooter
+        currency={currency}
+        onOpenCurrency={() => setCurrencyOpen(true)}
+      />
+
+      {/* Fullscreen Photo Lightbox */}
+      {lightboxIndex !== null && (
+        <div className="fixed inset-0 z-50 bg-black/95 flex flex-col">
+          <div className="flex items-center justify-between px-6 py-4 text-white">
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(null)}
+              className="inline-flex items-center gap-2 text-[14px] font-medium hover:underline cursor-pointer"
+            >
+              <CloseIcon className="w-4 h-4" />
+              <span>Close</span>
+            </button>
+            <span className="text-[14px]">
+              {lightboxIndex + 1} / {room.photos.length}
+            </span>
+            <span className="w-16" />
+          </div>
+          <div className="flex-1 flex items-center justify-center relative px-12 pb-8">
+            <button
+              type="button"
+              onClick={() =>
+                setLightboxIndex((lightboxIndex - 1 + room.photos.length) % room.photos.length)
+              }
+              aria-label="Previous photo"
+              className="absolute left-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+            <img
+              src={room.photos[lightboxIndex]}
+              alt={`${room.fullTitle} photo ${lightboxIndex + 1}`}
+              className="max-h-[78vh] max-w-full rounded-[12px] object-contain"
+            />
+            <button
+              type="button"
+              onClick={() => setLightboxIndex((lightboxIndex + 1) % room.photos.length)}
+              aria-label="Next photo"
+              className="absolute right-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Amenities Modal */}
+      {amenitiesModalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          onClick={() => setAmenitiesModalOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[640px] max-h-[82vh] overflow-y-auto bg-white rounded-[16px] shadow-2xl p-6"
+          >
+            <div className="flex items-center justify-between pb-4 border-b border-[#EBEBEB]">
+              <h3 className="text-[20px] font-semibold">What this place offers</h3>
+              <button
+                type="button"
+                onClick={() => setAmenitiesModalOpen(false)}
+                className="w-8 h-8 rounded-full hover:bg-[#F7F7F7] flex items-center justify-center cursor-pointer"
+              >
+                <CloseIcon className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="divide-y divide-[#EBEBEB] mt-2">
+              {room.amenities.map((amenity) => (
+                <div key={amenity} className="flex items-center gap-4 py-4 text-[16px]">
+                  <AmenityIcon label={amenity} />
+                  <span>{amenity}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* In-App Reservation Confirmation Modal */}
+      {bookingConfirmed && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          onClick={() => setBookingConfirmed(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[480px] bg-white rounded-[16px] shadow-2xl p-6"
+          >
+            <div className="flex items-center justify-between pb-4 border-b border-[#EBEBEB]">
+              <h3 className="text-[18px] font-semibold text-[#222222]">
+                Confirm your trip
+              </h3>
+              <button
+                type="button"
+                onClick={() => setBookingConfirmed(false)}
+                className="w-8 h-8 rounded-full hover:bg-[#F7F7F7] flex items-center justify-center cursor-pointer"
+              >
+                <CloseIcon className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-4 py-5 border-b border-[#EBEBEB]">
+              <img
+                src={room.photos[0]}
+                alt={room.fullTitle}
+                className="w-20 h-20 rounded-[12px] object-cover shrink-0"
+              />
+              <div className="min-w-0">
+                <div className="text-[15px] font-semibold text-[#222222] line-clamp-2">
+                  {room.fullTitle}
+                </div>
+                <div className="text-[13px] text-[#6A6A6A] mt-0.5">{room.locationLabel}</div>
+                <div className="inline-flex items-center gap-1 text-[13px] font-medium mt-1">
+                  <StarIcon className="w-2.5 h-2.5" />
+                  <span>{room.rating}</span>
+                  <span className="text-[#6A6A6A]">({room.reviewCount})</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="py-4 space-y-2 text-[14px]">
+              <div className="flex justify-between">
+                <span className="text-[#6A6A6A]">Dates</span>
+                <span className="font-medium">
+                  {formatReadableDate(checkIn)} – {formatReadableDate(checkOut ?? checkIn + 2)}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#6A6A6A]">Guests</span>
+                <span className="font-medium">
+                  {totalGuests} guest{totalGuests > 1 ? "s" : ""}
+                </span>
+              </div>
+              <div className="flex justify-between pt-2 border-t border-[#EBEBEB] text-[15px] font-semibold">
+                <span>Total</span>
+                <span>{formatPrice(totalKes, currency)}</span>
+              </div>
+            </div>
+
+            <div className="rounded-[10px] bg-[#F7F7F7] px-4 py-3 text-[13px] text-[#6A6A6A] mb-5">
+              Reservation request saved locally in this clone preview — no real charge was made.
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setBookingConfirmed(false)}
+              className="w-full h-[46px] rounded-full bg-[#222222] text-white text-[15px] font-semibold hover:opacity-90 cursor-pointer"
+            >
+              Done
+            </button>
+          </div>
+        </div>
+      )}
+
+      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
+      <LanguageCurrencyModal
+        open={currencyOpen}
+        currency={currency}
+        onSelectCurrency={setCurrency}
+        onClose={() => setCurrencyOpen(false)}
+      />
+      <BecomeHostModal open={hostOpen} onClose={() => setHostOpen(false)} />
+    </div>
+  );
+}

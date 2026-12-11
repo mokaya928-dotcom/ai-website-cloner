@@ -1,728 +1,802 @@
 [
   {
-    "id": "places-to-stay-in-thika",
-    "heading": "Places to stay in Thika",
-    "href": "https://www.airbnb.com/s/Thika/homes?place_id=ChIJF2HGJ1tOLxgRJiwVJuGn-LY&refinement_paths%5B%5D=%2Fhomes&flexible_trip_lengths%5B%5D=weekend_trip&date_picker_type=FLEXIBLE_DATES&search_type=HOMEPAGE_CAROUSEL_CLICK",
-    "listings": [
-      {
-        "id": "s0-c0",
-        "title": "Home in Thika",
-        "priceKes": 18472,
-        "nights": "for 2 nights",
-        "rating": "4.89",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s0-c0.webp",
-        "href": "https://www.airbnb.com/rooms/1344748867622974874?check_in=2026-12-18&check_out=2026-12-20&photo_id=2078545914&source_impression_id=p3_9db3aaec-7476-4ecd-8dbf-58933ee840fa_1344748867622974874_0&previous_page_section_name=1000"
-      },
-      {
-        "id": "s0-c1",
-        "title": "Place to stay in Thika",
-        "priceKes": 7138,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s0-c1.webp",
-        "href": "https://www.airbnb.com/rooms/1637676055765153697?check_in=2026-12-11&check_out=2026-12-13&photo_id=2622763937&source_impression_id=p3_9db3aaec-7476-4ecd-8dbf-58933ee840fa_1637676055765153697_1&previous_page_section_name=1000"
-      },
-      {
-        "id": "s0-c2",
-        "title": "Cabin in Thika",
-        "priceKes": 98864,
-        "nights": "for 2 nights",
-        "rating": "4.97",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s0-c2.webp",
-        "href": "https://www.airbnb.com/rooms/1189559305118239162?check_in=2027-01-08&check_out=2027-01-10&photo_id=2866156299&source_impression_id=p3_9db3aaec-7476-4ecd-8dbf-58933ee840fa_1189559305118239162_2&previous_page_section_name=1000"
-      },
-      {
-        "id": "s0-c3",
-        "title": "Guesthouse in Thika",
-        "priceKes": 8586,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s0-c3.webp",
-        "href": "https://www.airbnb.com/rooms/1769448864043123431?check_in=2026-12-18&check_out=2026-12-20&photo_id=2807774339&source_impression_id=p3_9db3aaec-7476-4ecd-8dbf-58933ee840fa_1769448864043123431_3&previous_page_section_name=1000"
-      },
-      {
-        "id": "s0-c4",
-        "title": "Treehouse in Thika",
-        "priceKes": 52034,
-        "nights": "for 2 nights",
-        "rating": "4.99",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s0-c4.webp",
-        "href": "https://www.airbnb.com/rooms/1222162999182870462?check_in=2027-02-05&check_out=2027-02-07&photo_id=2024213321&source_impression_id=p3_9db3aaec-7476-4ecd-8dbf-58933ee840fa_1222162999182870462_4&previous_page_section_name=1000"
-      },
-      {
-        "id": "s0-c5",
-        "title": "Apartment in Thika",
-        "priceKes": 9626,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s0-c5.webp",
-        "href": "https://www.airbnb.com/rooms/1089265778051695062?check_in=2026-12-11&check_out=2026-12-13&photo_id=1839505066&source_impression_id=p3_9db3aaec-7476-4ecd-8dbf-58933ee840fa_1089265778051695062_5&previous_page_section_name=1000"
-      },
-      {
-        "id": "s0-c6",
-        "title": "Vacation home in Thika",
-        "priceKes": 14166,
-        "nights": "for 2 nights",
-        "rating": "4.83",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s0-c6.webp",
-        "href": "https://www.airbnb.com/rooms/647019873948194390?check_in=2026-12-11&check_out=2026-12-13&photo_id=1421431696&source_impression_id=p3_9db3aaec-7476-4ecd-8dbf-58933ee840fa_647019873948194390_6&previous_page_section_name=1000"
-      },
-      {
-        "id": "s0-c7",
-        "title": "Apartment in Thika",
-        "priceKes": 5744,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s0-c7.webp",
-        "href": "https://www.airbnb.com/rooms/1626743568581219327?check_in=2026-12-11&check_out=2026-12-13&photo_id=2526318538&source_impression_id=p3_9db3aaec-7476-4ecd-8dbf-58933ee840fa_1626743568581219327_7&previous_page_section_name=1000"
-      }
-    ],
+    "id": "popular-homes-in-los-angeles",
+    "heading": "Popular homes in Los Angeles",
+    "href": "https://www.airbnb.com/s/Los-Angeles--CA/homes",
     "categories": [
       "all",
       "homes",
       "services"
-    ]
-  },
-  {
-    "id": "homes-in-palm-beach",
-    "heading": "Homes in Palm Beach",
-    "href": "https://www.airbnb.com/s/Palm-Beach/homes?place_id=ChIJBXzKvhNGQBgR02U0ZhUrlA8&refinement_paths%5B%5D=%2Fhomes&flexible_trip_lengths%5B%5D=weekend_trip&date_picker_type=FLEXIBLE_DATES&search_type=HOMEPAGE_CAROUSEL_CLICK",
-    "listings": [
-      {
-        "id": "s1-c0",
-        "title": "Room in Diani Beach",
-        "priceKes": 6160,
-        "nights": "for 2 nights",
-        "rating": "4.89",
-        "isGuestFavorite": false,
-        "image": "/sites/airbnb/listings/s1-c0.webp",
-        "href": "https://www.airbnb.com/rooms/793979909246707819?check_in=2027-01-08&check_out=2027-01-10&photo_id=2615564567&source_impression_id=p3_f5eb80ba-025f-4ee0-a950-103a6848eb9f_793979909246707819_0&previous_page_section_name=1000"
-      },
-      {
-        "id": "s1-c1",
-        "title": "Apartment in Diani Beach",
-        "priceKes": 22538,
-        "nights": "for 2 nights",
-        "rating": "4.98",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s1-c1.webp",
-        "href": "https://www.airbnb.com/rooms/1306995930240389077?check_in=2026-12-11&check_out=2026-12-13&photo_id=2053539413&source_impression_id=p3_f5eb80ba-025f-4ee0-a950-103a6848eb9f_1306995930240389077_1&previous_page_section_name=1000"
-      },
-      {
-        "id": "s1-c2",
-        "title": "Apartment in Diani Beach",
-        "priceKes": 14309,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s1-c2.webp",
-        "href": "https://www.airbnb.com/rooms/1734027114880347786?check_in=2026-12-18&check_out=2026-12-20&photo_id=2735444227&source_impression_id=p3_f5eb80ba-025f-4ee0-a950-103a6848eb9f_1734027114880347786_2&previous_page_section_name=1000"
-      },
-      {
-        "id": "s1-c3",
-        "title": "Apartment in Coast Province",
-        "priceKes": 26200,
-        "nights": "for 2 nights",
-        "rating": "4.92",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s1-c3.webp",
-        "href": "https://www.airbnb.com/rooms/1136584716028888003?check_in=2027-01-15&check_out=2027-01-17&photo_id=1885775653&source_impression_id=p3_f5eb80ba-025f-4ee0-a950-103a6848eb9f_1136584716028888003_3&previous_page_section_name=1000"
-      },
-      {
-        "id": "s1-c4",
-        "title": "Apartment in Kwale",
-        "priceKes": 25730,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s1-c4.webp",
-        "href": "https://www.airbnb.com/rooms/1392060428120684537?check_in=2026-12-11&check_out=2026-12-13&photo_id=2722726563&source_impression_id=p3_f5eb80ba-025f-4ee0-a950-103a6848eb9f_1392060428120684537_4&previous_page_section_name=1000"
-      },
-      {
-        "id": "s1-c5",
-        "title": "Home in Kwale",
-        "priceKes": 13398,
-        "nights": "for 2 nights",
-        "rating": "4.76",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s1-c5.webp",
-        "href": "https://www.airbnb.com/rooms/1563925581811643950?check_in=2027-01-08&check_out=2027-01-10&photo_id=2849558261&source_impression_id=p3_f5eb80ba-025f-4ee0-a950-103a6848eb9f_1563925581811643950_5&previous_page_section_name=1000"
-      },
-      {
-        "id": "s1-c6",
-        "title": "Apartment in Kwale",
-        "priceKes": 18082,
-        "nights": "for 2 nights",
-        "rating": "4.93",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s1-c6.webp",
-        "href": "https://www.airbnb.com/rooms/1226049612458609380?check_in=2027-02-05&check_out=2027-02-07&photo_id=2000372512&source_impression_id=p3_f5eb80ba-025f-4ee0-a950-103a6848eb9f_1226049612458609380_6&previous_page_section_name=1000"
-      },
-      {
-        "id": "s1-c7",
-        "title": "Apartment in Diani Beach",
-        "priceKes": 22894,
-        "nights": "for 2 nights",
-        "rating": "4.85",
-        "isGuestFavorite": false,
-        "image": "/sites/airbnb/listings/s1-c7.webp",
-        "href": "https://www.airbnb.com/rooms/1332497696615459914?check_in=2027-01-15&check_out=2027-01-17&photo_id=2066741694&source_impression_id=p3_f5eb80ba-025f-4ee0-a950-103a6848eb9f_1332497696615459914_7&previous_page_section_name=1000"
-      }
     ],
-    "categories": [
-      "all",
-      "homes",
-      "experiences"
-    ]
-  },
-  {
-    "id": "check-out-homes-in-malindi",
-    "heading": "Check out homes in Malindi",
-    "href": "https://www.airbnb.com/s/Malindi/homes?place_id=ChIJk1ahq6iPFRgRnddlggDx68s&refinement_paths%5B%5D=%2Fhomes&flexible_trip_lengths%5B%5D=weekend_trip&date_picker_type=FLEXIBLE_DATES&search_type=HOMEPAGE_CAROUSEL_CLICK",
     "listings": [
       {
-        "id": "s2-c0",
-        "title": "Cottage in Malindi",
-        "priceKes": 8326,
+        "id": "us-0-0",
+        "title": "Samesun Venice Beach Hostel",
+        "priceUsd": 481,
+        "priceKes": 62049,
         "nights": "for 2 nights",
-        "rating": "4.81",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s2-c0.webp",
-        "href": "https://www.airbnb.com/rooms/799782432920195318?check_in=2026-12-18&check_out=2026-12-20&photo_id=1600106621&source_impression_id=p3_a1d2e03b-8985-4f5b-94d7-0725b96028b0_799782432920195318_0&previous_page_section_name=1000"
-      },
-      {
-        "id": "s2-c1",
-        "title": "Apartment in Malindi",
-        "priceKes": 8326,
-        "nights": "for 2 nights",
-        "rating": "4.83",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s2-c1.webp",
-        "href": "https://www.airbnb.com/rooms/1478740374373170658?check_in=2026-12-11&check_out=2026-12-13&photo_id=2282640111&source_impression_id=p3_a1d2e03b-8985-4f5b-94d7-0725b96028b0_1478740374373170658_1&previous_page_section_name=1000"
-      },
-      {
-        "id": "s2-c2",
-        "title": "Apartment in Malindi",
-        "priceKes": 9106,
-        "nights": "for 2 nights",
-        "rating": "4.95",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s2-c2.webp",
-        "href": "https://www.airbnb.com/rooms/1601934418123586233?check_in=2026-12-18&check_out=2026-12-20&photo_id=2484589891&source_impression_id=p3_a1d2e03b-8985-4f5b-94d7-0725b96028b0_1601934418123586233_2&previous_page_section_name=1000"
-      },
-      {
-        "id": "s2-c3",
-        "title": "Apartment in Malindi",
-        "priceKes": 10100,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s2-c3.webp",
-        "href": "https://www.airbnb.com/rooms/1740907040799496169?check_in=2026-12-11&check_out=2026-12-13&photo_id=2750754730&source_impression_id=p3_a1d2e03b-8985-4f5b-94d7-0725b96028b0_1740907040799496169_3&previous_page_section_name=1000"
-      },
-      {
-        "id": "s2-c4",
-        "title": "Room in Malindi",
-        "priceKes": 12541,
-        "nights": "for 2 nights",
-        "rating": "4.88",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s2-c4.webp",
-        "href": "https://www.airbnb.com/rooms/1771761314006538526?check_in=2026-12-18&check_out=2026-12-20&photo_id=2918859378&source_impression_id=p3_a1d2e03b-8985-4f5b-94d7-0725b96028b0_1771761314006538526_4&previous_page_section_name=1000"
-      },
-      {
-        "id": "s2-c5",
-        "title": "Apartment in Malindi",
-        "priceKes": 21088,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s2-c5.webp",
-        "href": "https://www.airbnb.com/rooms/1743270055223634893?check_in=2026-12-18&check_out=2026-12-20&photo_id=2799331004&source_impression_id=p3_a1d2e03b-8985-4f5b-94d7-0725b96028b0_1743270055223634893_5&previous_page_section_name=1000"
-      },
-      {
-        "id": "s2-c6",
-        "title": "Apartment in Malindi",
-        "priceKes": 11859,
-        "nights": "for 2 nights",
-        "rating": "4.78",
+        "rating": "4.69",
         "isGuestFavorite": false,
-        "image": "/sites/airbnb/listings/s2-c6.webp",
-        "href": "https://www.airbnb.com/rooms/1677436872487971495?check_in=2026-12-11&check_out=2026-12-13&photo_id=2631635759&source_impression_id=p3_a1d2e03b-8985-4f5b-94d7-0725b96028b0_1677436872487971495_6&previous_page_section_name=1000"
+        "image": "/sites/airbnb/listings/us-0-0.webp",
+        "href": "https://www.airbnb.com/rooms/1742153346331575226?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_5e07bd14-8a8f-41d1-ac79-cacd97a8717a_0_1742153346331575226_0&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
       },
       {
-        "id": "s2-c7",
-        "title": "Room in Malindi",
-        "priceKes": 6634,
+        "id": "us-0-1",
+        "title": "The Godfrey Hotel Hollywood",
+        "priceUsd": 251,
+        "priceKes": 32379,
         "nights": "for 2 nights",
-        "rating": "4.94",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s2-c7.webp",
-        "href": "https://www.airbnb.com/rooms/51991483?check_in=2026-12-11&check_out=2026-12-13&photo_id=2928922414&source_impression_id=p3_a1d2e03b-8985-4f5b-94d7-0725b96028b0_51991483_7&previous_page_section_name=1000"
-      }
-    ],
-    "categories": [
-      "all",
-      "homes",
-      "experiences"
-    ]
-  },
-  {
-    "id": "popular-homes-in-nairobi",
-    "heading": "Popular homes in Nairobi",
-    "href": "https://www.airbnb.com/s/Nairobi/homes?place_id=ChIJp0lN2HIRLxgRTJKXslQCz_c&refinement_paths%5B%5D=%2Fhomes&flexible_trip_lengths%5B%5D=weekend_trip&date_picker_type=FLEXIBLE_DATES&search_type=HOMEPAGE_CAROUSEL_CLICK",
-    "listings": [
-      {
-        "id": "s3-c0",
-        "title": "Apartment in Nairobi",
-        "priceKes": 13486,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s3-c0.webp",
-        "href": "https://www.airbnb.com/rooms/1765777026576637083?check_in=2026-12-25&check_out=2026-12-27&photo_id=2800681279&source_impression_id=p3_13eaa79d-c45a-45b6-9026-862597a86a5c_1765777026576637083_0&previous_page_section_name=1000"
-      },
-      {
-        "id": "s3-c1",
-        "title": "Home in Nairobi",
-        "priceKes": 35123,
-        "nights": "for 2 nights",
-        "rating": "4.95",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s3-c1.webp",
-        "href": "https://www.airbnb.com/rooms/1689098785619396003?check_in=2027-01-01&check_out=2027-01-03&photo_id=2666348070&source_impression_id=p3_13eaa79d-c45a-45b6-9026-862597a86a5c_1689098785619396003_1&previous_page_section_name=1000"
-      },
-      {
-        "id": "s3-c2",
-        "title": "Apartment in Nairobi",
-        "priceKes": 18212,
-        "nights": "for 2 nights",
-        "rating": "4.92",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s3-c2.webp",
-        "href": "https://www.airbnb.com/rooms/1414629439473669856?check_in=2026-12-18&check_out=2026-12-20&photo_id=2619282913&source_impression_id=p3_13eaa79d-c45a-45b6-9026-862597a86a5c_1414629439473669856_2&previous_page_section_name=1000"
-      },
-      {
-        "id": "s3-c3",
-        "title": "Apartment in Lavington Estate",
-        "priceKes": 45530,
-        "nights": "for 2 nights",
-        "rating": "4.95",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s3-c3.webp",
-        "href": "https://www.airbnb.com/rooms/1502013616166014853?check_in=2026-12-18&check_out=2026-12-20&photo_id=2320548225&source_impression_id=p3_13eaa79d-c45a-45b6-9026-862597a86a5c_1502013616166014853_3&previous_page_section_name=1000"
-      },
-      {
-        "id": "s3-c4",
-        "title": "Apartment in Lavington Estate",
-        "priceKes": 10276,
-        "nights": "for 2 nights",
-        "rating": "4.96",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s3-c4.webp",
-        "href": "https://www.airbnb.com/rooms/1205776777381557756?check_in=2026-12-18&check_out=2026-12-20&photo_id=1964149682&source_impression_id=p3_13eaa79d-c45a-45b6-9026-862597a86a5c_1205776777381557756_4&previous_page_section_name=1000"
-      },
-      {
-        "id": "s3-c5",
-        "title": "Apartment in Upper Hill Estate",
-        "priceKes": 8307,
-        "nights": "for 2 nights",
-        "rating": "4.82",
+        "rating": "4.74",
         "isGuestFavorite": false,
-        "image": "/sites/airbnb/listings/s3-c5.webp",
-        "href": "https://www.airbnb.com/rooms/1547658838578081192?check_in=2026-12-18&check_out=2026-12-20&photo_id=2395059961&source_impression_id=p3_13eaa79d-c45a-45b6-9026-862597a86a5c_1547658838578081192_5&previous_page_section_name=1000"
+        "image": "/sites/airbnb/listings/us-0-1.webp",
+        "href": "https://www.airbnb.com/rooms/1770600087966581160?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_5e07bd14-8a8f-41d1-ac79-cacd97a8717a_0_1770600087966581160_1&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
       },
       {
-        "id": "s3-c6",
-        "title": "Apartment in Kilimani Estate",
-        "priceKes": 16910,
+        "id": "us-0-2",
+        "title": "The Biltmore Los Angeles",
+        "priceUsd": 557,
+        "priceKes": 71853,
         "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s3-c6.webp",
-        "href": "https://www.airbnb.com/rooms/1689782296898041625?check_in=2027-01-15&check_out=2027-01-17&photo_id=2641317572&source_impression_id=p3_13eaa79d-c45a-45b6-9026-862597a86a5c_1689782296898041625_6&previous_page_section_name=1000"
-      },
-      {
-        "id": "s3-c7",
-        "title": "Apartment in Kileleshwa",
-        "priceKes": 12228,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s3-c7.webp",
-        "href": "https://www.airbnb.com/rooms/1660836758818733454?check_in=2027-01-22&check_out=2027-01-24&photo_id=2586817172&source_impression_id=p3_13eaa79d-c45a-45b6-9026-862597a86a5c_1660836758818733454_7&previous_page_section_name=1000"
-      }
-    ],
-    "categories": [
-      "all",
-      "homes",
-      "services"
-    ]
-  },
-  {
-    "id": "stay-in-dar-es-salaam",
-    "heading": "Stay in Dar es Salaam",
-    "href": "https://www.airbnb.com/s/Dar-es-Salaam/homes?place_id=ChIJAdytM3ZJXBgRJbvL4QJNT2g&refinement_paths%5B%5D=%2Fhomes&flexible_trip_lengths%5B%5D=weekend_trip&date_picker_type=FLEXIBLE_DATES&search_type=HOMEPAGE_CAROUSEL_CLICK",
-    "listings": [
-      {
-        "id": "s4-c0",
-        "title": "Home in Dar es Salaam",
-        "priceKes": 13788,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s4-c0.webp",
-        "href": "https://www.airbnb.com/rooms/1739206477352648893?check_in=2026-12-25&check_out=2026-12-27&photo_id=2746311951&source_impression_id=p3_a04524bf-539d-4a21-b243-ce03e07bd125_1739206477352648893_0&previous_page_section_name=1000"
-      },
-      {
-        "id": "s4-c1",
-        "title": "Apartment in Kinondoni",
-        "priceKes": 13528,
-        "nights": "for 2 nights",
-        "rating": "4.95",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s4-c1.webp",
-        "href": "https://www.airbnb.com/rooms/1745693932995290937?check_in=2026-12-18&check_out=2026-12-20&photo_id=2760062957&source_impression_id=p3_a04524bf-539d-4a21-b243-ce03e07bd125_1745693932995290937_1&previous_page_section_name=1000"
-      },
-      {
-        "id": "s4-c2",
-        "title": "Apartment in Mbezi",
-        "priceKes": 10276,
-        "nights": "for 2 nights",
-        "rating": "4.9",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s4-c2.webp",
-        "href": "https://www.airbnb.com/rooms/1665861558766980250?check_in=2026-12-18&check_out=2026-12-20&photo_id=2599353378&source_impression_id=p3_a04524bf-539d-4a21-b243-ce03e07bd125_1665861558766980250_2&previous_page_section_name=1000"
-      },
-      {
-        "id": "s4-c3",
-        "title": "Casa particular in Dar es Salaam",
-        "priceKes": 5204,
-        "nights": "for 2 nights",
-        "rating": "5.0",
+        "rating": "4.59",
         "isGuestFavorite": false,
-        "image": "/sites/airbnb/listings/s4-c3.webp",
-        "href": "https://www.airbnb.com/rooms/1815751989151902520?check_in=2026-12-18&check_out=2026-12-20&photo_id=2897951161&source_impression_id=p3_a04524bf-539d-4a21-b243-ce03e07bd125_1815751989151902520_3&previous_page_section_name=1000"
+        "image": "/sites/airbnb/listings/us-0-2.webp",
+        "href": "https://www.airbnb.com/rooms/1101502039846947341?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_5e07bd14-8a8f-41d1-ac79-cacd97a8717a_0_1101502039846947341_2&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
       },
       {
-        "id": "s4-c4",
-        "title": "Apartment in Kijitonyama",
-        "priceKes": 8196,
+        "id": "us-0-3",
+        "title": "Sonesta Los Angeles Airport LAX",
+        "priceUsd": 253,
+        "priceKes": 32637,
         "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s4-c4.webp",
-        "href": "https://www.airbnb.com/rooms/1621182989297601925?check_in=2027-01-01&check_out=2027-01-03&photo_id=2517845614&source_impression_id=p3_a04524bf-539d-4a21-b243-ce03e07bd125_1621182989297601925_4&previous_page_section_name=1000"
-      },
-      {
-        "id": "s4-c5",
-        "title": "Apartment in Mbezi",
-        "priceKes": 10406,
-        "nights": "for 2 nights",
-        "rating": "4.75",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s4-c5.webp",
-        "href": "https://www.airbnb.com/rooms/1792824000823697014?check_in=2026-12-11&check_out=2026-12-13&photo_id=2852435101&source_impression_id=p3_a04524bf-539d-4a21-b243-ce03e07bd125_1792824000823697014_5&previous_page_section_name=1000"
-      },
-      {
-        "id": "s4-c6",
-        "title": "Apartment in Mbezi",
-        "priceKes": 15090,
-        "nights": "for 2 nights",
-        "rating": "4.93",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s4-c6.webp",
-        "href": "https://www.airbnb.com/rooms/1689919701825373352?check_in=2026-12-11&check_out=2026-12-13&photo_id=2641664159&source_impression_id=p3_a04524bf-539d-4a21-b243-ce03e07bd125_1689919701825373352_6&previous_page_section_name=1000"
-      },
-      {
-        "id": "s4-c7",
-        "title": "Apartment in Mbezi",
-        "priceKes": 8242,
-        "nights": "for 2 nights",
-        "rating": "4.94",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s4-c7.webp",
-        "href": "https://www.airbnb.com/rooms/1775550787003369141?check_in=2026-12-18&check_out=2026-12-20&photo_id=2819390186&source_impression_id=p3_a04524bf-539d-4a21-b243-ce03e07bd125_1775550787003369141_7&previous_page_section_name=1000"
-      }
-    ],
-    "categories": [
-      "all",
-      "homes",
-      "hotels"
-    ]
-  },
-  {
-    "id": "popular-homes-in-johannesburg",
-    "heading": "Popular homes in Johannesburg",
-    "href": "https://www.airbnb.com/s/Johannesburg/homes?place_id=ChIJUWpA8GgMlR4RQUDTsdnJiiM&refinement_paths%5B%5D=%2Fhomes&flexible_trip_lengths%5B%5D=weekend_trip&date_picker_type=FLEXIBLE_DATES&search_type=HOMEPAGE_CAROUSEL_CLICK",
-    "listings": [
-      {
-        "id": "s5-c0",
-        "title": "Villa in Johannesburg",
-        "priceKes": 103160,
-        "nights": "for 2 nights",
-        "rating": "4.93",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s5-c0.webp",
-        "href": "https://www.airbnb.com/rooms/1648596827390639181?check_in=2027-01-01&check_out=2027-01-03&photo_id=2644165505&source_impression_id=p3_5ca3ca5d-b0e0-44cc-978a-4b4fc98dd520_1648596827390639181_0&previous_page_section_name=1000"
-      },
-      {
-        "id": "s5-c1",
-        "title": "Room in Sandton",
-        "priceKes": 27263,
-        "nights": "for 2 nights",
-        "rating": "4.87",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s5-c1.webp",
-        "href": "https://www.airbnb.com/rooms/1355135089636684382?check_in=2027-02-05&check_out=2027-02-07&photo_id=2087927949&source_impression_id=p3_5ca3ca5d-b0e0-44cc-978a-4b4fc98dd520_1355135089636684382_1&previous_page_section_name=1000"
-      },
-      {
-        "id": "s5-c2",
-        "title": "Apartment in Johannesburg",
-        "priceKes": 17684,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s5-c2.webp",
-        "href": "https://www.airbnb.com/rooms/1813904874114061768?check_in=2026-12-25&check_out=2026-12-27&photo_id=2894517797&source_impression_id=p3_5ca3ca5d-b0e0-44cc-978a-4b4fc98dd520_1813904874114061768_2&previous_page_section_name=1000"
-      },
-      {
-        "id": "s5-c3",
-        "title": "Apartment in Sandton",
-        "priceKes": 90044,
-        "nights": "for 2 nights",
-        "rating": "4.98",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s5-c3.webp",
-        "href": "https://www.airbnb.com/rooms/1617210022983316231?check_in=2027-01-29&check_out=2027-01-31&photo_id=2510455337&source_impression_id=p3_5ca3ca5d-b0e0-44cc-978a-4b4fc98dd520_1617210022983316231_3&previous_page_section_name=1000"
-      },
-      {
-        "id": "s5-c4",
-        "title": "Room in Sandton",
-        "priceKes": 17463,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s5-c4.webp",
-        "href": "https://www.airbnb.com/rooms/1806535110833498478?check_in=2027-01-15&check_out=2027-01-17&photo_id=2878944911&source_impression_id=p3_5ca3ca5d-b0e0-44cc-978a-4b4fc98dd520_1806535110833498478_4&previous_page_section_name=1000"
-      },
-      {
-        "id": "s5-c5",
-        "title": "Home in Johannesburg",
-        "priceKes": 28700,
-        "nights": "for 2 nights",
-        "rating": "4.93",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s5-c5.webp",
-        "href": "https://www.airbnb.com/rooms/1382424477905451761?check_in=2027-01-08&check_out=2027-01-10&photo_id=2119748692&source_impression_id=p3_5ca3ca5d-b0e0-44cc-978a-4b4fc98dd520_1382424477905451761_5&previous_page_section_name=1000"
-      },
-      {
-        "id": "s5-c6",
-        "title": "Apartment in Sandton",
-        "priceKes": 25200,
-        "nights": "for 2 nights",
-        "rating": "4.92",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s6-c1.webp",
-        "href": "https://www.airbnb.com/rooms/1581805311900937613?check_in=2027-01-22&check_out=2027-01-24&photo_id=2450346721&source_impression_id=p3_5ca3ca5d-b0e0-44cc-978a-4b4fc98dd520_1581805311900937613_6&previous_page_section_name=1000"
-      },
-      {
-        "id": "s5-c7",
-        "title": "Apartment in Sandton",
-        "priceKes": 36356,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s5-c7.webp",
-        "href": "https://www.airbnb.com/rooms/1675626417395520343?check_in=2027-01-08&check_out=2027-01-10&photo_id=2615683911&source_impression_id=p3_5ca3ca5d-b0e0-44cc-978a-4b4fc98dd520_1675626417395520343_7&previous_page_section_name=1000"
-      }
-    ],
-    "categories": [
-      "all",
-      "homes",
-      "services"
-    ]
-  },
-  {
-    "id": "stay-in-sandton",
-    "heading": "Stay in Sandton",
-    "href": "https://www.airbnb.com/s/Sandton/homes?place_id=ChIJFwX0y5hzlR4RTLcevyG9-A0&refinement_paths%5B%5D=%2Fhomes&flexible_trip_lengths%5B%5D=weekend_trip&date_picker_type=FLEXIBLE_DATES&search_type=HOMEPAGE_CAROUSEL_CLICK",
-    "listings": [
-      {
-        "id": "s6-c0",
-        "title": "Room in Sandton",
-        "priceKes": 11716,
-        "nights": "for 2 nights",
-        "rating": "4.82",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s6-c0.webp",
-        "href": "https://www.airbnb.com/rooms/53303683?check_in=2026-12-18&check_out=2026-12-20&photo_id=1861572411&source_impression_id=p3_fd354b91-5c39-4c14-9646-4fb17d147f35_53303683_0&previous_page_section_name=1000"
-      },
-      {
-        "id": "s6-c1",
-        "title": "Apartment in Morningside",
-        "priceKes": 25200,
-        "nights": "for 2 nights",
-        "rating": "4.92",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s6-c1.webp",
-        "href": "https://www.airbnb.com/rooms/1581805311900937613?check_in=2027-01-22&check_out=2027-01-24&photo_id=2450346721&source_impression_id=p3_fd354b91-5c39-4c14-9646-4fb17d147f35_1581805311900937613_1&previous_page_section_name=1000"
-      },
-      {
-        "id": "s6-c2",
-        "title": "Apartment in Sandton",
-        "priceKes": 20263,
-        "nights": "for 2 nights",
-        "rating": "4.92",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s6-c2.webp",
-        "href": "https://www.airbnb.com/rooms/1776127872080954489?check_in=2027-01-08&check_out=2027-01-10&photo_id=2836777504&source_impression_id=p3_fd354b91-5c39-4c14-9646-4fb17d147f35_1776127872080954489_2&previous_page_section_name=1000"
-      },
-      {
-        "id": "s6-c3",
-        "title": "Apartment in Morningside",
-        "priceKes": 36842,
-        "nights": "for 2 nights",
-        "rating": "4.83",
+        "rating": "4.59",
         "isGuestFavorite": false,
-        "image": "/sites/airbnb/listings/s6-c3.webp",
-        "href": "https://www.airbnb.com/rooms/1204195298315090369?check_in=2026-12-18&check_out=2026-12-20&photo_id=1956396602&source_impression_id=p3_fd354b91-5c39-4c14-9646-4fb17d147f35_1204195298315090369_3&previous_page_section_name=1000"
+        "image": "/sites/airbnb/listings/us-0-3.webp",
+        "href": "https://www.airbnb.com/rooms/1396259429304442081?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_5e07bd14-8a8f-41d1-ac79-cacd97a8717a_0_1396259429304442081_3&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
       },
       {
-        "id": "s6-c4",
-        "title": "Apartment in Sandown",
-        "priceKes": 35542,
+        "id": "us-0-4",
+        "title": "Hotel Xilo Glendale",
+        "priceUsd": 345,
+        "priceKes": 44505,
         "nights": "for 2 nights",
-        "rating": "4.9",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s6-c4.webp",
-        "href": "https://www.airbnb.com/rooms/1765898625484511873?check_in=2026-12-18&check_out=2026-12-20&photo_id=2858916308&source_impression_id=p3_fd354b91-5c39-4c14-9646-4fb17d147f35_1765898625484511873_4&previous_page_section_name=1000"
-      },
-      {
-        "id": "s6-c5",
-        "title": "Apartment in Sandown",
-        "priceKes": 21088,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s6-c5.webp",
-        "href": "https://www.airbnb.com/rooms/1188156297655894069?check_in=2027-01-08&check_out=2027-01-10&photo_id=2887147943&source_impression_id=p3_fd354b91-5c39-4c14-9646-4fb17d147f35_1188156297655894069_5&previous_page_section_name=1000"
-      },
-      {
-        "id": "s6-c6",
-        "title": "Apartment in Hurlingham",
-        "priceKes": 14221,
-        "nights": "for 2 nights",
-        "rating": "4.88",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s6-c6.webp",
-        "href": "https://www.airbnb.com/rooms/17012416?check_in=2026-12-18&check_out=2026-12-20&photo_id=1209514958&source_impression_id=p3_fd354b91-5c39-4c14-9646-4fb17d147f35_17012416_6&previous_page_section_name=1000"
-      }
-    ],
-    "categories": [
-      "all",
-      "homes",
-      "hotels"
-    ]
-  },
-  {
-    "id": "weekend-getaways-near-you",
-    "heading": "Weekend getaways near you",
-    "href": "https://www.airbnb.com/s/homes?location_search=NEARBY&refinement_paths%5B%5D=%2Fhomes&flexible_trip_lengths%5B%5D=weekend_trip&date_picker_type=FLEXIBLE_DATES&flexible_trip_dates%5B%5D=december&flexible_trip_dates%5B%5D=january&drive_time_ring=true&center_lat=-0.1074522085641399&center_lng=34.751980708211775&room_types%5B%5D=Entire%20home%2Fapt&property_type_ids_to_filter_out%5B%5D=34&property_type_ids_to_filter_out%5B%5D=58&property_type_ids_to_filter_out%5B%5D=32&property_type_ids_to_filter_out%5B%5D=15&property_type_ids_to_filter_out%5B%5D=16&min_bathrooms=1&price_min=0&price_max=65041&price_filter_input_type=0&search_type=HOMEPAGE_CAROUSEL_CLICK",
-    "listings": [
-      {
-        "id": "s7-c0",
-        "title": "Cabin in Eburru",
-        "priceKes": 40210,
-        "nights": "for 2 nights",
-        "rating": "4.94",
+        "rating": "4.24",
         "isGuestFavorite": false,
-        "image": "/sites/airbnb/listings/s7-c0.webp",
-        "href": "https://www.airbnb.com/rooms/1109540076776322283?check_in=2026-12-11&check_out=2026-12-13&photo_id=1981775837&source_impression_id=p3_d725cc47-01e2-4582-bf73-d5afa3d5ab59_1109540076776322283_0&previous_page_section_name=1000"
+        "image": "/sites/airbnb/listings/us-0-4.webp",
+        "href": "https://www.airbnb.com/rooms/1152191677163619649?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_56bb3fc7-1f91-4fb5-8e06-b164b576a663_1152191677163619649_0&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
       },
       {
-        "id": "s7-c1",
-        "title": "Home in Naivasha",
-        "priceKes": 74148,
-        "nights": "for 2 nights",
-        "rating": "4.94",
-        "isGuestFavorite": false,
-        "image": "/sites/airbnb/listings/s7-c1.webp",
-        "href": "https://www.airbnb.com/rooms/1657842346216478199?check_in=2027-01-22&check_out=2027-01-24&photo_id=2835979699&source_impression_id=p3_d725cc47-01e2-4582-bf73-d5afa3d5ab59_1657842346216478199_1&previous_page_section_name=1000"
-      },
-      {
-        "id": "s7-c2",
-        "title": "Tiny home in Nakuru",
-        "priceKes": 28358,
-        "nights": "for 2 nights",
-        "rating": "4.89",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s7-c2.webp",
-        "href": "https://www.airbnb.com/rooms/51393954?check_in=2027-01-08&check_out=2027-01-10&photo_id=2599251148&source_impression_id=p3_d725cc47-01e2-4582-bf73-d5afa3d5ab59_51393954_2&previous_page_section_name=1000"
-      },
-      {
-        "id": "s7-c3",
-        "title": "Dome in Eburru",
-        "priceKes": 26016,
-        "nights": "for 2 nights",
-        "rating": "5.0",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s7-c3.webp",
-        "href": "https://www.airbnb.com/rooms/1637056805611139619?check_in=2026-12-11&check_out=2026-12-13&photo_id=2551062336&source_impression_id=p3_d725cc47-01e2-4582-bf73-d5afa3d5ab59_1637056805611139619_3&previous_page_section_name=1000"
-      },
-      {
-        "id": "s7-c4",
-        "title": "Cottage in Naivasha",
-        "priceKes": 50733,
-        "nights": "for 2 nights",
-        "rating": "4.97",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s7-c4.webp",
-        "href": "https://www.airbnb.com/rooms/45132525?check_in=2026-12-18&check_out=2026-12-20&photo_id=1058870595&source_impression_id=p3_d725cc47-01e2-4582-bf73-d5afa3d5ab59_45132525_4&previous_page_section_name=1000"
-      },
-      {
-        "id": "s7-c5",
-        "title": "Cottage in Gilgil",
-        "priceKes": 25756,
+        "id": "us-0-5",
+        "title": "Royal Palace Westwood Hotel",
+        "priceUsd": 272,
+        "priceKes": 35088,
         "nights": "for 2 nights",
         "rating": "4.86",
         "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s7-c5.webp",
-        "href": "https://www.airbnb.com/rooms/1715733025401042030?check_in=2026-12-11&check_out=2026-12-13&photo_id=2696311375&source_impression_id=p3_d725cc47-01e2-4582-bf73-d5afa3d5ab59_1715733025401042030_5&previous_page_section_name=1000"
+        "image": "/sites/airbnb/listings/us-0-5.webp",
+        "href": "https://www.airbnb.com/rooms/1758294801804452751?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_56bb3fc7-1f91-4fb5-8e06-b164b576a663_1758294801804452751_1&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
       },
       {
-        "id": "s7-c6",
-        "title": "Home in Naivasha",
-        "priceKes": 55936,
+        "id": "us-0-6",
+        "title": "Le Parc at Melrose",
+        "priceUsd": 406,
+        "priceKes": 52374,
         "nights": "for 2 nights",
-        "rating": "4.94",
+        "rating": "4.81",
         "isGuestFavorite": false,
-        "image": "/sites/airbnb/listings/s7-c6.webp",
-        "href": "https://www.airbnb.com/rooms/1547817634656007961?check_in=2026-12-11&check_out=2026-12-13&photo_id=2396466448&source_impression_id=p3_d725cc47-01e2-4582-bf73-d5afa3d5ab59_1547817634656007961_6&previous_page_section_name=1000"
+        "image": "/sites/airbnb/listings/us-0-6.webp",
+        "href": "https://www.airbnb.com/rooms/1087045234450663419?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_56bb3fc7-1f91-4fb5-8e06-b164b576a663_1087045234450663419_2&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
       },
       {
-        "id": "s7-c7",
-        "title": "Tower in Naivasha",
-        "priceKes": 45333,
+        "id": "us-0-7",
+        "title": "Lexen Hotel-North Hollywood Near Universal",
+        "priceUsd": 253,
+        "priceKes": 32637,
         "nights": "for 2 nights",
-        "rating": "4.98",
-        "isGuestFavorite": true,
-        "image": "/sites/airbnb/listings/s7-c7.webp",
-        "href": "https://www.airbnb.com/rooms/1235529440343632538?check_in=2027-01-29&check_out=2027-01-31&photo_id=2305062057&source_impression_id=p3_d725cc47-01e2-4582-bf73-d5afa3d5ab59_1235529440343632538_7&previous_page_section_name=1000"
+        "rating": "4.77",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-0-7.webp",
+        "href": "https://www.airbnb.com/rooms/1765437756884837321?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_b93a97d9-6276-4ed0-bd8f-92e835ca171b_56bb3fc7-1f91-4fb5-8e06-b164b576a663_1765437756884837321_3&previous_page_section_name=1000&federated_search_id=b93a97d9-6276-4ed0-bd8f-92e835ca171b"
       }
+    ]
+  },
+  {
+    "id": "stay-in-new-york",
+    "heading": "Stay in New York",
+    "href": "https://www.airbnb.com/s/New-York--NY/homes",
+    "categories": [
+      "all",
+      "homes",
+      "hotels"
     ],
+    "listings": [
+      {
+        "id": "us-1-0",
+        "title": "Now Now NoHo: Hotel for Solo Travelers",
+        "priceUsd": 449,
+        "priceKes": 57921,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-1-0.webp",
+        "href": "https://www.airbnb.com/rooms/1790611717676371397?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_fdb5d7d5-7eed-4306-aaf7-3921dfbd1840_0_1790611717676371397_0&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+      },
+      {
+        "id": "us-1-1",
+        "title": "Pod 39",
+        "priceUsd": 108,
+        "priceKes": 13932,
+        "nights": "for 2 nights",
+        "rating": "4.77",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-1-1.webp",
+        "href": "https://www.airbnb.com/rooms/1249885513565135493?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_fdb5d7d5-7eed-4306-aaf7-3921dfbd1840_0_1249885513565135493_1&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+      },
+      {
+        "id": "us-1-2",
+        "title": "Room in West New York",
+        "priceUsd": 273,
+        "priceKes": 35217,
+        "nights": "for 2 nights",
+        "rating": "4.93",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-1-2.webp",
+        "href": "https://www.airbnb.com/rooms/1705360005272831740?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_fdb5d7d5-7eed-4306-aaf7-3921dfbd1840_0_1705360005272831740_2&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+      },
+      {
+        "id": "us-1-3",
+        "title": "Room in Bronx",
+        "priceUsd": 171,
+        "priceKes": 22059,
+        "nights": "for 2 nights",
+        "rating": "4.77",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-1-3.webp",
+        "href": "https://www.airbnb.com/rooms/1359702695327440866?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_fdb5d7d5-7eed-4306-aaf7-3921dfbd1840_0_1359702695327440866_3&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+      },
+      {
+        "id": "us-1-4",
+        "title": "Nesva Hotel",
+        "priceUsd": 118,
+        "priceKes": 15222,
+        "nights": "for 2 nights",
+        "rating": "4.65",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-1-4.webp",
+        "href": "https://www.airbnb.com/rooms/1680334994926342747?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_b33022fb-5832-416e-9bf1-1fc13e9226a5_1680334994926342747_0&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+      },
+      {
+        "id": "us-1-5",
+        "title": "Arlo NoMad",
+        "priceUsd": 164,
+        "priceKes": 21156,
+        "nights": "for 2 nights",
+        "rating": "4.86",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-1-5.webp",
+        "href": "https://www.airbnb.com/rooms/1342397129207892343?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_b33022fb-5832-416e-9bf1-1fc13e9226a5_1342397129207892343_1&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+      },
+      {
+        "id": "us-1-6",
+        "title": "Radio City Apartments",
+        "priceUsd": 192,
+        "priceKes": 24768,
+        "nights": "for 2 nights",
+        "rating": "4.8",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-1-6.webp",
+        "href": "https://www.airbnb.com/rooms/1558123678183808059?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_b33022fb-5832-416e-9bf1-1fc13e9226a5_1558123678183808059_2&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+      },
+      {
+        "id": "us-1-7",
+        "title": "Pod Times Square Hotel",
+        "priceUsd": 128,
+        "priceKes": 16512,
+        "nights": "for 2 nights",
+        "rating": "4.69",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-1-7.webp",
+        "href": "https://www.airbnb.com/rooms/1267449405198185516?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_c9767165-7b61-4be8-800b-68e30cf7850e_b33022fb-5832-416e-9bf1-1fc13e9226a5_1267449405198185516_3&previous_page_section_name=1000&federated_search_id=c9767165-7b61-4be8-800b-68e30cf7850e"
+      }
+    ]
+  },
+  {
+    "id": "homes-in-miami-beach",
+    "heading": "Homes in Miami Beach",
+    "href": "https://www.airbnb.com/s/Miami-Beach--FL/homes",
     "categories": [
       "all",
       "homes",
       "experiences"
+    ],
+    "listings": [
+      {
+        "id": "us-2-0",
+        "title": "Hotel Breakwater South Beach",
+        "priceUsd": 533,
+        "priceKes": 68757,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-2-0.webp",
+        "href": "https://www.airbnb.com/rooms/1818361037666202325?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_157e369a-d2c2-4556-94e8-48f5f90490ba_0_1818361037666202325_0&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+      },
+      {
+        "id": "us-2-1",
+        "title": "Apartment in North Beach",
+        "priceUsd": 315,
+        "priceKes": 40635,
+        "nights": "for 2 nights",
+        "rating": "4.73",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-2-1.webp",
+        "href": "https://www.airbnb.com/rooms/33686063?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_157e369a-d2c2-4556-94e8-48f5f90490ba_0_33686063_1&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+      },
+      {
+        "id": "us-2-2",
+        "title": "Apartment in South Beach",
+        "priceUsd": 369,
+        "priceKes": 47601,
+        "nights": "for 2 nights",
+        "rating": "4.66",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-2-2.webp",
+        "href": "https://www.airbnb.com/rooms/1084109351127890192?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_157e369a-d2c2-4556-94e8-48f5f90490ba_0_1084109351127890192_2&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+      },
+      {
+        "id": "us-2-3",
+        "title": "The Abbey Hotel Miami by M11 Collection",
+        "priceUsd": 441,
+        "priceKes": 56889,
+        "nights": "for 2 nights",
+        "rating": "4.71",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-2-3.webp",
+        "href": "https://www.airbnb.com/rooms/1762372002362436222?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_157e369a-d2c2-4556-94e8-48f5f90490ba_0_1762372002362436222_3&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+      },
+      {
+        "id": "us-2-4",
+        "title": "Global Luxury Suites at The Apex Miami",
+        "priceUsd": 547,
+        "priceKes": 70563,
+        "nights": "for 2 nights",
+        "rating": "4.55",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-2-4.webp",
+        "href": "https://www.airbnb.com/rooms/1676094440730930737?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_85e7a1f2-3f4e-41c8-b7a7-4b0e381130c1_1676094440730930737_0&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+      },
+      {
+        "id": "us-2-5",
+        "title": "Uma House by Yurbban South Beach",
+        "priceUsd": 313,
+        "priceKes": 40377,
+        "nights": "for 2 nights",
+        "rating": "4.82",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-2-5.webp",
+        "href": "https://www.airbnb.com/rooms/1671317368114726426?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_85e7a1f2-3f4e-41c8-b7a7-4b0e381130c1_1671317368114726426_1&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+      },
+      {
+        "id": "us-2-6",
+        "title": "Moxy South Beach",
+        "priceUsd": 370,
+        "priceKes": 47730,
+        "nights": "for 2 nights",
+        "rating": "4.47",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-2-6.webp",
+        "href": "https://www.airbnb.com/rooms/1609395346057538950?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_85e7a1f2-3f4e-41c8-b7a7-4b0e381130c1_1609395346057538950_2&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+      },
+      {
+        "id": "us-2-7",
+        "title": "Kenmore Village Hotel, South Beach",
+        "priceUsd": 308,
+        "priceKes": 39732,
+        "nights": "for 2 nights",
+        "rating": "4.5",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-2-7.webp",
+        "href": "https://www.airbnb.com/rooms/1561728825353651044?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_6570dcc4-075a-431f-8b7c-78b58de49cde_85e7a1f2-3f4e-41c8-b7a7-4b0e381130c1_1561728825353651044_3&previous_page_section_name=1000&federated_search_id=6570dcc4-075a-431f-8b7c-78b58de49cde"
+      }
+    ]
+  },
+  {
+    "id": "cabins-in-lake-tahoe",
+    "heading": "Cabins in Lake Tahoe",
+    "href": "https://www.airbnb.com/s/Lake-Tahoe--CA/homes",
+    "categories": [
+      "all",
+      "homes",
+      "experiences"
+    ],
+    "listings": [
+      {
+        "id": "us-3-0",
+        "title": "The Inn at Boatworks",
+        "priceUsd": 525,
+        "priceKes": 67725,
+        "nights": "for 2 nights",
+        "rating": "4.41",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-3-0.webp",
+        "href": "https://www.airbnb.com/rooms/1770965074690027248?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_1366974c-9c4c-4665-b41c-0a8088dd7134_0_1770965074690027248_0&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+      },
+      {
+        "id": "us-3-1",
+        "title": "Cabin in Homewood",
+        "priceUsd": 2020,
+        "priceKes": 260580,
+        "nights": "for 2 nights",
+        "rating": "4.96",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-3-1.webp",
+        "href": "https://www.airbnb.com/rooms/903198065527544567?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_1366974c-9c4c-4665-b41c-0a8088dd7134_0_903198065527544567_1&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+      },
+      {
+        "id": "us-3-2",
+        "title": "Cabin in Carnelian Bay",
+        "priceUsd": 684,
+        "priceKes": 88236,
+        "nights": "for 2 nights",
+        "rating": "4.83",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-3-2.webp",
+        "href": "https://www.airbnb.com/rooms/1204695692070314161?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_1366974c-9c4c-4665-b41c-0a8088dd7134_0_1204695692070314161_2&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+      },
+      {
+        "id": "us-3-3",
+        "title": "Guest suite in Carnelian Bay",
+        "priceUsd": 479,
+        "priceKes": 61791,
+        "nights": "for 2 nights",
+        "rating": "4.95",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-3-3.webp",
+        "href": "https://www.airbnb.com/rooms/20057248?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_1366974c-9c4c-4665-b41c-0a8088dd7134_0_20057248_3&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+      },
+      {
+        "id": "us-3-4",
+        "title": "Hotel Becket, Bw Signature Collection",
+        "priceUsd": 322,
+        "priceKes": 41538,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-3-4.webp",
+        "href": "https://www.airbnb.com/rooms/1801867136694568199?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_b1abf40f-abfc-47f9-b2ba-3a79af925503_1801867136694568199_0&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+      },
+      {
+        "id": "us-3-5",
+        "title": "The Iceberg Tahoe",
+        "priceUsd": 98,
+        "priceKes": 12642,
+        "nights": "for 2 nights",
+        "rating": "4.83",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-3-5.webp",
+        "href": "https://www.airbnb.com/rooms/1755384460282754920?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_b1abf40f-abfc-47f9-b2ba-3a79af925503_1755384460282754920_1&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+      },
+      {
+        "id": "us-3-6",
+        "title": "evo Hotel Tahoe City",
+        "priceUsd": 121,
+        "priceKes": 15609,
+        "nights": "for 2 nights",
+        "rating": "4.61",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-3-6.webp",
+        "href": "https://www.airbnb.com/rooms/1369096913951413692?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_b1abf40f-abfc-47f9-b2ba-3a79af925503_1369096913951413692_2&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+      },
+      {
+        "id": "us-3-7",
+        "title": "Border House at Crystal Bay Casino",
+        "priceUsd": 265,
+        "priceKes": 34185,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-3-7.webp",
+        "href": "https://www.airbnb.com/rooms/1817223724709479596?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_1d4da7f1-37be-4d96-93bf-76632e716620_b1abf40f-abfc-47f9-b2ba-3a79af925503_1817223724709479596_3&previous_page_section_name=1000&federated_search_id=1d4da7f1-37be-4d96-93bf-76632e716620"
+      }
+    ]
+  },
+  {
+    "id": "available-in-austin",
+    "heading": "Available in Austin",
+    "href": "https://www.airbnb.com/s/Austin--TX/homes",
+    "categories": [
+      "all",
+      "homes",
+      "services"
+    ],
+    "listings": [
+      {
+        "id": "us-4-0",
+        "title": "Room in Austin, TX",
+        "priceUsd": 103,
+        "priceKes": 13287,
+        "nights": "for 2 nights",
+        "rating": "4.94",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-4-0.webp",
+        "href": "https://www.airbnb.com/rooms/1248089273154392361?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_4148a169-561a-4135-b826-a8caddbb80ba_0_1248089273154392361_0&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+      },
+      {
+        "id": "us-4-1",
+        "title": "Room in Austin",
+        "priceUsd": 103,
+        "priceKes": 13287,
+        "nights": "for 2 nights",
+        "rating": "4.91",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-4-1.webp",
+        "href": "https://www.airbnb.com/rooms/19789358?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_4148a169-561a-4135-b826-a8caddbb80ba_0_19789358_1&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+      },
+      {
+        "id": "us-4-2",
+        "title": "Room in East Austin",
+        "priceUsd": 162,
+        "priceKes": 20898,
+        "nights": "for 2 nights",
+        "rating": "4.93",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-4-2.webp",
+        "href": "https://www.airbnb.com/rooms/842832610180856120?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_4148a169-561a-4135-b826-a8caddbb80ba_0_842832610180856120_2&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+      },
+      {
+        "id": "us-4-3",
+        "title": "Room in East Austin",
+        "priceUsd": 194,
+        "priceKes": 25026,
+        "nights": "for 2 nights",
+        "rating": "4.89",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-4-3.webp",
+        "href": "https://www.airbnb.com/rooms/23625540?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_4148a169-561a-4135-b826-a8caddbb80ba_0_23625540_3&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+      },
+      {
+        "id": "us-4-4",
+        "title": "Room in East Austin",
+        "priceUsd": 143,
+        "priceKes": 18447,
+        "nights": "for 2 nights",
+        "rating": "4.97",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-4-4.jpg",
+        "href": "https://www.airbnb.com/rooms/22496776?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_4148a169-561a-4135-b826-a8caddbb80ba_0_22496776_4&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+      },
+      {
+        "id": "us-4-5",
+        "title": "Room in Austin",
+        "priceUsd": 146,
+        "priceKes": 18834,
+        "nights": "for 2 nights",
+        "rating": "4.83",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-4-5.webp",
+        "href": "https://www.airbnb.com/rooms/631035761593321688?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_4148a169-561a-4135-b826-a8caddbb80ba_0_631035761593321688_5&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+      },
+      {
+        "id": "us-4-6",
+        "title": "Room in Austin",
+        "priceUsd": 223,
+        "priceKes": 28767,
+        "nights": "for 2 nights",
+        "rating": "4.97",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-4-6.webp",
+        "href": "https://www.airbnb.com/rooms/1706466?check_in=2026-12-17&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_ec7da377-7f35-4e15-af83-5d7785c088f0_1706466_0&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+      },
+      {
+        "id": "us-4-7",
+        "title": "Room in Manor",
+        "priceUsd": 447,
+        "priceKes": 57663,
+        "nights": "for 2 nights",
+        "rating": "4.93",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-4-7.webp",
+        "href": "https://www.airbnb.com/rooms/875313122499747700?check_in=2026-12-19&check_out=2026-12-20&search_mode=regular_search&adults=1&children=0&infants=0&pets=0&source_impression_id=p3_214b7c99-9d1d-4041-a607-0183c783ebe7_ec7da377-7f35-4e15-af83-5d7785c088f0_875313122499747700_1&previous_page_section_name=1000&federated_search_id=214b7c99-9d1d-4041-a607-0183c783ebe7"
+      }
+    ]
+  },
+  {
+    "id": "popular-homes-in-nashville",
+    "heading": "Popular homes in Nashville",
+    "href": "https://www.airbnb.com/s/Nashville--TN/homes",
+    "categories": [
+      "all",
+      "homes",
+      "services"
+    ],
+    "listings": [
+      {
+        "id": "us-5-0",
+        "title": "Millennium Hotel Maxwell House Nashville",
+        "priceUsd": 214,
+        "priceKes": 27606,
+        "nights": "for 2 nights",
+        "rating": "4.4",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-5-0.webp",
+        "href": "https://www.airbnb.com/rooms/1158997087519092992?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_530e3f0b-b01a-4f39-859b-17efa087e7a1_0_1158997087519092992_0&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+      },
+      {
+        "id": "us-5-1",
+        "title": "Sports Illustrated Resorts Nashville",
+        "priceUsd": 399,
+        "priceKes": 51471,
+        "nights": "for 2 nights",
+        "rating": "4.75",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-5-1.webp",
+        "href": "https://www.airbnb.com/rooms/1744894874853739029?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_530e3f0b-b01a-4f39-859b-17efa087e7a1_0_1744894874853739029_1&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+      },
+      {
+        "id": "us-5-2",
+        "title": "Room in Midtown",
+        "priceUsd": 339,
+        "priceKes": 43731,
+        "nights": "for 2 nights",
+        "rating": "4.76",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-5-2.webp",
+        "href": "https://www.airbnb.com/rooms/900868667149617832?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_530e3f0b-b01a-4f39-859b-17efa087e7a1_0_900868667149617832_2&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+      },
+      {
+        "id": "us-5-3",
+        "title": "Harthall Hotel",
+        "priceUsd": 464,
+        "priceKes": 59856,
+        "nights": "for 2 nights",
+        "rating": "4.65",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-5-3.webp",
+        "href": "https://www.airbnb.com/rooms/1544132949876432724?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_530e3f0b-b01a-4f39-859b-17efa087e7a1_0_1544132949876432724_3&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+      },
+      {
+        "id": "us-5-4",
+        "title": "Drury Plaza Hotel Nashville Downtown",
+        "priceUsd": 412,
+        "priceKes": 53148,
+        "nights": "for 2 nights",
+        "rating": "4.88",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-5-4.webp",
+        "href": "https://www.airbnb.com/rooms/1744497424121454062?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_d68936f9-8b66-4e95-a045-afa24af0411e_1744497424121454062_0&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+      },
+      {
+        "id": "us-5-5",
+        "title": "Drift Nashville",
+        "priceUsd": 357,
+        "priceKes": 46053,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-5-5.webp",
+        "href": "https://www.airbnb.com/rooms/1755027354460726581?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_d68936f9-8b66-4e95-a045-afa24af0411e_1755027354460726581_1&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+      },
+      {
+        "id": "us-5-6",
+        "title": "Waymore's Hotel Nashville",
+        "priceUsd": 309,
+        "priceKes": 39861,
+        "nights": "for 2 nights",
+        "rating": "4.82",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-5-6.webp",
+        "href": "https://www.airbnb.com/rooms/1269560799107454439?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_d68936f9-8b66-4e95-a045-afa24af0411e_1269560799107454439_2&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+      },
+      {
+        "id": "us-5-7",
+        "title": "Drakes Creek Inn",
+        "priceUsd": 163,
+        "priceKes": 21027,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-5-7.webp",
+        "href": "https://www.airbnb.com/rooms/1813570484857271906?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_381e02d1-d1ca-4eda-b489-c5c3c2488cd8_d68936f9-8b66-4e95-a045-afa24af0411e_1813570484857271906_3&previous_page_section_name=1000&federated_search_id=381e02d1-d1ca-4eda-b489-c5c3c2488cd8"
+      }
+    ]
+  },
+  {
+    "id": "stay-in-scottsdale",
+    "heading": "Stay in Scottsdale",
+    "href": "https://www.airbnb.com/s/Scottsdale--AZ/homes",
+    "categories": [
+      "all",
+      "homes",
+      "hotels"
+    ],
+    "listings": [
+      {
+        "id": "us-6-0",
+        "title": "The McCormick Scottsdale",
+        "priceUsd": 317,
+        "priceKes": 40893,
+        "nights": "for 2 nights",
+        "rating": "4.54",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-6-0.webp",
+        "href": "https://www.airbnb.com/rooms/1161532439925221567?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_eb007a2c-3c13-455c-a09a-4205c63439fa_0_1161532439925221567_0&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+      },
+      {
+        "id": "us-6-1",
+        "title": "Room in Tempe",
+        "priceUsd": 112,
+        "priceKes": 14448,
+        "nights": "for 2 nights",
+        "rating": "4.93",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-6-1.webp",
+        "href": "https://www.airbnb.com/rooms/14757852?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_eb007a2c-3c13-455c-a09a-4205c63439fa_0_14757852_1&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+      },
+      {
+        "id": "us-6-2",
+        "title": "Condo in Scottsdale",
+        "priceUsd": 253,
+        "priceKes": 32637,
+        "nights": "for 2 nights",
+        "rating": "4.81",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-6-2.webp",
+        "href": "https://www.airbnb.com/rooms/709340852419054733?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_eb007a2c-3c13-455c-a09a-4205c63439fa_0_709340852419054733_2&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+      },
+      {
+        "id": "us-6-3",
+        "title": "Condo in Scottsdale",
+        "priceUsd": 363,
+        "priceKes": 46827,
+        "nights": "for 2 nights",
+        "rating": "4.99",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-6-3.webp",
+        "href": "https://www.airbnb.com/rooms/760309084724739142?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_eb007a2c-3c13-455c-a09a-4205c63439fa_0_760309084724739142_3&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+      },
+      {
+        "id": "us-6-4",
+        "title": "Sonesta Suites Scottsdale Gainey Ranch",
+        "priceUsd": 559,
+        "priceKes": 72111,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-6-4.webp",
+        "href": "https://www.airbnb.com/rooms/1688559213819495454?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_afbe5fd7-e8a7-4270-9f08-aedf48bc34ab_1688559213819495454_0&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+      },
+      {
+        "id": "us-6-5",
+        "title": "Sonesta Select Phoenix Camelback",
+        "priceUsd": 546,
+        "priceKes": 70434,
+        "nights": "for 2 nights",
+        "rating": "4.6",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-6-5.webp",
+        "href": "https://www.airbnb.com/rooms/1715464271860559371?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_afbe5fd7-e8a7-4270-9f08-aedf48bc34ab_1715464271860559371_1&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+      },
+      {
+        "id": "us-6-6",
+        "title": "University Inn Tempe",
+        "priceUsd": 256,
+        "priceKes": 33024,
+        "nights": "for 2 nights",
+        "rating": "4.8",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-6-6.webp",
+        "href": "https://www.airbnb.com/rooms/1791591702549252756?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_afbe5fd7-e8a7-4270-9f08-aedf48bc34ab_1791591702549252756_2&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+      },
+      {
+        "id": "us-6-7",
+        "title": "Sonesta Simply Suites Phoenix Scottsdale",
+        "priceUsd": 271,
+        "priceKes": 34959,
+        "nights": "for 2 nights",
+        "rating": "4.05",
+        "isGuestFavorite": false,
+        "image": "/sites/airbnb/listings/us-6-7.webp",
+        "href": "https://www.airbnb.com/rooms/1714750934100478337?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_16c71805-e785-47fa-ae60-3ce350926a8c_afbe5fd7-e8a7-4270-9f08-aedf48bc34ab_1714750934100478337_3&previous_page_section_name=1000&federated_search_id=16c71805-e785-47fa-ae60-3ce350926a8c"
+      }
+    ]
+  },
+  {
+    "id": "weekend-getaways-in-aspen",
+    "heading": "Weekend getaways in Aspen",
+    "href": "https://www.airbnb.com/s/Aspen--CO/homes",
+    "categories": [
+      "all",
+      "homes",
+      "experiences"
+    ],
+    "listings": [
+      {
+        "id": "us-7-0",
+        "title": "Condo in Snowmass Village",
+        "priceUsd": 1228,
+        "priceKes": 158412,
+        "nights": "for 2 nights",
+        "rating": "4.92",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-7-0.webp",
+        "href": "https://www.airbnb.com/rooms/720342054013327081?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_720342054013327081_0&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+      },
+      {
+        "id": "us-7-1",
+        "title": "Room in Aspen",
+        "priceUsd": 502,
+        "priceKes": 64758,
+        "nights": "for 2 nights",
+        "rating": "4.81",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-7-1.webp",
+        "href": "https://www.airbnb.com/rooms/12754033?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_12754033_1&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+      },
+      {
+        "id": "us-7-2",
+        "title": "Condo in Aspen",
+        "priceUsd": 1515,
+        "priceKes": 195435,
+        "nights": "for 2 nights",
+        "rating": "4.91",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-7-2.webp",
+        "href": "https://www.airbnb.com/rooms/49888499?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_49888499_2&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+      },
+      {
+        "id": "us-7-3",
+        "title": "Condo in Snowmass Village",
+        "priceUsd": 798,
+        "priceKes": 102942,
+        "nights": "for 2 nights",
+        "rating": "4.87",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-7-3.webp",
+        "href": "https://www.airbnb.com/rooms/40584255?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_40584255_3&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+      },
+      {
+        "id": "us-7-4",
+        "title": "Room in Carbondale",
+        "priceUsd": 296,
+        "priceKes": 38184,
+        "nights": "for 2 nights",
+        "rating": "4.95",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-7-4.webp",
+        "href": "https://www.airbnb.com/rooms/715286974471984843?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_715286974471984843_4&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+      },
+      {
+        "id": "us-7-5",
+        "title": "Condo in Snowmass Village",
+        "priceUsd": 863,
+        "priceKes": 111327,
+        "nights": "for 2 nights",
+        "rating": "4.96",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-7-5.webp",
+        "href": "https://www.airbnb.com/rooms/46505050?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_46505050_5&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+      },
+      {
+        "id": "us-7-6",
+        "title": "Room in Carbondale",
+        "priceUsd": 340,
+        "priceKes": 43860,
+        "nights": "for 2 nights",
+        "rating": "4.95",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-7-6.webp",
+        "href": "https://www.airbnb.com/rooms/7305424?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_7305424_6&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+      },
+      {
+        "id": "us-7-7",
+        "title": "Home in Leadville",
+        "priceUsd": 306,
+        "priceKes": 39474,
+        "nights": "for 2 nights",
+        "rating": "5.0",
+        "isGuestFavorite": true,
+        "image": "/sites/airbnb/listings/us-7-7.webp",
+        "href": "https://www.airbnb.com/rooms/1616139737520555319?check_in=2026-12-18&check_out=2026-12-20&search_mode=regular_search&source_impression_id=p3_d3e87818-3100-448c-8aa8-b368cc2ff41a_1407c199-6f30-4f94-b9f2-ca921ed33005_0_1616139737520555319_7&previous_page_section_name=1000&federated_search_id=d3e87818-3100-448c-8aa8-b368cc2ff41a"
+      }
     ]
   }
 ]

@@ -1,0 +1,42 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import {
+  getAllListingIds,
+  getRelatedListings,
+  getRoomById,
+} from "@/lib/airbnb/listings";
+import { RoomDetailPage } from "@/components/sites/airbnb/RoomDetailPage";
+
+export function generateStaticParams() {
+  return getAllListingIds().map((id) => ({ id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const room = getRoomById(id);
+  if (!room) {
+    return { title: "Listing not found | Airbnb" };
+  }
+  return {
+    title: `${room.fullTitle} - Airbnb`,
+    description: `${room.locationLabel} · ${room.rating} rating · ${room.nights}`,
+  };
+}
+
+export default async function RoomPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const room = getRoomById(id);
+  if (!room) {
+    notFound();
+  }
+  const related = getRelatedListings(room.id, room.sectionId);
+  return <RoomDetailPage room={room} relatedListings={related} />;
+}
