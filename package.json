@@ -1,8 +1,8 @@
 {
-  "name": "ai-website-clone-template",
-  "version": "0.6.2",
+  "name": "airbnb-usa-stays",
+  "version": "1.0.0",
   "private": true,
-  "description": "Clone any website into a clean, modern Next.js codebase using AI coding agents",
+  "description": "Airbnb USA Stays — 28 major US cities, 224 HD Superhost homes, interactive USA map, verified accounts, and 80% deposit fast booking.",
   "author": "JCodesMore",
   "license": "MIT",
   "repository": {
@@ -37,11 +37,13 @@
   "dependencies": {
     "@base-ui/react": "^1.3.0",
     "@types/leaflet": "^1.9.23",
+    "@types/nodemailer": "^8.0.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.77.0",
     "next": "16.4.6",
+    "nodemailer": "^10.6.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shadcn": "^4.23.1",

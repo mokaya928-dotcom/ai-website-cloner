@@ -1,4 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import { SESSION_COOKIE, readSessionToken } from "@/lib/airbnb/auth";
+import { sendBookingConfirmationEmails } from "@/lib/airbnb/mailer";
+
+export const runtime = "nodejs";
 
 interface BookingRequest {
   roomId?: string;
@@ -33,8 +37,11 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const guestName = body.guestName?.trim() || "";
-  const guestEmail = body.guestEmail?.trim() || "";
+  const sessionUser = readSessionToken(
+    request.cookies.get(SESSION_COOKIE)?.value
+  );
+  const guestName = sessionUser?.name || body.guestName?.trim() || "";
+  const guestEmail = sessionUser?.email || body.guestEmail?.trim() || "";
   if (!guestName || !guestEmail) {
     return NextResponse.json(
       { error: "Please create an account or sign in before reserving." },
@@ -48,27 +55,52 @@ export async function POST(request: NextRequest) {
   const balanceDueUsd = Math.max(0, totalUsd - depositUsd);
   const confirmationCode = `HM${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
 
+  const checkInLabel = body.checkInLabel ?? "Dec 18, 2026";
+  const checkOutLabel = body.checkOutLabel ?? "Dec 20, 2026";
+  const nights = body.nights ?? 2;
+  const guests = body.guests ?? 2;
+  const city = body.city ?? "United States";
+  const paymentMethod = body.paymentMethod?.trim() || "Card (80% Deposit)";
+
+  const mailResult = await sendBookingConfirmationEmails({
+    confirmationCode,
+    guestName,
+    guestEmail,
+    roomTitle: body.roomTitle,
+    city,
+    checkInLabel,
+    checkOutLabel,
+    nights,
+    guests,
+    totalUsd,
+    depositPercent,
+    depositUsd,
+    balanceDueUsd,
+    paymentMethod,
+  });
+
   return NextResponse.json(
     {
       ok: true,
+      emailSent: mailResult.guestMail.sent,
       booking: {
         id: confirmationCode,
         confirmationCode,
         roomId: body.roomId,
         roomTitle: body.roomTitle,
         roomImage: body.roomImage ?? "/sites/airbnb/listings/us-0-0.webp",
-        city: body.city ?? "United States",
-        checkInLabel: body.checkInLabel ?? "Dec 18, 2026",
-        checkOutLabel: body.checkOutLabel ?? "Dec 20, 2026",
-        nights: body.nights ?? 2,
-        guests: body.guests ?? 2,
+        city,
+        checkInLabel,
+        checkOutLabel,
+        nights,
+        guests,
         totalUsd,
         depositPercent,
         depositUsd,
         balanceDueUsd,
         discountUsd: Math.max(0, Math.round(body.discountUsd ?? 0)),
         promoCode: body.promoCode?.trim().toUpperCase() || undefined,
-        paymentMethod: body.paymentMethod?.trim() || "Card (80% Deposit)",
+        paymentMethod,
         guestName,
         guestEmail,
         status:

@@ -1,4 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { sendSupportInquiryEmail } from "@/lib/airbnb/mailer";
+
+export const runtime = "nodejs";
 
 interface InquiryPayload {
   topic?: string;
@@ -17,6 +20,7 @@ export async function POST(request: NextRequest) {
   }
 
   const topic = body.topic?.trim() || "General";
+  const name = body.name?.trim() || "Guest";
   const email = body.email?.trim() || "";
   const message = body.message?.trim() || "";
 
@@ -28,12 +32,20 @@ export async function POST(request: NextRequest) {
   }
 
   const referenceId = `AB-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+  const mail = await sendSupportInquiryEmail({
+    referenceId,
+    topic,
+    name,
+    email,
+    message,
+  });
 
   return NextResponse.json(
     {
       ok: true,
       referenceId,
       topic,
+      emailSent: mail.sent,
       receivedAt: new Date().toISOString(),
       summary: message
         ? `Received your ${topic} request (${referenceId}).`

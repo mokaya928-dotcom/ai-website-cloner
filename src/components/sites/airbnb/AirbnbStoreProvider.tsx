@@ -4,6 +4,7 @@ import React, {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useSyncExternalStore,
 } from "react";
@@ -35,10 +36,12 @@ export interface SavedTrip {
 }
 
 export interface LocalUser {
+  id?: string;
   name: string;
   contact: string;
   email?: string;
   phone?: string;
+  verified?: boolean;
 }
 
 interface PersistedState {
@@ -146,6 +149,59 @@ export function AirbnbStoreProvider({
 }) {
   const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
+  // Sync client store with real HTTP-only server session on mount
+  useEffect(() => {
+    let cancelled = false;
+    async function syncSession() {
+      try {
+        const res = await fetch("/api/auth/me", { credentials: "same-origin" });
+        if (!res.ok || cancelled) return;
+        const data = (await res.json()) as {
+          authenticated?: boolean;
+          user?: {
+            id: string;
+            name: string;
+            email: string;
+            phone?: string;
+            verified?: boolean;
+          } | null;
+        };
+        if (cancelled) return;
+        if (data.authenticated && data.user) {
+          const serverUser: LocalUser = {
+            id: data.user.id,
+            name: data.user.name,
+            email: data.user.email,
+            contact: data.user.email,
+            phone: data.user.phone,
+            verified: Boolean(data.user.verified),
+          };
+          writeState((prev) => {
+            if (
+              prev.user?.id === serverUser.id &&
+              prev.user?.email === serverUser.email &&
+              prev.user?.name === serverUser.name
+            ) {
+              return prev;
+            }
+            return { ...prev, user: serverUser };
+          });
+        } else {
+          // If local user had a server id that is no longer authenticated, clear it
+          writeState((prev) =>
+            prev.user?.id ? { ...prev, user: null } : prev
+          );
+        }
+      } catch {
+        // offline or unavailable
+      }
+    }
+    void syncSession();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const currency = useMemo(
     () => CURRENCIES.find((c) => c.code === state.currencyCode) ?? CURRENCIES[0],
     [state.currencyCode]
@@ -186,6 +242,12 @@ export function AirbnbStoreProvider({
 
   const signOut = useCallback(() => {
     writeState((prev) => ({ ...prev, user: null }));
+    if (typeof window !== "undefined") {
+      void fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "same-origin",
+      }).catch(() => {});
+    }
   }, []);
 
   const wishlistedIds = useMemo(

@@ -2,11 +2,526 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import {
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Loader2,
+  Mail,
+  ShieldCheck,
+} from "lucide-react";
 import { CloseIcon } from "./icons";
 import { HOST_FIGURINE_ICON } from "@/data/airbnb/catalog";
 import { CURRENCIES } from "@/lib/airbnb/currency";
 import { useAirbnbStore, type LocalUser } from "./AirbnbStoreProvider";
 import type { CurrencyOption } from "@/types/airbnb";
+
+interface AuthFormPanelProps {
+  initialMode?: "signup" | "login";
+  reason?: string;
+  onAuthenticated?: (user: LocalUser) => void;
+  onClose?: () => void;
+}
+
+interface SendCodeResponse {
+  ok?: boolean;
+  error?: string;
+  deliveryMode?: "smtp" | "preview";
+  sender?: string;
+  previewCode?: string;
+  message?: string;
+}
+
+interface AuthApiResponse {
+  ok?: boolean;
+  error?: string;
+  emailSent?: boolean;
+  user?: {
+    id: string;
+    name: string;
+    email: string;
+    phone?: string;
+    verified?: boolean;
+  };
+}
+
+export function AuthFormPanel({
+  initialMode = "signup",
+  reason,
+  onAuthenticated,
+  onClose,
+}: AuthFormPanelProps) {
+  const { user, signIn, signOut } = useAirbnbStore();
+  const [mode, setMode] = useState<"signup" | "login">(initialMode);
+  const [signupStep, setSignupStep] = useState<"details" | "verify">("details");
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [verificationCode, setVerificationCode] = useState("");
+
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [infoMessage, setInfoMessage] = useState<string | null>(null);
+  const [previewCode, setPreviewCode] = useState<string | null>(null);
+  const [senderEmail, setSenderEmail] = useState<string>("marrenrobare928@gmail.com");
+
+  const switchMode = (nextMode: "signup" | "login") => {
+    setMode(nextMode);
+    setSignupStep("details");
+    setError(null);
+    setInfoMessage(null);
+    setPreviewCode(null);
+    setVerificationCode("");
+  };
+
+  const handleRequestCode = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    setError(null);
+    setInfoMessage(null);
+
+    const cleanName = name.trim();
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (cleanName.length < 2) {
+      setError("Please enter your full name (at least 2 characters).");
+      return;
+    }
+    if (!cleanEmail || !cleanEmail.includes("@")) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/auth/send-code", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ email: cleanEmail, name: cleanName }),
+      });
+      const data = (await res.json()) as SendCodeResponse;
+      if (!res.ok || !data.ok) {
+        setError(data.error || "Could not send verification code.");
+        return;
+      }
+
+      if (data.sender) setSenderEmail(data.sender);
+      setPreviewCode(
+        data.deliveryMode === "preview" && data.previewCode
+          ? data.previewCode
+          : null
+      );
+      setInfoMessage(
+        data.message ||
+          `We sent a 6-digit verification code to ${cleanEmail}.`
+      );
+      setSignupStep("verify");
+    } catch {
+      setError("Network error while sending verification code. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleVerifySignup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    const cleanCode = verificationCode.replace(/\D/g, "");
+    if (cleanCode.length !== 6) {
+      setError("Please enter the 6-digit verification code.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim().toLowerCase(),
+          phone: phone.trim() || undefined,
+          password,
+          code: cleanCode,
+        }),
+      });
+      const data = (await res.json()) as AuthApiResponse;
+      if (!res.ok || !data.ok || !data.user) {
+        setError(data.error || "Could not complete account creation.");
+        return;
+      }
+
+      const authedUser: LocalUser = {
+        id: data.user.id,
+        name: data.user.name,
+        email: data.user.email,
+        contact: data.user.email,
+        phone: data.user.phone,
+        verified: Boolean(data.user.verified),
+      };
+      signIn(authedUser);
+      onClose?.();
+      onAuthenticated?.(authedUser);
+    } catch {
+      setError("Network error while creating your account. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !password) {
+      setError("Please enter your email address and password.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ email: cleanEmail, password }),
+      });
+      const data = (await res.json()) as AuthApiResponse;
+      if (!res.ok || !data.ok || !data.user) {
+        setError(data.error || "Invalid email or password.");
+        return;
+      }
+
+      const authedUser: LocalUser = {
+        id: data.user.id,
+        name: data.user.name,
+        email: data.user.email,
+        contact: data.user.email,
+        phone: data.user.phone,
+        verified: Boolean(data.user.verified),
+      };
+      signIn(authedUser);
+      onClose?.();
+      onAuthenticated?.(authedUser);
+    } catch {
+      setError("Network error while signing in. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div>
+      {reason && !user && (
+        <div className="mb-4 rounded-[12px] bg-[#FFF0F3] border border-[#FFD4DD] px-4 py-3 text-[13px] text-[#9F1239] font-medium">
+          {reason}
+        </div>
+      )}
+
+      {!user && (
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-[12px] bg-[#F2F2F2] mb-5">
+          <button
+            type="button"
+            onClick={() => switchMode("signup")}
+            className={`h-9 rounded-[9px] text-[13.5px] font-semibold transition-all cursor-pointer ${
+              mode === "signup"
+                ? "bg-white text-[#222222] shadow-xs"
+                : "text-[#6A6A6A] hover:text-[#222222]"
+            }`}
+          >
+            Create Account
+          </button>
+          <button
+            type="button"
+            onClick={() => switchMode("login")}
+            className={`h-9 rounded-[9px] text-[13.5px] font-semibold transition-all cursor-pointer ${
+              mode === "login"
+                ? "bg-white text-[#222222] shadow-xs"
+                : "text-[#6A6A6A] hover:text-[#222222]"
+            }`}
+          >
+            Log In
+          </button>
+        </div>
+      )}
+
+      <h2 className="text-[21px] font-semibold text-[#222222] mb-4">
+        {user
+          ? `Welcome back, ${user.name}`
+          : mode === "signup"
+            ? signupStep === "verify"
+              ? "Verify your email"
+              : "Join Airbnb USA Stays"
+            : "Welcome back"}
+      </h2>
+
+      {user ? (
+        <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F7F7F7] p-5 text-[14px] text-[#222222] space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-semibold">Signed in as {user.name}</p>
+            {user.verified && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11.5px] font-semibold text-emerald-700">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                Verified
+              </span>
+            )}
+          </div>
+          <p className="text-[#6A6A6A]">
+            Email: {user.email || user.contact}
+            {user.phone ? ` · Phone: ${user.phone}` : ""}. Your session cookie,
+            wishlists, currency preference, and booked trips are saved
+            automatically.
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link
+              href="/trips"
+              onClick={onClose}
+              className="px-4 py-2.5 rounded-[8px] bg-[#222222] text-white font-semibold"
+            >
+              View Trips
+            </Link>
+            <Link
+              href="/wishlists"
+              onClick={onClose}
+              className="px-4 py-2.5 rounded-[8px] border border-[#222222] font-semibold"
+            >
+              View Wishlists
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                signOut();
+                onClose?.();
+              }}
+              className="ml-auto text-[14px] font-semibold text-[#C13515] hover:underline cursor-pointer"
+            >
+              Log out
+            </button>
+          </div>
+        </div>
+      ) : mode === "signup" && signupStep === "verify" ? (
+        <form onSubmit={handleVerifySignup} className="space-y-4">
+          {infoMessage && (
+            <div className="rounded-[12px] bg-[#F7F7F7] border border-[#DDDDDD] px-4 py-3 text-[13px] text-[#222222] flex items-start gap-2.5">
+              <Mail className="w-4 h-4 text-[#E31C5F] shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <p>{infoMessage}</p>
+                <p className="text-[12px] text-[#6A6A6A]">
+                  Sender: <span className="font-medium text-[#222222]">{senderEmail}</span>
+                </p>
+              </div>
+            </div>
+          )}
+
+          {previewCode && (
+            <div className="rounded-[12px] bg-amber-50 border border-amber-200 px-4 py-3 text-[13px] text-amber-950 flex items-center justify-between gap-3">
+              <div>
+                <p className="font-semibold">
+                  Preview code:{" "}
+                  <span className="font-mono tracking-[0.2em] text-[15px]">
+                    {previewCode}
+                  </span>
+                </p>
+                <p className="text-[11.5px] text-amber-800 mt-0.5">
+                  Add Gmail App Password (<code className="font-mono">SMTP_PASS</code>) in{" "}
+                  <code className="font-mono">.env.local</code> for live Gmail delivery.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setVerificationCode(previewCode)}
+                className="shrink-0 px-3 py-1.5 rounded-[8px] bg-amber-900 text-white text-[12px] font-semibold cursor-pointer hover:bg-amber-800"
+              >
+                Auto-fill
+              </button>
+            </div>
+          )}
+
+          {error && (
+            <div className="rounded-[10px] bg-red-50 border border-red-200 px-3.5 py-2.5 text-[13px] text-red-700 font-medium">
+              {error}
+            </div>
+          )}
+
+          <div className="rounded-[12px] border border-[#B0B0B0] px-3.5 py-3">
+            <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
+              6-digit verification code sent to {email}
+            </label>
+            <input
+              type="text"
+              inputMode="numeric"
+              maxLength={6}
+              required
+              autoFocus
+              value={verificationCode}
+              onChange={(e) =>
+                setVerificationCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+              }
+              placeholder="123456"
+              className="w-full text-[22px] tracking-[0.35em] font-mono font-semibold text-[#222222] placeholder:text-[#CCCCCC] focus:outline-none mt-1"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full h-[48px] rounded-[10px] bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[15.5px] font-semibold cursor-pointer hover:opacity-95 transition-opacity disabled:opacity-60 flex items-center justify-center gap-2"
+          >
+            {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+            {reason
+              ? "Verify & Continue to 80% Deposit"
+              : "Verify & Create Account"}
+          </button>
+
+          <div className="flex items-center justify-between text-[13px] pt-1">
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={() => {
+                setSignupStep("details");
+                setError(null);
+              }}
+              className="text-[#6A6A6A] hover:text-[#222222] underline cursor-pointer"
+            >
+              Edit email / details
+            </button>
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={() => void handleRequestCode()}
+              className="font-semibold text-[#222222] hover:underline cursor-pointer"
+            >
+              Resend code
+            </button>
+          </div>
+        </form>
+      ) : (
+        <form
+          onSubmit={mode === "signup" ? handleRequestCode : handleLogin}
+          className="space-y-4"
+        >
+          {error && (
+            <div className="rounded-[10px] bg-red-50 border border-red-200 px-3.5 py-2.5 text-[13px] text-red-700 font-medium">
+              {error}
+            </div>
+          )}
+
+          <div className="rounded-[12px] border border-[#B0B0B0] overflow-hidden divide-y divide-[#DDDDDD]">
+            {mode === "signup" && (
+              <div className="px-3.5 py-2.5">
+                <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
+                  Full name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Alex Morgan"
+                  className="w-full text-[15px] text-[#222222] placeholder:text-[#999999] focus:outline-none mt-0.5"
+                />
+              </div>
+            )}
+
+            <div className="px-3.5 py-2.5">
+              <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
+                Email address * (verification &amp; booking receipts)
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full text-[15px] text-[#222222] placeholder:text-[#999999] focus:outline-none mt-0.5"
+              />
+            </div>
+
+            {mode === "signup" && (
+              <div className="px-3.5 py-2.5">
+                <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
+                  Phone number (United States +1)
+                </label>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+1 (555) 234-5678"
+                  className="w-full text-[15px] text-[#222222] placeholder:text-[#999999] focus:outline-none mt-0.5"
+                />
+              </div>
+            )}
+
+            <div className="px-3.5 py-2.5">
+              <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
+                Password *
+              </label>
+              <div className="flex items-center gap-2 mt-0.5">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  required
+                  minLength={6}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={
+                    mode === "signup"
+                      ? "Create a password (6+ characters)"
+                      : "Enter your password"
+                  }
+                  className="w-full text-[15px] text-[#222222] placeholder:text-[#999999] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="text-[#6A6A6A] hover:text-[#222222] cursor-pointer p-1"
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-4 h-4" />
+                  ) : (
+                    <Eye className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-2 text-[12px] leading-[17px] text-[#6A6A6A]">
+            <ShieldCheck className="w-4 h-4 text-[#222222] shrink-0 mt-0.5" />
+            <span>
+              {mode === "signup"
+                ? "We'll email a 6-digit verification code via Gmail SMTP (marrenrobare928@gmail.com) and hash your password securely on the server."
+                : "Signed sessions are protected with encrypted HTTP-only cookies and scrypt password verification."}
+            </span>
+          </div>
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full h-[48px] rounded-[10px] bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[15.5px] font-semibold cursor-pointer hover:opacity-95 transition-opacity disabled:opacity-60 flex items-center justify-center gap-2"
+          >
+            {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+            {mode === "signup"
+              ? "Send 6-Digit Verification Code"
+              : reason
+                ? "Log In & Continue to 80% Deposit"
+                : "Log In"}
+          </button>
+        </form>
+      )}
+    </div>
+  );
+}
 
 interface AuthModalProps {
   open: boolean;
@@ -21,12 +536,7 @@ export function AuthModal({
   reason,
   onAuthenticated,
 }: AuthModalProps) {
-  const { user, signIn, signOut } = useAirbnbStore();
-  const [mode, setMode] = useState<"signup" | "login">("signup");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [password, setPassword] = useState("");
+  const { user } = useAirbnbStore();
 
   if (!open) return null;
 
@@ -52,198 +562,16 @@ export function AuthModal({
             <CloseIcon className="w-3.5 h-3.5" />
           </button>
           <span className="text-[16px] font-semibold text-[#222222]">
-            {user
-              ? "Your account"
-              : mode === "signup"
-                ? "Create your account"
-                : "Log in to your account"}
+            {user ? "Your account" : "Log in or sign up"}
           </span>
         </div>
 
         <div className="p-6">
-          {reason && !user && (
-            <div className="mb-4 rounded-[12px] bg-[#FFF0F3] border border-[#FFD4DD] px-4 py-3 text-[13px] text-[#9F1239] font-medium">
-              {reason}
-            </div>
-          )}
-
-          {!user && (
-            <div className="grid grid-cols-2 gap-1 p-1 rounded-[12px] bg-[#F2F2F2] mb-5">
-              <button
-                type="button"
-                onClick={() => setMode("signup")}
-                className={`h-9 rounded-[9px] text-[13.5px] font-semibold transition-all cursor-pointer ${
-                  mode === "signup"
-                    ? "bg-white text-[#222222] shadow-xs"
-                    : "text-[#6A6A6A] hover:text-[#222222]"
-                }`}
-              >
-                Create Account
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode("login")}
-                className={`h-9 rounded-[9px] text-[13.5px] font-semibold transition-all cursor-pointer ${
-                  mode === "login"
-                    ? "bg-white text-[#222222] shadow-xs"
-                    : "text-[#6A6A6A] hover:text-[#222222]"
-                }`}
-              >
-                Log In
-              </button>
-            </div>
-          )}
-
-          <h2 className="text-[21px] font-semibold text-[#222222] mb-4">
-            {user
-              ? `Welcome back, ${user.name}`
-              : mode === "signup"
-                ? "Join Airbnb USA in 15 seconds"
-                : "Welcome back"}
-          </h2>
-
-          {user ? (
-            <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F7F7F7] p-5 text-[14px] text-[#222222] space-y-3">
-              <p className="font-semibold">Signed in as {user.name}</p>
-              <p className="text-[#6A6A6A]">
-                Email / Contact: {user.email || user.contact}. Your wishlists,
-                currency preference, and booked trips are saved automatically in
-                this browser.
-              </p>
-              <div className="flex items-center gap-3 pt-2">
-                <Link
-                  href="/trips"
-                  onClick={onClose}
-                  className="px-4 py-2.5 rounded-[8px] bg-[#222222] text-white font-semibold"
-                >
-                  View Trips
-                </Link>
-                <Link
-                  href="/wishlists"
-                  onClick={onClose}
-                  className="px-4 py-2.5 rounded-[8px] border border-[#222222] font-semibold"
-                >
-                  View Wishlists
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => {
-                    signOut();
-                    onClose();
-                  }}
-                  className="ml-auto text-[14px] font-semibold text-[#C13515] hover:underline cursor-pointer"
-                >
-                  Log out
-                </button>
-              </div>
-            </div>
-          ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const cleanEmail = email.trim();
-                const derivedName =
-                  name.trim() ||
-                  (cleanEmail.includes("@")
-                    ? cleanEmail.split("@")[0]
-                    : "Traveler");
-                const newUser: LocalUser = {
-                  name: derivedName,
-                  contact: cleanEmail || phone.trim() || "+1 (555) 010-2026",
-                  email: cleanEmail || undefined,
-                  phone: phone.trim() || undefined,
-                };
-                signIn(newUser);
-                onClose();
-                onAuthenticated?.(newUser);
-              }}
-              className="space-y-4"
-            >
-              <div className="rounded-[12px] border border-[#B0B0B0] overflow-hidden divide-y divide-[#DDDDDD]">
-                {mode === "signup" && (
-                  <div className="px-3.5 py-2.5">
-                    <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
-                      Full name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Alex Morgan"
-                      className="w-full text-[15px] text-[#222222] placeholder:text-[#999999] focus:outline-none mt-0.5"
-                    />
-                  </div>
-                )}
-
-                <div className="px-3.5 py-2.5">
-                  <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
-                    Email address * (for booking confirmation & deposit receipt)
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="alex@example.com"
-                    className="w-full text-[15px] text-[#222222] placeholder:text-[#999999] focus:outline-none mt-0.5"
-                  />
-                </div>
-
-                {mode === "signup" && (
-                  <div className="px-3.5 py-2.5">
-                    <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
-                      Phone number (United States +1)
-                    </label>
-                    <input
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+1 (555) 234-5678"
-                      className="w-full text-[15px] text-[#222222] placeholder:text-[#999999] focus:outline-none mt-0.5"
-                    />
-                  </div>
-                )}
-
-                <div className="px-3.5 py-2.5">
-                  <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
-                    Password *
-                  </label>
-                  <input
-                    type="password"
-                    required
-                    minLength={4}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder={
-                      mode === "signup"
-                        ? "Create a password (4+ chars)"
-                        : "Enter your password"
-                    }
-                    className="w-full text-[15px] text-[#222222] placeholder:text-[#999999] focus:outline-none mt-0.5"
-                  />
-                </div>
-              </div>
-
-              <p className="text-[12px] leading-[17px] text-[#6A6A6A]">
-                Your account secures your 80% deposit reservation, confirmation
-                code, wishlists, and trip receipts across devices and refreshes.
-              </p>
-
-              <button
-                type="submit"
-                className="w-full h-[48px] rounded-[10px] bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[15.5px] font-semibold cursor-pointer hover:opacity-95 transition-opacity"
-              >
-                {mode === "signup"
-                  ? reason
-                    ? "Create Account & Continue to 80% Deposit"
-                    : "Create Account"
-                  : reason
-                    ? "Log In & Continue to 80% Deposit"
-                    : "Log In"}
-              </button>
-            </form>
-          )}
+          <AuthFormPanel
+            reason={reason}
+            onAuthenticated={onAuthenticated}
+            onClose={onClose}
+          />
         </div>
       </div>
     </div>
@@ -312,7 +640,9 @@ export function LanguageCurrencyModal({
                       : "border-transparent hover:bg-[#F7F7F7]"
                   }`}
                 >
-                  <span className="text-[14px] font-medium text-[#222222]">{c.name}</span>
+                  <span className="text-[14px] font-medium text-[#222222]">
+                    {c.name}
+                  </span>
                   <span className="text-[14px] text-[#6A6A6A]">
                     {c.code} – {c.symbol.trim()}
                   </span>
@@ -362,9 +692,21 @@ export function BecomeHostModal({ open, onClose }: HostModalProps) {
 
         <div className="grid grid-cols-3 gap-3 mb-6">
           {[
-            { label: "Home", icon: "/sites/airbnb/icons/nav-icon-0.webp", href: "/info/airbnb-your-home" },
-            { label: "Experience", icon: "/sites/airbnb/icons/nav-icon-3.webp", href: "/info/airbnb-your-experience" },
-            { label: "Service", icon: "/sites/airbnb/icons/nav-icon-2.webp", href: "/info/airbnb-your-service" },
+            {
+              label: "Home",
+              icon: "/sites/airbnb/icons/nav-icon-0.webp",
+              href: "/info/airbnb-your-home",
+            },
+            {
+              label: "Experience",
+              icon: "/sites/airbnb/icons/nav-icon-3.webp",
+              href: "/info/airbnb-your-experience",
+            },
+            {
+              label: "Service",
+              icon: "/sites/airbnb/icons/nav-icon-2.webp",
+              href: "/info/airbnb-your-service",
+            },
           ].map((opt) => (
             <Link
               key={opt.label}
@@ -373,7 +715,9 @@ export function BecomeHostModal({ open, onClose }: HostModalProps) {
               className="flex flex-col items-center justify-center gap-3 p-5 rounded-[16px] border border-[#DDDDDD] hover:border-[#222222] transition-colors"
             >
               <img src={opt.icon} alt="" className="w-14 h-14 object-contain" />
-              <span className="text-[15px] font-semibold text-[#222222]">{opt.label}</span>
+              <span className="text-[15px] font-semibold text-[#222222]">
+                {opt.label}
+              </span>
             </Link>
           ))}
         </div>
@@ -382,7 +726,11 @@ export function BecomeHostModal({ open, onClose }: HostModalProps) {
           <div className="text-[13px] text-[#6A6A6A]">
             It&apos;s easy to start hosting and earn extra income.
           </div>
-          <img src={HOST_FIGURINE_ICON} alt="" className="w-10 h-10 object-contain shrink-0" />
+          <img
+            src={HOST_FIGURINE_ICON}
+            alt=""
+            className="w-10 h-10 object-contain shrink-0"
+          />
         </div>
       </div>
     </div>

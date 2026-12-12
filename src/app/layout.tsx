@@ -4,9 +4,9 @@ import { TawkChat } from "@/components/sites/airbnb/TawkChat";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Airbnb | Vacation rentals, cabins, beach houses, & more",
+  title: "Airbnb USA Stays | Vacation rentals, cabins, beach houses & more",
   description:
-    "Get an Airbnb for every kind of trip → 8 million vacation rentals → 2 million Guest Favorites → 220+ countries and regions worldwide.",
+    "Discover 224 verified Superhost vacation homes across 28 major US cities with interactive map search, verified accounts, and 80% deposit fast booking.",
 };
 
 export default function RootLayout({

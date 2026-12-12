@@ -310,7 +310,7 @@ export function generateAiSupportReply(input: AiChatRequest): AiChatResponse {
 
     return {
       reply:
-        "Most of our 128 USA Superhost homes feature **contactless self check-in** (3:00 PM check-in / 11:00 AM check-out), fast Wi-Fi, full kitchens, and free or dedicated parking. If you need early check-in, pet-friendly confirmation, or specific accessibility features, I can connect you with our live team right now.",
+        "Most of our 224 USA Superhost homes feature **contactless self check-in** (3:00 PM check-in / 11:00 AM check-out), fast Wi-Fi, full kitchens, and free or dedicated parking. If you need early check-in, pet-friendly confirmation, or specific accessibility features, I can connect you with our live team right now.",
       recommendations: [],
       quickReplies: [
         "Find stays in Austin",
@@ -390,7 +390,7 @@ export function generateAiSupportReply(input: AiChatRequest): AiChatResponse {
     }
 
     return {
-      reply: `I didn't find an exact match for that filter, but we cover 16 major US hubs (Los Angeles, New York, Miami, Austin, Chicago, Honolulu, Denver, Seattle, Nashville, and more) plus 50-state map search! Want to try another city or connect with a live agent to source the perfect stay?`,
+      reply: `I didn't find an exact match for that filter, but we cover 28 major US hubs (Los Angeles, New York, Miami, Las Vegas, Orlando, Denver, Atlanta, Dallas, Houston, Washington D.C., Austin, Chicago, Honolulu, Seattle, Nashville, and more) plus 50-state map search! Want to try another city or connect with a live agent to source the perfect stay?`,
       recommendations: [],
       quickReplies: [
         "Stays in Miami",
@@ -452,7 +452,7 @@ export function generateAiSupportReply(input: AiChatRequest): AiChatResponse {
 
   return {
     reply:
-      "Thanks for reaching out! I can help you search stays across 16+ major US cities, estimate trip totals, or answer check-in and cancellation questions. If you'd prefer to speak directly with a live Customer Support agent right now, click **Connect to Live Agent** below and I'll pass your message straight to them!",
+      "Thanks for reaching out! I can help you search stays across 28 major US cities, estimate trip totals, or answer check-in and cancellation questions. If you'd prefer to speak directly with a live Customer Support agent right now, click **Connect to Live Agent** below and I'll pass your message straight to them!",
     recommendations: [],
     quickReplies: [
       "Stays in Los Angeles",

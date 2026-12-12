@@ -68,7 +68,7 @@ const DEFAULT_TAWK_WIDGET_ID = "1k9jgq4ej";
 
 const SUPPORT_EMAIL =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() ||
-  "support@usastays-concierge.com";
+  "marrenrobare928@gmail.com";
 const TELEGRAM_USERNAME = (
   process.env.NEXT_PUBLIC_TELEGRAM_USERNAME?.trim() || "usastays_support"
 ).replace(/^@/, "");
@@ -110,7 +110,7 @@ const DEFAULT_QUICK_REPLIES = [
 const HOME_HELP_TOPICS = [
   {
     title: "Find top USA stays by city",
-    subtitle: "Search 128 Superhost homes across 16+ US hubs",
+    subtitle: "Search 224 Superhost homes across 28 US hubs",
     prompt: "Recommend top USA stays in Miami or New York",
   },
   {
