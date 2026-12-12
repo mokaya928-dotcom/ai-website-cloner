@@ -30,7 +30,7 @@ async function geocodeUsQuery(
       `https://nominatim.openstreetmap.org/search?countrycodes=us&format=json&addressdetails=1&limit=1&q=${encodeURIComponent(q)}`,
       {
         signal: controller.signal,
-        headers: { "User-Agent": "AirbnbUSAClone/1.0 (Next.js App)" },
+        headers: { "User-Agent": "HavenUSAStays/1.0 (Next.js App)" },
       }
     );
     if (!res.ok) return undefined;

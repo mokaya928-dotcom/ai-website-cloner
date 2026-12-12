@@ -173,7 +173,7 @@ export const VERTICAL_SECTIONS: ListingSection[] = [
   },
   {
     id: "top-experiences-usa",
-    heading: "Airbnb Originals & Experiences in the US",
+    heading: "HavenUSA Originals & Experiences in the US",
     href: "/s/top-experiences-usa",
     categories: ["experiences"],
     city: "Los Angeles",
@@ -339,7 +339,7 @@ export const VERTICAL_SECTIONS: ListingSection[] = [
   },
   {
     id: "curated-services-usa",
-    heading: "Airbnb Services in top US cities",
+    heading: "HavenUSA Concierge Services in top US cities",
     href: "/s/curated-services-usa",
     categories: ["services"],
     city: "Los Angeles",

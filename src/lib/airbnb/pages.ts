@@ -9,7 +9,7 @@ const EXTRA_SLUGS: { slug: string; title: string; category: InfoCategory }[] = [
   { slug: "privacy", title: "Privacy", category: "Legal" },
   { slug: "terms", title: "Terms", category: "Legal" },
   { slug: "privacy-choices", title: "Your Privacy Choices", category: "Legal" },
-  { slug: "mobile-app", title: "Airbnb Mobile App", category: "Airbnb" },
+  { slug: "mobile-app", title: "HavenUSA Mobile App", category: "HavenUSA Stays" },
 ];
 
 export function getAllInfoPages(): InfoPageData[] {

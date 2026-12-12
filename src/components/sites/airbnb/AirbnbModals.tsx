@@ -320,7 +320,7 @@ export function AuthFormPanel({
           : mode === "signup"
             ? signupStep === "verify"
               ? "Verify your email"
-              : "Join Airbnb USA Stays"
+              : "Join HavenUSA Stays"
             : "Welcome back"}
       </h2>
 
@@ -507,7 +507,7 @@ export function AuthFormPanel({
                 <code className="font-mono">GOOGLE_CLIENT_SECRET</code> in Vercel /{" "}
                 <code className="font-mono">.env.local</code> with callback URI{" "}
                 <code className="font-mono break-all">
-                  https://airbnb-usa-stays.vercel.app/api/auth/google/callback
+                  https://haven-usa-stays.vercel.app/api/auth/google/callback
                 </code>
                 .
               </p>

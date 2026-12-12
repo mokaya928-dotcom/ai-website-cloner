@@ -779,7 +779,7 @@ export const INSPIRATION_TABS: InspirationTab[] = [
   },
   {
     "id": "airbnb-friendly",
-    "label": "Airbnb-friendly apartments",
+    "label": "Long-stay apartments",
     "items": [
       {
         "title": "Atlanta Metro",
@@ -888,7 +888,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
         "href": "/info/get-help-with-a-safety-issue"
       },
       {
-        "label": "AirCover",
+        "label": "HavenShield Protection",
         "href": "/info/aircover"
       },
       {
@@ -917,23 +917,23 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     "heading": "Hosting",
     "links": [
       {
-        "label": "Airbnb your home",
+        "label": "List your home",
         "href": "/info/airbnb-your-home"
       },
       {
-        "label": "Airbnb your hotel",
+        "label": "List your hotel",
         "href": "/info/airbnb-your-hotel"
       },
       {
-        "label": "Airbnb your experience",
+        "label": "Host an experience",
         "href": "/info/airbnb-your-experience"
       },
       {
-        "label": "Airbnb your service",
+        "label": "Offer a guest service",
         "href": "/info/airbnb-your-service"
       },
       {
-        "label": "AirCover for Hosts",
+        "label": "HavenShield for Hosts",
         "href": "/info/aircover-for-hosts"
       },
       {
@@ -953,7 +953,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
         "href": "/info/hosting-responsibly"
       },
       {
-        "label": "Airbnb-friendly apartments",
+        "label": "Long-stay apartments",
         "href": "/info/airbnb-friendly-apartments"
       },
       {
@@ -971,7 +971,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ]
   },
   {
-    "heading": "Airbnb",
+    "heading": "HavenUSA Stays",
     "links": [
       {
         "label": "2026 Summer Release",
@@ -1002,7 +1002,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
         "href": "/info/refer-a-friend-to-try-services"
       },
       {
-        "label": "Airbnb.org emergency stays",
+        "label": "HavenUSA community relief stays",
         "href": "/info/airbnb-org-emergency-stays"
       }
     ]

@@ -15,10 +15,10 @@ export async function generateMetadata({
   const { sectionId } = await params;
   const section = getSectionById(sectionId);
   if (!section) {
-    return { title: "Stays | Airbnb" };
+    return { title: "Stays | HavenUSA Stays" };
   }
   return {
-    title: `${section.heading} | Airbnb`,
+    title: `${section.heading} | HavenUSA Stays`,
     description: `Browse ${section.listings.length} stays in ${section.heading}.`,
   };
 }

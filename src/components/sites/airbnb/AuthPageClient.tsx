@@ -17,7 +17,7 @@ export function AuthPageClient({ initialMode }: AuthPageClientProps) {
   return (
     <div className="min-h-screen bg-[#F7F7F7] flex flex-col">
       <header className="h-[72px] bg-white border-b border-[#EBEBEB] px-6 flex items-center justify-between">
-        <Link href="/" aria-label="Airbnb USA Stays home" className="flex items-center">
+        <Link href="/" aria-label="HavenUSA Stays home" className="flex items-center">
           <AirbnbLogo className="h-8 text-[#FF385C]" />
         </Link>
         <Link
@@ -34,8 +34,8 @@ export function AuthPageClient({ initialMode }: AuthPageClientProps) {
           <div className="flex items-center justify-center h-[60px] border-b border-[#EBEBEB] px-6">
             <span className="text-[16px] font-semibold text-[#222222]">
               {initialMode === "signup"
-                ? "Create your Airbnb USA Stays account"
-                : "Log in to Airbnb USA Stays"}
+                ? "Create your HavenUSA Stays account"
+                : "Log in to HavenUSA Stays"}
             </span>
           </div>
           <div className="p-6 sm:p-7">

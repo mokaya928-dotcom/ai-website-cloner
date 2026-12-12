@@ -310,7 +310,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
           {/* Logo back to local home */}
           <Link
             href="/"
-            aria-label="Airbnb homepage"
+            aria-label="HavenUSA Stays homepage"
             className="text-[#FF385C] flex items-center shrink-0"
           >
             <AirbnbLogo className="w-[102px] h-[32px]" />
@@ -578,7 +578,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                 </div>
 
                 <p className="text-[15px] font-medium leading-[20px] text-[#222222] max-w-[260px]">
-                  One of the most loved homes on Airbnb, according to guests
+                  One of the most loved homes on HavenUSA Stays, according to guests
                 </p>
 
                 <div className="flex items-center gap-6 shrink-0">
@@ -1071,7 +1071,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               <div className="mt-3.5 flex items-center justify-center gap-3 text-[11.5px] text-[#6A6A6A]">
                 <span className="inline-flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#22C55E]" />
-                  AirCover
+                  HavenShield Protection
                 </span>
                 <span>·</span>
                 <span>48h free cancel</span>

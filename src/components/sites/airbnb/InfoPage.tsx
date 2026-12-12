@@ -98,7 +98,7 @@ export function InfoPage({ page }: InfoPageProps) {
       {/* Compact Header */}
       <header className="sticky top-0 z-40 bg-white border-b border-[#EBEBEB]">
         <div className="max-w-[1120px] mx-auto px-6 h-[80px] flex items-center justify-between gap-4">
-          <Link href="/" aria-label="Airbnb homepage" className="text-[#FF385C] shrink-0">
+          <Link href="/" aria-label="HavenUSA Stays homepage" className="text-[#FF385C] shrink-0">
             <AirbnbLogo className="w-[102px] h-[32px]" />
           </Link>
 
@@ -206,7 +206,7 @@ export function InfoPage({ page }: InfoPageProps) {
             {page.interactiveMode === "gift-card" && (
               <div className="rounded-[20px] border border-[#DDDDDD] p-7 bg-gradient-to-br from-[#FF385C] to-[#BD1E59] text-white shadow-sm">
                 <div className="text-[13px] font-semibold uppercase tracking-wider opacity-90 mb-2">
-                  Digital Airbnb Gift Card
+                  Digital HavenUSA Stays Gift Card
                 </div>
                 <div className="text-[42px] font-semibold mb-4">${giftAmount} USD</div>
                 <div className="flex flex-wrap gap-2">

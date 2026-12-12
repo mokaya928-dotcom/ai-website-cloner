@@ -243,7 +243,7 @@ export function generateAiSupportReply(input: AiChatRequest): AiChatResponse {
         recommendations: picks,
         quickReplies: [
           "Show luxury stays",
-          "What's included with AirCover?",
+          "What's included with HavenShield?",
           "Talk to a live agent",
         ],
         suggestHandoff: false,
@@ -457,7 +457,7 @@ export function generateAiSupportReply(input: AiChatRequest): AiChatResponse {
     quickReplies: [
       "Stays in Los Angeles",
       "Stays in Miami",
-      "Cancellation & AirCover",
+      "Cancellation & HavenShield",
       "Talk to a live agent",
     ],
     suggestHandoff: true,

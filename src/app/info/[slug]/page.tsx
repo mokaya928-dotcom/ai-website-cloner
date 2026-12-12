@@ -14,9 +14,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const page = getInfoPageBySlug(slug);
-  if (!page) return { title: "Airbnb" };
+  if (!page) return { title: "HavenUSA Stays" };
   return {
-    title: `${page.title} | Airbnb`,
+    title: `${page.title} | HavenUSA Stays`,
     description: page.description,
   };
 }

@@ -38,7 +38,7 @@ async function queryUsGeocoder(q: string): Promise<LocationSuggestion[]> {
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        "User-Agent": "AirbnbUSAClone/1.0 (Next.js App)",
+        "User-Agent": "HavenUSAStays/1.0 (Next.js App)",
         "Accept-Language": "en-US,en;q=0.9",
       },
       next: { revalidate: 3600 },

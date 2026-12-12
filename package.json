@@ -1,8 +1,8 @@
 {
-  "name": "airbnb-usa-stays",
+  "name": "haven-usa-stays",
   "version": "1.0.0",
   "private": true,
-  "description": "Airbnb USA Stays — 28 major US cities, 224 HD Superhost homes, interactive USA map, verified accounts, and 80% deposit fast booking.",
+  "description": "HavenUSA Stays — 28 major US cities, 224 verified Superhost homes, interactive USA map, verified accounts, and 24h free-hold concierge booking.",
   "author": "JCodesMore",
   "license": "MIT",
   "repository": {

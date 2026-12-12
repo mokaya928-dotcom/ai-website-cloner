@@ -259,7 +259,7 @@ export function AirbnbHeader({
               <button
                 type="button"
                 onClick={onResetAll}
-                aria-label="Airbnb homepage"
+                aria-label="HavenUSA Stays homepage"
                 className="text-[#FF385C] focus:outline-none cursor-pointer flex items-center"
               >
                 <AirbnbLogo className="w-[102px] h-[32px]" />
@@ -988,7 +988,7 @@ export function AirbnbHeader({
                   Get the app
                 </div>
                 <div className="text-[12px] text-[#6A6A6A] leading-[16px] whitespace-nowrap">
-                  The fastest, easiest way to Airbnb
+                  The fastest, easiest way to book with HavenUSA
                 </div>
               </div>
             </div>

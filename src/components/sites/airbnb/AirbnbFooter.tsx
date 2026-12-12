@@ -144,7 +144,7 @@ export function AirbnbFooter({ currency, onOpenCurrency }: AirbnbFooterProps) {
         <div className="flex flex-col-reverse min-[950px]:flex-row items-start min-[950px]:items-center justify-between gap-4">
           {/* Left Legal Links */}
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] leading-[18px] text-[#222222]">
-            <span>© 2026 Airbnb, Inc.</span>
+            <span>© 2026 HavenUSA Stays, Inc.</span>
             <span aria-hidden="true">·</span>
             <Link
               href="/info/privacy"
@@ -191,21 +191,21 @@ export function AirbnbFooter({ currency, onOpenCurrency }: AirbnbFooterProps) {
             <div className="flex items-center gap-5">
               <Link
                 href="/info/newsroom"
-                aria-label="Airbnb Newsroom & Facebook updates"
+                aria-label="HavenUSA Newsroom & Facebook updates"
                 className="text-[#222222] hover:opacity-70 transition-opacity"
               >
                 <FacebookIcon className="w-4 h-4" />
               </Link>
               <Link
                 href="/info/newsroom"
-                aria-label="Airbnb Newsroom & X updates"
+                aria-label="HavenUSA Newsroom & X updates"
                 className="text-[#222222] hover:opacity-70 transition-opacity"
               >
                 <XIcon className="w-4 h-4" />
               </Link>
               <Link
                 href="/info/newsroom"
-                aria-label="Airbnb Newsroom & Instagram updates"
+                aria-label="HavenUSA Newsroom & Instagram updates"
                 className="text-[#222222] hover:opacity-70 transition-opacity"
               >
                 <InstagramIcon className="w-4 h-4" />

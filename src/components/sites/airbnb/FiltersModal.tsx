@@ -250,7 +250,7 @@ export function FiltersModal({
                   Guest favorite
                 </div>
                 <div className="text-[13px] text-[#6A6A6A]">
-                  The most loved US homes on Airbnb, according to guests
+                  The most loved US homes on HavenUSA Stays, according to guests
                 </div>
               </div>
               <span

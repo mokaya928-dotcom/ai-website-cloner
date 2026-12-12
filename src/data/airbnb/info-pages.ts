@@ -1,4 +1,4 @@
-export type InfoCategory = "Support" | "Hosting" | "Airbnb" | "Legal";
+export type InfoCategory = "Support" | "Hosting" | "HavenUSA Stays" | "Legal";
 
 export interface InfoPageSection {
   title: string;
@@ -25,7 +25,7 @@ const CUSTOM_PAGES: Record<string, Partial<InfoPageData>> = {
     highlights: [
       { title: "Managing your reservation", body: "Change dates, update guest counts, or review your check-in instructions anytime before arrival." },
       { title: "Cancellations & refunds", body: "Check your listing's cancellation policy and see instant refund eligibility timelines." },
-      { title: "AirCover protection", body: "Every booking includes free protection against Host cancellations, listing inaccuracies, and check-in issues." },
+      { title: "HavenShield protection", body: "Every booking includes free protection against Host cancellations, listing inaccuracies, and check-in issues." },
     ],
   },
   "get-help-with-a-safety-issue": {
@@ -37,7 +37,7 @@ const CUSTOM_PAGES: Record<string, Partial<InfoPageData>> = {
   "aircover": {
     tagline: "Every booking includes free protection",
     description:
-      "AirCover for guests provides booking protection, check-in guarantee, get-what-you-booked assurance, and a 24-hour safety line on every USA stay.",
+      "HavenShield for guests provides booking protection, check-in guarantee, get-what-you-booked assurance, and a 24-hour safety line on every USA stay.",
     interactiveMode: "support",
     highlights: [
       { title: "Booking Protection Guarantee", body: "If a Host cancels within 30 days of check-in, we help find a similar or better home or provide a full refund." },
@@ -51,8 +51,8 @@ const CUSTOM_PAGES: Record<string, Partial<InfoPageData>> = {
       "List your spare room, cabin, condo, or villa in minutes. Estimate your potential monthly earnings below and submit your home details directly to our backend.",
     interactiveMode: "hosting",
     highlights: [
-      { title: "Airbnb Setup with a Superhost", body: "Get free one-to-one guidance from an experienced Superhost in your US city from first listing to first guest." },
-      { title: "AirCover for Hosts included", body: "Up to $3M in damage protection and $1M in liability insurance on every booking at no extra cost." },
+      { title: "HavenUSA Setup with a Superhost", body: "Get free one-to-one guidance from an experienced Superhost in your US city from first listing to first guest." },
+      { title: "HavenShield for Hosts included", body: "Up to $3M in damage protection and $1M in liability insurance on every booking at no extra cost." },
       { title: "Full pricing & calendar control", body: "Choose your nightly rate, minimum stay, house rules, and exact dates you want to host." },
     ],
   },
@@ -83,7 +83,7 @@ const CUSTOM_PAGES: Record<string, Partial<InfoPageData>> = {
   "gift-cards": {
     tagline: "Give the gift of unforgettable USA stays",
     description:
-      "Airbnb gift cards never expire and can be redeemed toward homes, cabins, beach houses, and experiences across the United States.",
+      "HavenUSA Stays gift cards never expire and can be redeemed toward homes, cabins, beach houses, and experiences across the United States.",
     interactiveMode: "gift-card",
     highlights: [
       { title: "Instant digital delivery", body: "Send by email or text with a custom note for birthdays, weddings, holidays, or thank-yous." },
@@ -119,8 +119,8 @@ const CUSTOM_PAGES: Record<string, Partial<InfoPageData>> = {
     interactiveMode: "general",
   },
   "mobile-app": {
-    category: "Airbnb",
-    tagline: "Get the Airbnb App",
+    category: "HavenUSA Stays",
+    tagline: "Get the HavenUSA App",
     description:
       "Explore curated USA homes, message hosts in real time, and access offline check-in instructions from iOS and Android.",
     interactiveMode: "general",

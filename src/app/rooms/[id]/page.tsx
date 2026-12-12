@@ -19,10 +19,10 @@ export async function generateMetadata({
   const { id } = await params;
   const room = getRoomById(id);
   if (!room) {
-    return { title: "Listing not found | Airbnb" };
+    return { title: "Listing not found | HavenUSA Stays" };
   }
   return {
-    title: `${room.fullTitle} - Airbnb`,
+    title: `${room.fullTitle} — HavenUSA Stays`,
     description: `${room.locationLabel} · ${room.rating} rating · ${room.nights}`,
   };
 }

@@ -17,9 +17,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const detail = getDestinationBySlug(slug);
-  if (!detail) return { title: "Destination | Airbnb" };
+  if (!detail) return { title: "Destination | HavenUSA Stays" };
   return {
-    title: `${detail.destination.title} ${detail.destination.subtitle} | Airbnb`,
+    title: `${detail.destination.title} ${detail.destination.subtitle} | HavenUSA Stays`,
     description: `Explore curated USA Superhost stays inspired by ${detail.destination.title}.`,
   };
 }

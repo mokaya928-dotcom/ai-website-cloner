@@ -3,8 +3,8 @@ import fs from "fs";
 import path from "path";
 import nodemailer from "nodemailer";
 
-const DEFAULT_BRAND_NAME = "USA Stays Concierge";
-const DEFAULT_SITE_URL = "https://airbnb-usa-stays.vercel.app";
+const DEFAULT_BRAND_NAME = "HavenUSA Stays";
+const DEFAULT_SITE_URL = "https://haven-usa-stays.vercel.app";
 
 export interface MailResult {
   sent: boolean;

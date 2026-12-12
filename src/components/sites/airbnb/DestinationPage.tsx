@@ -59,7 +59,7 @@ export function DestinationPage({ initialDetail }: DestinationPageProps) {
     <div className="min-h-screen flex flex-col bg-white text-[#222222]">
       <header className="sticky top-0 z-40 bg-white border-b border-[#EBEBEB]">
         <div className="w-full px-6 min-[950px]:px-10 min-[1200px]:px-12 h-[80px] flex items-center justify-between gap-4">
-          <Link href="/" aria-label="Airbnb homepage" className="text-[#FF385C] shrink-0">
+          <Link href="/" aria-label="HavenUSA Stays homepage" className="text-[#FF385C] shrink-0">
             <AirbnbLogo className="w-[102px] h-[32px]" />
           </Link>
 

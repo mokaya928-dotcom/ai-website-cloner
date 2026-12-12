@@ -20,7 +20,7 @@ export default function TripsPage() {
     <div className="min-h-screen flex flex-col bg-white text-[#222222]">
       <header className="sticky top-0 z-40 bg-white border-b border-[#EBEBEB]">
         <div className="max-w-[1120px] mx-auto px-6 h-[80px] flex items-center justify-between">
-          <Link href="/" aria-label="Airbnb homepage" className="text-[#FF385C]">
+          <Link href="/" aria-label="HavenUSA Stays homepage" className="text-[#FF385C]">
             <AirbnbLogo className="w-[102px] h-[32px]" />
           </Link>
           <div className="flex items-center gap-3">

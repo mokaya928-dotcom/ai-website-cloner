@@ -124,9 +124,9 @@ const HOME_HELP_TOPICS = [
     prompt: "Tell me about check-in times, parking, and amenities",
   },
   {
-    title: "Free cancellation & AirCover",
+    title: "Free cancellation & HavenShield",
     subtitle: "48-hour flexible cancellation & booking protection",
-    prompt: "What is your cancellation policy and AirCover protection?",
+    prompt: "What is your cancellation policy and HavenShield protection?",
   },
 ];
 
@@ -817,7 +817,7 @@ export function TawkChat() {
                 {/* Trust Footer Pill */}
                 <div className="flex items-center justify-center gap-1.5 text-[11.5px] text-[#6A6A6A] pt-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#22C55E]" />
-                  <span>Protected by AirCover · 24/7 USA Booking Support</span>
+                  <span>Protected by HavenShield · 24/7 USA Booking Support</span>
                 </div>
               </div>
             </div>
@@ -1156,7 +1156,7 @@ export function TawkChat() {
                     <div className="flex items-center gap-2.5 pb-2 border-b border-[#F2F2F2]">
                       <img
                         src="/sites/airbnb/email/business-avatar.png"
-                        alt="USA Stays Concierge"
+                        alt="HavenUSA Stays"
                         className="w-9 h-9 rounded-full shrink-0"
                       />
                       <div className="min-w-0">
