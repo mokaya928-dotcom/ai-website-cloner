@@ -41,6 +41,8 @@ export interface LocalUser {
   contact: string;
   email?: string;
   phone?: string;
+  avatar?: string;
+  provider?: "email" | "google";
   verified?: boolean;
 }
 
@@ -61,6 +63,7 @@ interface AirbnbStoreValue {
   addTrip: (trip: SavedTrip) => void;
   cancelTrip: (id: string) => void;
   user: LocalUser | null;
+  googleConfigured: boolean;
   signIn: (u: LocalUser) => void;
   signOut: () => void;
 }
@@ -148,6 +151,7 @@ export function AirbnbStoreProvider({
   children: React.ReactNode;
 }) {
   const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const [googleConfigured, setGoogleConfigured] = React.useState(false);
 
   // Sync client store with real HTTP-only server session on mount
   useEffect(() => {
@@ -158,15 +162,19 @@ export function AirbnbStoreProvider({
         if (!res.ok || cancelled) return;
         const data = (await res.json()) as {
           authenticated?: boolean;
+          googleConfigured?: boolean;
           user?: {
             id: string;
             name: string;
             email: string;
             phone?: string;
+            avatar?: string;
+            provider?: "email" | "google";
             verified?: boolean;
           } | null;
         };
         if (cancelled) return;
+        setGoogleConfigured(Boolean(data.googleConfigured));
         if (data.authenticated && data.user) {
           const serverUser: LocalUser = {
             id: data.user.id,
@@ -174,13 +182,16 @@ export function AirbnbStoreProvider({
             email: data.user.email,
             contact: data.user.email,
             phone: data.user.phone,
+            avatar: data.user.avatar,
+            provider: data.user.provider,
             verified: Boolean(data.user.verified),
           };
           writeState((prev) => {
             if (
               prev.user?.id === serverUser.id &&
               prev.user?.email === serverUser.email &&
-              prev.user?.name === serverUser.name
+              prev.user?.name === serverUser.name &&
+              prev.user?.avatar === serverUser.avatar
             ) {
               return prev;
             }
@@ -266,6 +277,7 @@ export function AirbnbStoreProvider({
       addTrip,
       cancelTrip,
       user: state.user,
+      googleConfigured,
       signIn,
       signOut,
     }),
@@ -279,6 +291,7 @@ export function AirbnbStoreProvider({
       addTrip,
       cancelTrip,
       state.user,
+      googleConfigured,
       signIn,
       signOut,
     ]

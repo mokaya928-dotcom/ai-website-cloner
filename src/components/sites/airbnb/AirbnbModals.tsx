@@ -45,13 +45,36 @@ interface AuthApiResponse {
   };
 }
 
+function GoogleLogoIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.94H1.29v3.1A12 12 0 0 0 12 24z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.29 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.29a12 12 0 0 0 0 10.8l4-3.1z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.6l4 3.1c.94-2.83 3.59-4.94 6.71-4.94z"
+      />
+    </svg>
+  );
+}
+
 export function AuthFormPanel({
   initialMode = "signup",
   reason,
   onAuthenticated,
   onClose,
 }: AuthFormPanelProps) {
-  const { user, signIn, signOut } = useAirbnbStore();
+  const { user, googleConfigured, signIn, signOut } = useAirbnbStore();
   const [mode, setMode] = useState<"signup" | "login">(initialMode);
   const [signupStep, setSignupStep] = useState<"details" | "verify">("details");
 
@@ -63,10 +86,48 @@ export function AuthFormPanel({
   const [verificationCode, setVerificationCode] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleSetupNotice, setGoogleSetupNotice] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    const params = new URLSearchParams(window.location.search);
+    return (
+      params.get("google_setup") === "1" ||
+      params.get("auth_error") === "google_not_configured"
+    );
+  });
+  const [error, setError] = useState<string | null>(() => {
+    if (typeof window === "undefined") return null;
+    const authErr = new URLSearchParams(window.location.search).get(
+      "auth_error"
+    );
+    if (!authErr || authErr === "google_not_configured") return null;
+    if (authErr === "google_cancelled") {
+      return "Google sign-in was cancelled. You can try again or use email below.";
+    }
+    return "Could not complete Google sign-in. Please try again.";
+  });
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
   const [previewCode, setPreviewCode] = useState<string | null>(null);
   const [senderEmail, setSenderEmail] = useState<string>("marrenrobare928@gmail.com");
+
+  const handleGoogleContinue = () => {
+    setError(null);
+    if (!googleConfigured) {
+      setGoogleSetupNotice(true);
+      return;
+    }
+    setGoogleLoading(true);
+    const currentPath =
+      typeof window !== "undefined"
+        ? window.location.pathname === "/login" ||
+          window.location.pathname === "/signup"
+          ? "/"
+          : `${window.location.pathname}${window.location.search}`
+        : "/";
+    const targetUrl = new URL("/api/auth/google", window.location.origin);
+    targetUrl.searchParams.set("next", currentPath);
+    window.location.assign(targetUrl.toString());
+  };
 
   const switchMode = (nextMode: "signup" | "login") => {
     setMode(nextMode);
@@ -268,11 +329,20 @@ export function AuthFormPanel({
       {user ? (
         <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F7F7F7] p-5 text-[14px] text-[#222222] space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <p className="font-semibold">Signed in as {user.name}</p>
+            <div className="flex items-center gap-2.5">
+              {user.avatar && (
+                <img
+                  src={user.avatar}
+                  alt={user.name}
+                  className="w-9 h-9 rounded-full object-cover border border-[#DDDDDD]"
+                />
+              )}
+              <p className="font-semibold">Signed in as {user.name}</p>
+            </div>
             {user.verified && (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11.5px] font-semibold text-emerald-700">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                Verified
+                {user.provider === "google" ? "Google Verified" : "Verified"}
               </span>
             )}
           </div>
@@ -406,6 +476,48 @@ export function AuthFormPanel({
           </div>
         </form>
       ) : (
+        <div className="space-y-4">
+          <button
+            type="button"
+            disabled={googleLoading || submitting}
+            onClick={handleGoogleContinue}
+            className="w-full h-[48px] rounded-[10px] border border-[#222222] bg-white hover:bg-[#F7F7F7] text-[#222222] text-[15px] font-semibold cursor-pointer transition-colors disabled:opacity-60 flex items-center justify-center gap-3 relative"
+          >
+            <span className="absolute left-4 flex items-center">
+              {googleLoading ? (
+                <Loader2 className="w-5 h-5 animate-spin text-[#222222]" />
+              ) : (
+                <GoogleLogoIcon className="w-5 h-5" />
+              )}
+            </span>
+            <span>
+              {googleLoading ? "Connecting to Google..." : "Continue with Google"}
+            </span>
+          </button>
+
+          {googleSetupNotice && (
+            <div className="rounded-[10px] bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-[12.5px] text-amber-950 space-y-1">
+              <p className="font-semibold">
+                Finish 1-minute Google OAuth activation:
+              </p>
+              <p>
+                Add <code className="font-mono">GOOGLE_CLIENT_ID</code> and{" "}
+                <code className="font-mono">GOOGLE_CLIENT_SECRET</code> in Vercel /{" "}
+                <code className="font-mono">.env.local</code> with callback URI{" "}
+                <code className="font-mono break-all">
+                  https://airbnb-usa-stays.vercel.app/api/auth/google/callback
+                </code>
+                .
+              </p>
+            </div>
+          )}
+
+          <div className="relative flex items-center py-0.5">
+            <div className="flex-grow border-t border-[#EBEBEB]" />
+            <span className="mx-3 text-[12px] font-medium text-[#717171]">or</span>
+            <div className="flex-grow border-t border-[#EBEBEB]" />
+          </div>
+
         <form
           onSubmit={mode === "signup" ? handleRequestCode : handleLogin}
           className="space-y-4"
@@ -518,6 +630,7 @@ export function AuthFormPanel({
                 : "Log In"}
           </button>
         </form>
+        </div>
       )}
     </div>
   );

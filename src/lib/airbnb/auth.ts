@@ -5,12 +5,15 @@ import path from "path";
 export const SESSION_COOKIE = "airbnb_usa_session";
 export const VERIFY_COOKIE = "airbnb_usa_verify";
 export const VAULT_COOKIE = "airbnb_usa_acct_vault";
+export const OAUTH_STATE_COOKIE = "airbnb_usa_oauth_state";
 
 export interface StoredAccount {
   id: string;
   name: string;
   email: string;
   phone?: string;
+  avatar?: string;
+  provider?: "email" | "google";
   passwordHash: string;
   verified: boolean;
   createdAt: string;
@@ -21,8 +24,16 @@ export interface SessionUser {
   name: string;
   email: string;
   phone?: string;
+  avatar?: string;
+  provider?: "email" | "google";
   verified: boolean;
   createdAt: string;
+}
+
+interface OAuthStatePayload {
+  state: string;
+  returnTo: string;
+  exp: number;
 }
 
 interface SessionPayload extends SessionUser {
@@ -177,6 +188,8 @@ export function toSessionUser(account: StoredAccount): SessionUser {
     name: account.name,
     email: account.email,
     phone: account.phone,
+    avatar: account.avatar,
+    provider: account.provider ?? "email",
     verified: account.verified,
     createdAt: account.createdAt,
   };
@@ -198,8 +211,51 @@ export function readSessionToken(token: string | undefined): SessionUser | null 
     name: payload.name,
     email: payload.email,
     phone: payload.phone,
+    avatar: payload.avatar,
+    provider: payload.provider ?? "email",
     verified: Boolean(payload.verified),
     createdAt: payload.createdAt,
+  };
+}
+
+export function getGoogleOAuthCredentials(): {
+  clientId: string;
+  clientSecret: string;
+} | null {
+  const clientId = process.env.GOOGLE_CLIENT_ID?.trim() || "";
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim() || "";
+  if (!clientId || !clientSecret) return null;
+  return { clientId, clientSecret };
+}
+
+export function isGoogleOAuthConfigured(): boolean {
+  return getGoogleOAuthCredentials() !== null;
+}
+
+export function sanitizeReturnTo(value: string | null | undefined): string {
+  if (!value) return "/";
+  const trimmed = value.trim();
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return "/";
+  return trimmed;
+}
+
+export function createOAuthStateToken(state: string, returnTo: string): string {
+  const payload: OAuthStatePayload = {
+    state,
+    returnTo: sanitizeReturnTo(returnTo),
+    exp: Date.now() + 10 * 60 * 1000, // 10 minutes
+  };
+  return signToken(payload);
+}
+
+export function readOAuthStateToken(
+  token: string | undefined
+): { state: string; returnTo: string } | null {
+  const payload = verifyToken<OAuthStatePayload>(token);
+  if (!payload || !payload.state) return null;
+  return {
+    state: payload.state,
+    returnTo: sanitizeReturnTo(payload.returnTo),
   };
 }
 
