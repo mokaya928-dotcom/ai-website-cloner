@@ -25,12 +25,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Award,
-  CreditCard,
   Lock,
   ShieldCheck,
   UserCheck,
   Zap,
 } from "lucide-react";
+import {
+  AcceptedPaymentStrip,
+  PAYMENT_METHODS,
+  PaymentMethodIcon,
+  PaymentMethodsPicker,
+} from "./PaymentMethodsPicker";
 import {
   AirbnbLogo,
   CloseIcon,
@@ -137,9 +142,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
   const [promoError, setPromoError] = useState<string | null>(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState(
-    "Zelle / Bank Transfer (ACH)"
-  );
+  const [paymentMethod, setPaymentMethod] = useState(PAYMENT_METHODS[0].value);
   const [authReason, setAuthReason] = useState<string | undefined>(undefined);
   const [pendingCheckoutAfterAuth, setPendingCheckoutAfterAuth] = useState(false);
   const [bookingError, setBookingError] = useState<string | null>(null);
@@ -1079,6 +1082,15 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                 <span>Instant code</span>
               </div>
 
+              {/* Clickable Bank & Card Payment Method Icons */}
+              <AcceptedPaymentStrip
+                selectedValue={paymentMethod}
+                onPickMethod={(methodValue) => {
+                  setPaymentMethod(methodValue);
+                  startReserveFlow();
+                }}
+              />
+
               {/* Price & 80% Deposit Breakdown */}
               <div className="mt-4 pt-4 border-t border-[#EBEBEB] space-y-2 text-[13.5px]">
                 <div className="flex justify-between">
@@ -1330,7 +1342,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
             aria-modal="true"
             aria-label="Hold dates free and arrange deposit with Property Manager"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[560px] max-h-[90vh] overflow-y-auto bg-white rounded-[20px] shadow-2xl p-6"
+            className="w-full max-w-[600px] max-h-[90vh] overflow-y-auto bg-white rounded-[20px] shadow-2xl p-6"
           >
             <div className="flex items-center justify-between pb-4 border-b border-[#EBEBEB]">
               <div className="flex items-center gap-3">
@@ -1411,33 +1423,13 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               </div>
             </div>
 
-            {/* Preferred Deposit Method for Manager */}
-            <div className="py-4 border-b border-[#EBEBEB] space-y-2.5">
-              <div className="text-[13.5px] font-semibold text-[#222222] flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-[#FF385C]" />
-                <span>How would you like the Property Manager to bill your {depositPercent}% deposit?</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {[
-                  "Zelle / Bank Transfer (ACH)",
-                  "Official Card Invoice Link",
-                  "PayPal Business Invoice",
-                  "Cash App / Wire via Manager",
-                ].map((method) => (
-                  <button
-                    key={method}
-                    type="button"
-                    onClick={() => setPaymentMethod(method)}
-                    className={`px-3 py-2.5 rounded-[10px] border text-left text-[12.5px] font-semibold transition-colors cursor-pointer ${
-                      paymentMethod === method
-                        ? "border-[#222222] bg-[#F7F7F7] text-[#222222]"
-                        : "border-[#DDDDDD] text-[#6A6A6A] hover:border-[#222222]"
-                    }`}
-                  >
-                    {method}
-                  </button>
-                ))}
-              </div>
+            {/* All US Bank, Card & Wallet Deposit Payment Methods */}
+            <div className="py-4 border-b border-[#EBEBEB]">
+              <PaymentMethodsPicker
+                selectedValue={paymentMethod}
+                onSelect={setPaymentMethod}
+                depositPercent={depositPercent}
+              />
             </div>
 
             {/* Deposit Schedule Summary */}
@@ -1567,10 +1559,20 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                   {bookingConfirmed.checkInLabel} – {bookingConfirmed.checkOutLabel}
                 </span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between items-center gap-2">
                 <span className="text-[#6A6A6A]">Preferred Payment</span>
-                <span className="font-medium">
-                  {bookingConfirmed.paymentMethod ?? paymentMethod}
+                <span className="inline-flex items-center gap-2 font-medium">
+                  <PaymentMethodIcon
+                    id={
+                      PAYMENT_METHODS.find(
+                        (m) =>
+                          m.value ===
+                          (bookingConfirmed.paymentMethod ?? paymentMethod)
+                      )?.id ?? "zelle"
+                    }
+                    className="w-7 h-5 rounded-[4px]"
+                  />
+                  <span>{bookingConfirmed.paymentMethod ?? paymentMethod}</span>
                 </span>
               </div>
               <div className="flex justify-between pt-2 border-t border-[#EBEBEB] font-semibold text-[#9F1239]">

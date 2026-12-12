@@ -9,6 +9,10 @@ import {
   AuthModal,
   LanguageCurrencyModal,
 } from "@/components/sites/airbnb/AirbnbModals";
+import {
+  PAYMENT_METHODS,
+  PaymentMethodIcon,
+} from "@/components/sites/airbnb/PaymentMethodsPicker";
 import { useAirbnbStore } from "@/components/sites/airbnb/AirbnbStoreProvider";
 
 export default function TripsPage() {
@@ -112,6 +116,19 @@ export default function TripsPage() {
                       {trip.checkInLabel} – {trip.checkOutLabel} · {trip.guests} guest
                       {trip.guests === 1 ? "" : "s"}
                     </div>
+                    {trip.paymentMethod && (
+                      <div className="inline-flex items-center gap-2 mt-2 px-2.5 py-1 rounded-[8px] bg-[#F7F8FA] border border-[#EBEBEB] text-[12px] font-medium text-[#222222]">
+                        <PaymentMethodIcon
+                          id={
+                            PAYMENT_METHODS.find(
+                              (m) => m.value === trip.paymentMethod
+                            )?.id ?? "zelle"
+                          }
+                          className="w-6 h-4 rounded-[3px] shrink-0"
+                        />
+                        <span>{trip.paymentMethod}</span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="pt-3 border-t border-[#EBEBEB] space-y-2">
