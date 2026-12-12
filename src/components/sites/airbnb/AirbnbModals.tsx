@@ -153,6 +153,10 @@ export function AuthFormPanel({
       setError("Please enter a valid email address.");
       return;
     }
+    if (phone.replace(/\D/g, "").length < 7) {
+      setError("Please enter a valid phone or WhatsApp number.");
+      return;
+    }
     if (password.length < 6) {
       setError("Password must be at least 6 characters.");
       return;
@@ -570,10 +574,11 @@ export function AuthFormPanel({
             {mode === "signup" && (
               <div className="px-3.5 py-2.5">
                 <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
-                  Phone number (United States +1)
+                  Phone / WhatsApp number *
                 </label>
                 <input
                   type="tel"
+                  required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+1 (555) 234-5678"

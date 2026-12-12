@@ -61,6 +61,16 @@ import {
   HOST_FIGURINE_ICON,
 } from "@/data/airbnb/catalog";
 import { formatPrice } from "@/lib/airbnb/currency";
+import {
+  addDaysIso,
+  diffNightsIso,
+  doesRangeOverlapBlocked,
+  formatReadableIso,
+  formatShortIso,
+  getDefaultStayDates,
+  getMonthGrid,
+  isIsoDateInRanges,
+} from "@/lib/airbnb/dates";
 import { useAirbnbStore, type LocalUser, type SavedTrip } from "./AirbnbStoreProvider";
 import type {
   ListingItem,
@@ -73,16 +83,6 @@ interface RoomDetailPageProps {
 }
 
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
-
-function formatShortDate(dayIdx: number): string {
-  if (dayIdx <= 31) return `12/${dayIdx}/2026`;
-  return `1/${dayIdx - 31}/2027`;
-}
-
-function formatReadableDate(dayIdx: number): string {
-  if (dayIdx <= 31) return `Dec ${dayIdx}, 2026`;
-  return `Jan ${dayIdx - 31}, 2027`;
-}
 
 function AmenityIcon({ label }: { label: string }) {
   const lower = label.toLowerCase();
@@ -130,9 +130,20 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
   const saved = wishlistedIds.has(room.id);
   const [shareCopied, setShareCopied] = useState(false);
 
-  // Dates & guests synced between calendar and reservation card
-  const [checkIn, setCheckIn] = useState<number>(18); // Dec 18, 2026
-  const [checkOut, setCheckOut] = useState<number | null>(20); // Dec 20, 2026
+  // Live dynamic calendar dates, blocked ranges & guests synced with reservation card
+  const initialDates = getDefaultStayDates();
+  const [todayIso] = useState<string>(initialDates.todayIso);
+  const [checkIn, setCheckIn] = useState<string>(initialDates.checkInIso);
+  const [checkOut, setCheckOut] = useState<string | null>(initialDates.checkOutIso);
+  const [calendarMonthOffset, setCalendarMonthOffset] = useState<number>(0);
+  const [blockedRanges, setBlockedRanges] = useState<
+    Array<{ checkInIso: string; checkOutIso: string }>
+  >([]);
+  const [calendarNotice, setCalendarNotice] = useState<string | null>(null);
+  const [livePriceUsdOverride, setLivePriceUsdOverride] = useState<number | null>(null);
+  const [stripeConfigured, setStripeConfigured] = useState(false);
+  const [stripeRedirecting, setStripeRedirecting] = useState(false);
+  const [stripeError, setStripeError] = useState<string | null>(null);
   const [guestsOpen, setGuestsOpen] = useState(false);
   const [adults, setAdults] = useState(1);
   const [children, setChildren] = useState(0);
@@ -149,13 +160,16 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
   const [checkoutName, setCheckoutName] = useState("");
   const [checkoutEmail, setCheckoutEmail] = useState("");
   const [checkoutPhone, setCheckoutPhone] = useState("");
+  const [checkoutLocation, setCheckoutLocation] = useState("");
   const [preferredContact, setPreferredContact] = useState<string>("Text / SMS");
   const [guestNotes, setGuestNotes] = useState("");
+  const [contactAttempted, setContactAttempted] = useState(false);
   const [authReason, setAuthReason] = useState<string | undefined>(undefined);
   const [pendingCheckoutAfterAuth, setPendingCheckoutAfterAuth] = useState(false);
   const [bookingError, setBookingError] = useState<string | null>(null);
   const abandonedSentRef = useRef(false);
   const checkoutConfirmedRef = useRef(false);
+  const contactSectionRef = useRef<HTMLDivElement>(null);
 
   // Modals & UI state
   const [showStickyNav, setShowStickyNav] = useState(false);
@@ -174,8 +188,43 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const nights = checkOut && checkOut > checkIn ? checkOut - checkIn : 2;
-  const nightlyKes = Math.round(room.priceKes / 2);
+  // Load live availability (booked dates), admin price overrides & Stripe status
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/availability?roomId=${encodeURIComponent(room.id)}`, {
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            blockedRanges?: Array<{ checkInIso: string; checkOutIso: string }>;
+            override?: { priceUsd?: number } | null;
+            stripeConfigured?: boolean;
+          } | null
+        ) => {
+          if (!active || !data) return;
+          if (Array.isArray(data.blockedRanges)) {
+            setBlockedRanges(data.blockedRanges);
+          }
+          if (typeof data.override?.priceUsd === "number" && data.override.priceUsd > 0) {
+            setLivePriceUsdOverride(data.override.priceUsd);
+          }
+          setStripeConfigured(Boolean(data.stripeConfigured));
+        }
+      )
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [room.id]);
+
+  const effectiveCheckOut = checkOut ?? addDaysIso(checkIn, 2);
+  const nights = diffNightsIso(checkIn, effectiveCheckOut);
+  const nightlyKes =
+    livePriceUsdOverride !== null
+      ? Math.round(livePriceUsdOverride * 129)
+      : Math.round(room.priceKes / 2);
   const subtotalKes = nightlyKes * nights;
   const lengthDiscountRate = nights >= 28 ? 0.2 : nights >= 7 ? 0.1 : 0;
   const promoDiscountRate = appliedPromo ? 0.1 : 0;
@@ -202,6 +251,8 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
     (activeUser: LocalUser) => {
       abandonedSentRef.current = false;
       checkoutConfirmedRef.current = false;
+      setContactAttempted(false);
+      setBookingError(null);
       setCheckoutName((prev) => prev || activeUser.name || "");
       setCheckoutEmail(
         (prev) =>
@@ -236,13 +287,14 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
         guestName: finalName || "Website Guest",
         guestEmail: finalEmail,
         guestPhone: finalPhone || undefined,
+        guestLocation: checkoutLocation.trim() || undefined,
         preferredContact,
         notes: guestNotes.trim() || undefined,
         roomId: room.id,
         roomTitle: room.fullTitle,
         city: `${room.city}, ${room.country}`,
-        checkInLabel: formatReadableDate(checkIn),
-        checkOutLabel: formatReadableDate(checkOut ?? checkIn + 2),
+        checkInLabel: formatReadableIso(checkIn),
+        checkOutLabel: formatReadableIso(effectiveCheckOut),
         nights,
         guests: totalGuests,
         totalUsd,
@@ -270,8 +322,9 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
     },
     [
       checkIn,
-      checkOut,
+      effectiveCheckOut,
       checkoutEmail,
+      checkoutLocation,
       checkoutName,
       checkoutPhone,
       depositPercent,
@@ -323,13 +376,46 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
     }
   };
 
-  const handleDaySelect = (dayIdx: number) => {
-    if (dayIdx < 11) return;
-    if (!checkOut || dayIdx <= checkIn) {
-      setCheckIn(dayIdx);
+  const handleDaySelect = (iso: string) => {
+    if (iso < todayIso || isIsoDateInRanges(iso, blockedRanges)) return;
+    setCalendarNotice(null);
+    if (!checkOut || iso <= checkIn) {
+      setCheckIn(iso);
       setCheckOut(null);
     } else {
-      setCheckOut(dayIdx);
+      if (doesRangeOverlapBlocked(checkIn, iso, blockedRanges)) {
+        setCalendarNotice(
+          "Your selected range overlaps already-booked dates. Please choose open dates."
+        );
+        setCheckIn(iso);
+        setCheckOut(null);
+        return;
+      }
+      setCheckOut(iso);
+    }
+  };
+
+  const handlePayWithStripe = async (confirmationCode: string) => {
+    setStripeRedirecting(true);
+    setStripeError(null);
+    try {
+      const res = await fetch("/api/payments/stripe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ confirmationCode }),
+      });
+      const data = (await res.json()) as { ok?: boolean; url?: string; error?: string };
+      if (!res.ok || !data.url) {
+        setStripeError(
+          data.error || "Could not open Stripe Checkout. Chat with your Property Manager instead."
+        );
+        return;
+      }
+      window.location.href = data.url;
+    } catch {
+      setStripeError("Network error connecting to Stripe Checkout.");
+    } finally {
+      setStripeRedirecting(false);
     }
   };
 
@@ -346,25 +432,47 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
     if (found) toggleWishlist(found);
   };
 
+  const isNameValid = checkoutName.trim().length >= 2;
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(checkoutEmail.trim());
+  const isPhoneValid = checkoutPhone.replace(/\D/g, "").length >= 7;
+  const isLocationValid = checkoutLocation.trim().length >= 2;
+  const isPersonalInfoComplete =
+    isNameValid && isEmailValid && isPhoneValid && isLocationValid;
+
   const handleConfirmDepositBooking = async () => {
     if (!user) {
       setCheckoutOpen(false);
       startReserveFlow();
       return;
     }
+
+    const missing: string[] = [];
+    if (!isNameValid) missing.push("Full Name");
+    if (!isPhoneValid) missing.push("Phone / WhatsApp");
+    if (!isEmailValid) missing.push("Email Address");
+    if (!isLocationValid) missing.push("Home City & State");
+
+    if (missing.length > 0) {
+      setContactAttempted(true);
+      setBookingError(
+        `Personal information is required to reserve. Please complete: ${missing.join(", ")}.`
+      );
+      contactSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      return;
+    }
+
     setReserving(true);
     setBookingError(null);
     try {
       const totalUsd = Math.max(1, Math.round(totalKes / 129));
       const discountUsd = Math.round(discountKes / 129);
-      const guestName = (checkoutName || user.name || "").trim();
-      const guestEmail = (
-        checkoutEmail ||
-        user.email ||
-        user.contact ||
-        ""
-      ).trim();
-      const guestPhone = (checkoutPhone || user.phone || "").trim();
+      const guestName = checkoutName.trim();
+      const guestEmail = checkoutEmail.trim();
+      const guestPhone = checkoutPhone.trim();
+      const guestLocation = checkoutLocation.trim();
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -373,8 +481,10 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
           roomTitle: room.fullTitle,
           roomImage: room.photos[0],
           city: `${room.city}, ${room.country}`,
-          checkInLabel: formatReadableDate(checkIn),
-          checkOutLabel: formatReadableDate(checkOut ?? checkIn + 2),
+          checkInIso: checkIn,
+          checkOutIso: effectiveCheckOut,
+          checkInLabel: formatReadableIso(checkIn),
+          checkOutLabel: formatReadableIso(effectiveCheckOut),
           nights,
           guests: totalGuests,
           totalUsd,
@@ -384,14 +494,25 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
           paymentMethod,
           guestName,
           guestEmail,
-          guestPhone: guestPhone || undefined,
+          guestPhone,
+          guestLocation,
           preferredContact,
           guestNotes: guestNotes.trim() || undefined,
         }),
       });
       if (res.ok) {
-        const data = (await res.json()) as { booking: SavedTrip };
+        const data = (await res.json()) as {
+          booking: SavedTrip;
+          stripeConfigured?: boolean;
+        };
         checkoutConfirmedRef.current = true;
+        if (typeof data.stripeConfigured === "boolean") {
+          setStripeConfigured(data.stripeConfigured);
+        }
+        setBlockedRanges((prev) => [
+          ...prev,
+          { checkInIso: checkIn, checkOutIso: effectiveCheckOut },
+        ]);
         addTrip(data.booking);
         setCheckoutOpen(false);
         setBookingConfirmed(data.booking);
@@ -760,7 +881,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                 type="button"
                 onClick={() =>
                   window.openAirbnbLiveChat?.(
-                    `Hi! I'm interested in booking "${room.fullTitle}" (${formatReadableDate(checkIn)} – ${formatReadableDate(checkOut ?? checkIn + 2)}, ${totalGuests} guest${totalGuests > 1 ? "s" : ""}).`
+                    `Hi! I'm interested in booking "${room.fullTitle}" (${formatReadableIso(checkIn)} – ${formatReadableIso(effectiveCheckOut)}, ${totalGuests} guest${totalGuests > 1 ? "s" : ""}).`
                   )
                 }
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#222222] text-[13px] font-semibold text-[#222222] hover:bg-[#F7F7F7] transition-colors cursor-pointer"
@@ -817,99 +938,128 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               </button>
             </section>
 
-            {/* Interactive Stay Calendar */}
+            {/* Live Dynamic Multi-Month Stay Calendar */}
             <section className="py-8 border-b border-[#EBEBEB]">
-              <h2 className="text-[22px] font-semibold text-[#222222]">
-                {nights} night{nights > 1 ? "s" : ""} in {room.city}
-              </h2>
-              <p className="text-[14px] text-[#6A6A6A] mt-1 mb-6">
-                {formatReadableDate(checkIn)} – {formatReadableDate(checkOut ?? checkIn + 2)}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
-                {/* December 2026 */}
+              <div className="flex items-start justify-between gap-4 mb-5">
                 <div>
-                  <h3 className="text-[16px] font-semibold text-center mb-3">December 2026</h3>
-                  <div className="grid grid-cols-7 text-center text-[12px] font-medium text-[#6A6A6A] mb-1">
-                    {WEEKDAYS.map((d, i) => (
-                      <span key={i} className="py-1">{d}</span>
-                    ))}
-                  </div>
-                  <div className="grid grid-cols-7 gap-y-1 text-center text-[14px]">
-                    <span />
-                    <span />
-                    {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => {
-                      const disabled = day < 11;
-                      const selected = day === checkIn || day === checkOut;
-                      const inRange = checkOut !== null && day > checkIn && day < checkOut;
-                      return (
-                        <button
-                          key={day}
-                          type="button"
-                          disabled={disabled}
-                          onClick={() => handleDaySelect(day)}
-                          className={`h-9 w-9 mx-auto rounded-full font-medium transition-colors ${
-                            disabled
-                              ? "text-[#CCCCCC] line-through cursor-default"
-                              : selected
-                                ? "bg-[#222222] text-white cursor-pointer"
-                                : inRange
-                                  ? "bg-[#F2F2F2] text-[#222222] cursor-pointer"
-                                  : "text-[#222222] hover:border hover:border-[#222222] cursor-pointer"
-                          }`}
-                        >
-                          {day}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <h2 className="text-[22px] font-semibold text-[#222222]">
+                    {nights} night{nights > 1 ? "s" : ""} in {room.city}
+                  </h2>
+                  <p className="text-[14px] text-[#6A6A6A] mt-1">
+                    {formatReadableIso(checkIn)} – {formatReadableIso(effectiveCheckOut)}
+                  </p>
                 </div>
-
-                {/* January 2027 */}
-                <div>
-                  <h3 className="text-[16px] font-semibold text-center mb-3">January 2027</h3>
-                  <div className="grid grid-cols-7 text-center text-[12px] font-medium text-[#6A6A6A] mb-1">
-                    {WEEKDAYS.map((d, i) => (
-                      <span key={i} className="py-1">{d}</span>
-                    ))}
-                  </div>
-                  <div className="grid grid-cols-7 gap-y-1 text-center text-[14px]">
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                    {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => {
-                      const idx = 31 + day;
-                      const selected = idx === checkIn || idx === checkOut;
-                      const inRange = checkOut !== null && idx > checkIn && idx < checkOut;
-                      return (
-                        <button
-                          key={day}
-                          type="button"
-                          onClick={() => handleDaySelect(idx)}
-                          className={`h-9 w-9 mx-auto rounded-full font-medium transition-colors cursor-pointer ${
-                            selected
-                              ? "bg-[#222222] text-white"
-                              : inRange
-                                ? "bg-[#F2F2F2] text-[#222222]"
-                                : "text-[#222222] hover:border hover:border-[#222222]"
-                          }`}
-                        >
-                          {day}
-                        </button>
-                      );
-                    })}
-                  </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    disabled={calendarMonthOffset <= 0}
+                    onClick={() =>
+                      setCalendarMonthOffset((prev) => Math.max(0, prev - 1))
+                    }
+                    aria-label="Previous month"
+                    className="w-8 h-8 rounded-full border border-[#DDDDDD] hover:border-[#222222] disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={calendarMonthOffset >= 10}
+                    onClick={() =>
+                      setCalendarMonthOffset((prev) => Math.min(10, prev + 1))
+                    }
+                    aria-label="Next month"
+                    className="w-8 h-8 rounded-full border border-[#DDDDDD] hover:border-[#222222] disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
 
-              <div className="mt-4 flex justify-end">
+              {calendarNotice && (
+                <div className="mb-4 rounded-[10px] bg-amber-50 border border-amber-200 px-3.5 py-2 text-[13px] text-amber-900">
+                  {calendarNotice}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
+                {[0, 1].map((offset) => {
+                  const base = new Date();
+                  const monthDate = new Date(
+                    base.getFullYear(),
+                    base.getMonth() + calendarMonthOffset + offset,
+                    1
+                  );
+                  const grid = getMonthGrid(
+                    monthDate.getFullYear(),
+                    monthDate.getMonth()
+                  );
+                  return (
+                    <div key={grid.title}>
+                      <h3 className="text-[16px] font-semibold text-center mb-3">
+                        {grid.title}
+                      </h3>
+                      <div className="grid grid-cols-7 text-center text-[12px] font-medium text-[#6A6A6A] mb-1">
+                        {WEEKDAYS.map((d, i) => (
+                          <span key={i} className="py-1">
+                            {d}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="grid grid-cols-7 gap-y-1 text-center text-[14px]">
+                        {Array.from({ length: grid.leadingBlanks }).map((_, i) => (
+                          <span key={`b-${i}`} />
+                        ))}
+                        {grid.days.map(({ day, iso }) => {
+                          const isPast = iso < todayIso;
+                          const isBooked = isIsoDateInRanges(iso, blockedRanges);
+                          const disabled = isPast || isBooked;
+                          const selected =
+                            iso === checkIn || iso === effectiveCheckOut;
+                          const inRange =
+                            checkOut !== null && iso > checkIn && iso < checkOut;
+                          return (
+                            <button
+                              key={iso}
+                              type="button"
+                              disabled={disabled}
+                              title={
+                                isBooked
+                                  ? "Already booked / held"
+                                  : isPast
+                                    ? "Past date"
+                                    : formatReadableIso(iso)
+                              }
+                              onClick={() => handleDaySelect(iso)}
+                              className={`h-9 w-9 mx-auto rounded-full font-medium transition-colors ${
+                                disabled
+                                  ? "text-[#CCCCCC] line-through cursor-default"
+                                  : selected
+                                    ? "bg-[#222222] text-white cursor-pointer"
+                                    : inRange
+                                      ? "bg-[#F2F2F2] text-[#222222] cursor-pointer"
+                                      : "text-[#222222] hover:border hover:border-[#222222] cursor-pointer"
+                              }`}
+                            >
+                              {day}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-4 flex items-center justify-between text-[12.5px] text-[#6A6A6A]">
+                <span>Live availability · Booked dates automatically blocked</span>
                 <button
                   type="button"
                   onClick={() => {
-                    setCheckIn(18);
-                    setCheckOut(20);
+                    const fresh = getDefaultStayDates();
+                    setCalendarMonthOffset(0);
+                    setCalendarNotice(null);
+                    setCheckIn(fresh.checkInIso);
+                    setCheckOut(fresh.checkOutIso);
                   }}
                   className="text-[14px] font-medium underline text-[#222222] cursor-pointer"
                 >
@@ -959,7 +1109,17 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                     <button
                       key={preset.n}
                       type="button"
-                      onClick={() => setCheckOut(checkIn + preset.n)}
+                      onClick={() => {
+                        const targetEnd = addDaysIso(checkIn, preset.n);
+                        if (doesRangeOverlapBlocked(checkIn, targetEnd, blockedRanges)) {
+                          setCalendarNotice(
+                            "Some dates in that preset are already booked. Choose open dates on the calendar."
+                          );
+                          return;
+                        }
+                        setCalendarNotice(null);
+                        setCheckOut(targetEnd);
+                      }}
                       className={`flex-1 py-1.5 px-2 rounded-[8px] text-[11.5px] font-semibold border transition-colors cursor-pointer ${
                         active
                           ? "bg-[#222222] text-white border-[#222222]"
@@ -980,7 +1140,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                       Check-in
                     </div>
                     <div className="text-[14px] text-[#222222] mt-0.5">
-                      {formatShortDate(checkIn)}
+                      {formatShortIso(checkIn)}
                     </div>
                   </div>
                   <div className="p-3">
@@ -988,7 +1148,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                       Checkout
                     </div>
                     <div className="text-[14px] text-[#222222] mt-0.5">
-                      {formatShortDate(checkOut ?? checkIn + 2)}
+                      {formatShortIso(effectiveCheckOut)}
                     </div>
                   </div>
                 </div>
@@ -1186,7 +1346,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                 type="button"
                 onClick={() =>
                   window.openAirbnbLiveChat?.(
-                    `Hi! I have a question before paying the ${depositPercent}% deposit for "${room.fullTitle}" (${formatReadableDate(checkIn)} – ${formatReadableDate(checkOut ?? checkIn + 2)}).`
+                    `Hi! I have a question before paying the ${depositPercent}% deposit for "${room.fullTitle}" (${formatReadableIso(checkIn)} – ${formatReadableIso(effectiveCheckOut)}).`
                   )
                 }
                 className="w-full mt-2.5 h-[42px] rounded-full border border-[#DDDDDD] hover:border-[#222222] text-[#222222] text-[13.5px] font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
@@ -1368,7 +1528,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
             </span>
           </div>
           <div className="text-[12px] text-[#6A6A6A]">
-            {formatReadableDate(checkIn)} – {formatReadableDate(checkOut ?? checkIn + 2)} · Total {formatPrice(totalKes, currency)}
+            {formatReadableIso(checkIn)} – {formatReadableIso(effectiveCheckOut)} · Total {formatPrice(totalKes, currency)}
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -1556,7 +1716,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                   {room.fullTitle}
                 </div>
                 <div className="text-[12.5px] text-[#6A6A6A] mt-0.5">
-                  {formatReadableDate(checkIn)} – {formatReadableDate(checkOut ?? checkIn + 2)} · {totalGuests} guest{totalGuests > 1 ? "s" : ""}
+                  {formatReadableIso(checkIn)} – {formatReadableIso(effectiveCheckOut)} · {totalGuests} guest{totalGuests > 1 ? "s" : ""}
                 </div>
                 <div className="inline-flex items-center gap-1 text-[12.5px] font-medium mt-1">
                   <StarIcon className="w-2.5 h-2.5" />
@@ -1566,71 +1726,130 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               </div>
             </div>
 
-            {/* Guest Contact Details for Property Manager Follow-Up */}
-            <div className="py-4 border-b border-[#EBEBEB] space-y-3">
+            {/* Mandatory Guest Personal & Contact Information */}
+            <div
+              ref={contactSectionRef}
+              className="py-4 border-b border-[#EBEBEB] space-y-3"
+            >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[13.5px] font-semibold text-[#222222]">
-                  Your Contact Details (for invoice &amp; check-in)
+                  Personal &amp; Contact Information{" "}
+                  <span className="text-[#D70466]">*</span>
                 </span>
-                <span className="text-[11px] text-[#6A6A6A]">
-                  Private · Manager only
+                <span
+                  className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${
+                    isPersonalInfoComplete
+                      ? "bg-[#ECFDF5] text-[#137333] border-[#BBF7D0]"
+                      : "bg-[#FFF0F3] text-[#D70466] border-[#FFD4DD]"
+                  }`}
+                >
+                  {isPersonalInfoComplete
+                    ? "✓ Ready to reserve"
+                    : "Required to reserve"}
                 </span>
               </div>
+              <p className="text-[11.5px] text-[#6A6A6A] -mt-1">
+                Required so your Property Manager can verify your hold, send your invoice, and reach you with check-in keys.
+              </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
                   <label className="block text-[11px] font-semibold text-[#484848] mb-1">
-                    Full Name
+                    Full Legal Name <span className="text-[#D70466]">*</span>
                   </label>
                   <input
                     type="text"
+                    required
                     value={checkoutName}
-                    onChange={(e) => setCheckoutName(e.target.value)}
-                    placeholder="Your full name"
-                    className="w-full h-9 px-3 rounded-[9px] border border-[#D4D4D4] text-[13px] text-[#222222] focus:outline-none focus:border-[#222222]"
+                    onChange={(e) => {
+                      setCheckoutName(e.target.value);
+                      if (bookingError) setBookingError(null);
+                    }}
+                    placeholder="Alex Johnson"
+                    className={`w-full h-9 px-3 rounded-[9px] border text-[13px] text-[#222222] focus:outline-none ${
+                      contactAttempted && !isNameValid
+                        ? "border-[#DC2626] bg-[#FEF2F2]"
+                        : "border-[#D4D4D4] focus:border-[#222222]"
+                    }`}
                   />
                 </div>
                 <div>
                   <label className="block text-[11px] font-semibold text-[#484848] mb-1">
-                    Phone / SMS / WhatsApp
+                    Phone / SMS / WhatsApp <span className="text-[#D70466]">*</span>
                   </label>
                   <input
                     type="tel"
+                    required
                     value={checkoutPhone}
-                    onChange={(e) => setCheckoutPhone(e.target.value)}
+                    onChange={(e) => {
+                      setCheckoutPhone(e.target.value);
+                      if (bookingError) setBookingError(null);
+                    }}
                     placeholder="+1 (555) 234-5678"
-                    className="w-full h-9 px-3 rounded-[9px] border border-[#D4D4D4] text-[13px] text-[#222222] focus:outline-none focus:border-[#222222]"
+                    className={`w-full h-9 px-3 rounded-[9px] border text-[13px] text-[#222222] focus:outline-none ${
+                      contactAttempted && !isPhoneValid
+                        ? "border-[#DC2626] bg-[#FEF2F2]"
+                        : "border-[#D4D4D4] focus:border-[#222222]"
+                    }`}
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
                   <label className="block text-[11px] font-semibold text-[#484848] mb-1">
-                    Email Address
+                    Email Address <span className="text-[#D70466]">*</span>
                   </label>
                   <input
                     type="email"
+                    required
                     value={checkoutEmail}
-                    onChange={(e) => setCheckoutEmail(e.target.value)}
+                    onChange={(e) => {
+                      setCheckoutEmail(e.target.value);
+                      if (bookingError) setBookingError(null);
+                    }}
                     placeholder="you@example.com"
-                    className="w-full h-9 px-3 rounded-[9px] border border-[#D4D4D4] text-[13px] text-[#222222] focus:outline-none focus:border-[#222222]"
+                    className={`w-full h-9 px-3 rounded-[9px] border text-[13px] text-[#222222] focus:outline-none ${
+                      contactAttempted && !isEmailValid
+                        ? "border-[#DC2626] bg-[#FEF2F2]"
+                        : "border-[#D4D4D4] focus:border-[#222222]"
+                    }`}
                   />
                 </div>
                 <div>
                   <label className="block text-[11px] font-semibold text-[#484848] mb-1">
-                    Arrival Time / Note (optional)
+                    Home City &amp; State / Country <span className="text-[#D70466]">*</span>
                   </label>
                   <input
                     type="text"
-                    value={guestNotes}
-                    onChange={(e) => setGuestNotes(e.target.value)}
-                    placeholder="e.g. Arriving ~4 PM, need parking"
-                    className="w-full h-9 px-3 rounded-[9px] border border-[#D4D4D4] text-[13px] text-[#222222] focus:outline-none focus:border-[#222222]"
+                    required
+                    value={checkoutLocation}
+                    onChange={(e) => {
+                      setCheckoutLocation(e.target.value);
+                      if (bookingError) setBookingError(null);
+                    }}
+                    placeholder="e.g. Dallas, TX"
+                    className={`w-full h-9 px-3 rounded-[9px] border text-[13px] text-[#222222] focus:outline-none ${
+                      contactAttempted && !isLocationValid
+                        ? "border-[#DC2626] bg-[#FEF2F2]"
+                        : "border-[#D4D4D4] focus:border-[#222222]"
+                    }`}
                   />
                 </div>
               </div>
               <div>
+                <label className="block text-[11px] font-semibold text-[#484848] mb-1">
+                  Arrival Time / Special Request (optional)
+                </label>
+                <input
+                  type="text"
+                  value={guestNotes}
+                  onChange={(e) => setGuestNotes(e.target.value)}
+                  placeholder="e.g. Arriving ~4 PM, need parking or early check-in"
+                  className="w-full h-9 px-3 rounded-[9px] border border-[#D4D4D4] text-[13px] text-[#222222] focus:outline-none focus:border-[#222222]"
+                />
+              </div>
+              <div>
                 <div className="text-[11px] font-semibold text-[#484848] mb-1.5">
-                  Preferred way to reach you:
+                  Preferred way to reach you <span className="text-[#D70466]">*</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {CONTACT_CHANNELS.map((channel) => (
@@ -1711,11 +1930,17 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               type="button"
               disabled={reserving}
               onClick={() => void handleConfirmDepositBooking()}
-              className="w-full h-[50px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 text-white text-[15px] font-semibold cursor-pointer disabled:opacity-60"
+              className={`w-full h-[50px] rounded-full text-white text-[15px] font-semibold cursor-pointer disabled:opacity-60 transition-all ${
+                isPersonalInfoComplete
+                  ? "bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95"
+                  : "bg-[#6A6A6A] hover:bg-[#525252]"
+              }`}
             >
               {reserving
                 ? "Locking your 24-hour hold..."
-                : "Hold Dates Free & Connect with Property Manager"}
+                : isPersonalInfoComplete
+                  ? "Hold Dates Free & Connect with Property Manager"
+                  : "Fill Required Personal Info Above to Reserve"}
             </button>
 
             <p className="text-center text-[11.5px] text-[#6A6A6A] mt-3">
@@ -1832,6 +2057,27 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               </p>
             </div>
 
+            {stripeError && (
+              <div className="mb-3 rounded-[10px] bg-[#FEF2F2] border border-[#FECACA] px-3.5 py-2 text-[12.5px] text-[#B91C1C]">
+                {stripeError}
+              </div>
+            )}
+
+            {stripeConfigured && (
+              <button
+                type="button"
+                disabled={stripeRedirecting}
+                onClick={() =>
+                  void handlePayWithStripe(bookingConfirmed.confirmationCode)
+                }
+                className="w-full h-[46px] mb-2.5 px-4 rounded-full bg-[#635BFF] hover:bg-[#5249F5] text-white text-[14px] font-semibold flex items-center justify-center cursor-pointer disabled:opacity-60"
+              >
+                {stripeRedirecting
+                  ? "Opening secure Stripe Checkout..."
+                  : `Pay ${bookingConfirmed.depositPercent ?? 80}% Deposit Now via Stripe ($${(bookingConfirmed.depositUsd ?? bookingConfirmed.totalUsd).toLocaleString()} USD)`}
+              </button>
+            )}
+
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <button
                 type="button"
@@ -1887,8 +2133,8 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
         rating={room.rating}
         reviewCount={room.reviewCount}
         city={`${room.city}, ${room.country}`}
-        checkInLabel={formatReadableDate(checkIn)}
-        checkOutLabel={formatReadableDate(checkOut ?? checkIn + 2)}
+        checkInLabel={formatReadableIso(checkIn)}
+        checkOutLabel={formatReadableIso(effectiveCheckOut)}
         nights={nights}
         guests={totalGuests}
         totalUsd={Math.max(1, Math.round(totalKes / 129))}

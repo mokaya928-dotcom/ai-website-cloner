@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { SESSION_COOKIE, readSessionToken } from "@/lib/airbnb/auth";
+import { SESSION_COOKIE, isValidEmail, readSessionToken } from "@/lib/airbnb/auth";
+import { doesRangeOverlapBlocked } from "@/lib/airbnb/dates";
+import { getBlockedRangesForRoom, saveBookingRecord } from "@/lib/airbnb/db";
 import { sendBookingConfirmationEmails } from "@/lib/airbnb/mailer";
+import { isStripeConfigured } from "@/lib/airbnb/stripe";
 
 export const runtime = "nodejs";
 
@@ -9,6 +12,8 @@ interface BookingRequest {
   roomTitle?: string;
   roomImage?: string;
   city?: string;
+  checkInIso?: string;
+  checkOutIso?: string;
   checkInLabel?: string;
   checkOutLabel?: string;
   nights?: number;
@@ -21,6 +26,7 @@ interface BookingRequest {
   guestName?: string;
   guestEmail?: string;
   guestPhone?: string;
+  guestLocation?: string;
   preferredContact?: string;
   guestNotes?: string;
 }
@@ -45,13 +51,39 @@ export async function POST(request: NextRequest) {
   );
   const guestName = body.guestName?.trim() || sessionUser?.name || "";
   const guestEmail = body.guestEmail?.trim() || sessionUser?.email || "";
-  const guestPhone = body.guestPhone?.trim() || sessionUser?.phone || undefined;
-  const preferredContact = body.preferredContact?.trim() || undefined;
+  const guestPhone = body.guestPhone?.trim() || sessionUser?.phone || "";
+  const guestLocation = body.guestLocation?.trim() || "";
+  const preferredContact = body.preferredContact?.trim() || "Text / SMS";
   const guestNotes = body.guestNotes?.trim() || undefined;
-  if (!guestName || !guestEmail) {
+
+  if (!sessionUser && (!guestName || !guestEmail)) {
     return NextResponse.json(
       { error: "Please create an account or sign in before reserving." },
       { status: 401 }
+    );
+  }
+  if (guestName.length < 2) {
+    return NextResponse.json(
+      { error: "Please enter your full name before reserving." },
+      { status: 400 }
+    );
+  }
+  if (!isValidEmail(guestEmail)) {
+    return NextResponse.json(
+      { error: "Please enter a valid email address before reserving." },
+      { status: 400 }
+    );
+  }
+  if (guestPhone.replace(/\D/g, "").length < 7) {
+    return NextResponse.json(
+      { error: "Please enter a valid phone or WhatsApp number before reserving." },
+      { status: 400 }
+    );
+  }
+  if (guestLocation.length < 2) {
+    return NextResponse.json(
+      { error: "Please enter your home city and state/country before reserving." },
+      { status: 400 }
     );
   }
 
@@ -61,18 +93,72 @@ export async function POST(request: NextRequest) {
   const balanceDueUsd = Math.max(0, totalUsd - depositUsd);
   const confirmationCode = `HM${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
 
-  const checkInLabel = body.checkInLabel ?? "Dec 18, 2026";
-  const checkOutLabel = body.checkOutLabel ?? "Dec 20, 2026";
+  const checkInIso = body.checkInIso?.trim() || "";
+  const checkOutIso = body.checkOutIso?.trim() || "";
+  if (checkInIso && checkOutIso) {
+    const blocked = await getBlockedRangesForRoom(body.roomId);
+    if (doesRangeOverlapBlocked(checkInIso, checkOutIso, blocked)) {
+      return NextResponse.json(
+        {
+          error:
+            "Those dates were just held or booked by another guest. Please select different dates on the calendar.",
+        },
+        { status: 409 }
+      );
+    }
+  }
+
+  const checkInLabel = body.checkInLabel ?? "Upcoming Check-In";
+  const checkOutLabel = body.checkOutLabel ?? "Upcoming Check-Out";
   const nights = body.nights ?? 2;
   const guests = body.guests ?? 2;
   const city = body.city ?? "United States";
-  const paymentMethod = body.paymentMethod?.trim() || "Card (80% Deposit)";
+  const paymentMethod = body.paymentMethod?.trim() || "Zelle (Instant Bank Transfer)";
+
+  const nowIso = new Date().toISOString();
+  const statusLabel =
+    depositPercent === 80
+      ? "Dates Held 24h · Pending Manager Deposit"
+      : "Dates Held 24h · Full Payment via Manager";
+
+  await saveBookingRecord({
+    id: confirmationCode,
+    confirmationCode,
+    roomId: body.roomId,
+    roomTitle: body.roomTitle,
+    roomImage: body.roomImage ?? "/sites/airbnb/listings/us-0-0.webp",
+    city,
+    checkInIso,
+    checkOutIso,
+    checkInLabel,
+    checkOutLabel,
+    nights,
+    guests,
+    totalUsd,
+    depositPercent,
+    depositUsd,
+    balanceDueUsd,
+    discountUsd: Math.max(0, Math.round(body.discountUsd ?? 0)),
+    promoCode: body.promoCode?.trim().toUpperCase() || undefined,
+    paymentMethod,
+    guestName,
+    guestEmail,
+    guestPhone,
+    guestLocation,
+    preferredContact,
+    guestNotes,
+    status: "held",
+    statusLabel,
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  });
 
   const mailResult = await sendBookingConfirmationEmails({
     confirmationCode,
     guestName,
     guestEmail,
     guestPhone,
+    guestLocation,
     preferredContact,
     guestNotes,
     roomTitle: body.roomTitle,
@@ -92,6 +178,7 @@ export async function POST(request: NextRequest) {
     {
       ok: true,
       emailSent: mailResult.guestMail.sent,
+      stripeConfigured: isStripeConfigured(),
       booking: {
         id: confirmationCode,
         confirmationCode,
@@ -113,12 +200,10 @@ export async function POST(request: NextRequest) {
         guestName,
         guestEmail,
         guestPhone,
+        guestLocation,
         preferredContact,
-        status:
-          depositPercent === 80
-            ? "Dates Held 24h · Pending Manager Deposit"
-            : "Dates Held 24h · Full Payment via Manager",
-        createdAt: new Date().toISOString(),
+        status: statusLabel,
+        createdAt: nowIso,
       },
     },
     { status: 201 }

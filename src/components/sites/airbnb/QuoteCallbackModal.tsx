@@ -59,6 +59,7 @@ export function QuoteCallbackModal({
     user?.email || (user?.contact?.includes("@") ? user.contact : "") || ""
   );
   const [guestPhone, setGuestPhone] = useState(user?.phone || "");
+  const [guestLocation, setGuestLocation] = useState("");
   const [preferredContact, setPreferredContact] = useState<string>("Text / SMS");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -79,13 +80,22 @@ export function QuoteCallbackModal({
       ""
     ).trim();
     const cleanPhone = (guestPhone || user?.phone || "").trim();
+    const cleanLocation = guestLocation.trim();
 
     if (cleanName.length < 2) {
       setError("Please enter your full name.");
       return;
     }
-    if ((!cleanEmail || !cleanEmail.includes("@")) && cleanPhone.length < 7) {
-      setError("Please enter a valid email address or phone number.");
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (cleanPhone.replace(/\D/g, "").length < 7) {
+      setError("Please enter a valid phone or WhatsApp number.");
+      return;
+    }
+    if (cleanLocation.length < 2) {
+      setError("Please enter your home city and state/country.");
       return;
     }
 
@@ -98,7 +108,8 @@ export function QuoteCallbackModal({
           kind: "quote_callback",
           guestName: cleanName,
           guestEmail: cleanEmail,
-          guestPhone: cleanPhone || undefined,
+          guestPhone: cleanPhone,
+          guestLocation: cleanLocation,
           preferredContact,
           notes: notes.trim() || undefined,
           roomId,
@@ -260,18 +271,33 @@ export function QuoteCallbackModal({
               </div>
             </div>
 
-            <div>
-              <label className="block text-[12px] font-semibold text-[#222222] mb-1">
-                Email Address *
-              </label>
-              <input
-                type="email"
-                required
-                value={guestEmail}
-                onChange={(e) => setGuestEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full h-10 px-3 rounded-[10px] border border-[#D4D4D4] text-[13.5px] text-[#222222] focus:outline-none focus:border-[#222222]"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[12px] font-semibold text-[#222222] mb-1">
+                  Email Address *
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={guestEmail}
+                  onChange={(e) => setGuestEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full h-10 px-3 rounded-[10px] border border-[#D4D4D4] text-[13.5px] text-[#222222] focus:outline-none focus:border-[#222222]"
+                />
+              </div>
+              <div>
+                <label className="block text-[12px] font-semibold text-[#222222] mb-1">
+                  Home City &amp; State / Country *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={guestLocation}
+                  onChange={(e) => setGuestLocation(e.target.value)}
+                  placeholder="e.g. Dallas, TX"
+                  className="w-full h-10 px-3 rounded-[10px] border border-[#D4D4D4] text-[13.5px] text-[#222222] focus:outline-none focus:border-[#222222]"
+                />
+              </div>
             </div>
 
             <div>

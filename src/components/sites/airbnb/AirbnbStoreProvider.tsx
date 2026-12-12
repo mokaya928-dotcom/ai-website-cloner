@@ -32,6 +32,7 @@ export interface SavedTrip {
   guestName?: string;
   guestEmail?: string;
   guestPhone?: string;
+  guestLocation?: string;
   preferredContact?: string;
   status: string;
   createdAt: string;

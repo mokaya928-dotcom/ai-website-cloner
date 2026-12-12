@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE, isValidEmail, readSessionToken } from "@/lib/airbnb/auth";
+import { saveLeadRecord } from "@/lib/airbnb/db";
 import {
   sendLeadCaptureEmails,
   type LeadCaptureKind,
@@ -12,6 +13,7 @@ interface LeadPayload {
   guestName?: string;
   guestEmail?: string;
   guestPhone?: string;
+  guestLocation?: string;
   preferredContact?: string;
   notes?: string;
   roomId?: string;
@@ -82,12 +84,41 @@ export async function POST(request: NextRequest) {
         ? Math.round((totalUsd * depositPercent) / 100)
         : undefined;
 
+  const nowIso = new Date().toISOString();
+  await saveLeadRecord({
+    id: referenceId,
+    referenceId,
+    kind,
+    guestName: guestName || "Website Guest",
+    guestEmail,
+    guestPhone: guestPhone || undefined,
+    guestLocation: body.guestLocation?.trim() || undefined,
+    preferredContact: body.preferredContact?.trim() || undefined,
+    notes: body.notes?.trim() || undefined,
+    roomId: body.roomId?.trim() || undefined,
+    roomTitle: body.roomTitle?.trim() || undefined,
+    city: body.city?.trim() || undefined,
+    checkInLabel: body.checkInLabel?.trim() || undefined,
+    checkOutLabel: body.checkOutLabel?.trim() || undefined,
+    nights: typeof body.nights === "number" ? body.nights : undefined,
+    guests: typeof body.guests === "number" ? body.guests : undefined,
+    totalUsd,
+    depositPercent,
+    depositUsd,
+    paymentMethod: body.paymentMethod?.trim() || undefined,
+    sourcePage: body.sourcePage?.trim() || undefined,
+    status: "new",
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  }).catch(() => {});
+
   const result = await sendLeadCaptureEmails({
     referenceId,
     kind,
     guestName: guestName || "Website Guest",
     guestEmail,
     guestPhone: guestPhone || undefined,
+    guestLocation: body.guestLocation?.trim() || undefined,
     preferredContact: body.preferredContact?.trim() || undefined,
     notes: body.notes?.trim() || undefined,
     roomId: body.roomId?.trim() || undefined,

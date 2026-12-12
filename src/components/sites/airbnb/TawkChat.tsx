@@ -239,15 +239,61 @@ export function TawkChat() {
     };
   }, [pathname, currency.code, wishlistedIds.size, trips.length, user]);
 
+  // Live business channels synced from /admin settings
+  const [liveChannels, setLiveChannels] = useState({
+    supportEmail: SUPPORT_EMAIL,
+    whatsappNumber: "",
+    telegramUsername: TELEGRAM_USERNAME,
+    telegramEnabled: true,
+  });
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/settings", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            supportEmail?: string;
+            whatsappNumber?: string;
+            telegramUsername?: string;
+            telegramEnabled?: boolean;
+          } | null
+        ) => {
+          if (!active || !data) return;
+          setLiveChannels((prev) => ({
+            supportEmail: data.supportEmail?.trim() || prev.supportEmail,
+            whatsappNumber: data.whatsappNumber?.trim() || "",
+            telegramUsername: (data.telegramUsername || "").replace(/^@/, ""),
+            telegramEnabled:
+              typeof data.telegramEnabled === "boolean"
+                ? data.telegramEnabled
+                : Boolean(data.telegramUsername),
+          }));
+        }
+      )
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const effectiveName = guestName.trim() || user?.name || "";
   const effectiveEmail =
     guestEmail.trim() || (user?.contact?.includes("@") ? user.contact : "");
 
-  const telegramHref = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(
+  const telegramHref = `https://t.me/${liveChannels.telegramUsername || TELEGRAM_USERNAME}?text=${encodeURIComponent(
     `Hi Customer Support! I'm browsing ${pathname || "/"} and would like help with a USA booking.`
   )}`;
 
-  const mailtoHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
+  const cleanWhatsappDigits = liveChannels.whatsappNumber.replace(/\D/g, "");
+  const whatsappHref = cleanWhatsappDigits
+    ? `https://wa.me/${cleanWhatsappDigits}?text=${encodeURIComponent(
+        `Hi! I'm browsing ${pathname || "/"} on HavenUSA Stays and would like help with a booking.`
+      )}`
+    : "";
+
+  const mailtoHref = `mailto:${liveChannels.supportEmail}?subject=${encodeURIComponent(
     emailSubject.trim() || `Booking Inquiry (${pathname || "/"})`
   )}&body=${encodeURIComponent(
     emailBody.trim() ||
@@ -731,31 +777,62 @@ export function TawkChat() {
                     <ChevronRight className="w-4 h-4 text-[#6A6A6A] group-hover:translate-x-0.5 transition-transform shrink-0" />
                   </button>
 
-                  {/* Option 3: Chat on Telegram */}
-                  <a
-                    href={telegramHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full text-left flex items-center gap-3 p-3 rounded-[14px] hover:bg-[#F0F9FF] transition-colors cursor-pointer group"
-                  >
-                    <div className="w-11 h-11 rounded-[12px] bg-[#229ED9] text-white flex items-center justify-center shrink-0">
-                      <TelegramGlyph className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[14px] font-semibold text-[#222222]">
-                          Chat on Telegram
-                        </span>
-                        <span className="text-[11px] text-[#229ED9] font-medium">
-                          @{TELEGRAM_USERNAME}
-                        </span>
+                  {/* Option 3: Chat on WhatsApp (shown when configured in /admin) */}
+                  {whatsappHref && (
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full text-left flex items-center gap-3 p-3 rounded-[14px] hover:bg-[#ECFDF5] transition-colors cursor-pointer group"
+                    >
+                      <div className="w-11 h-11 rounded-[12px] bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                        <MessageCircle className="w-5 h-5" />
                       </div>
-                      <p className="text-[12px] text-[#6A6A6A] mt-0.5 truncate">
-                        Fast mobile chat directly with our booking team
-                      </p>
-                    </div>
-                    <ExternalLink className="w-4 h-4 text-[#229ED9] group-hover:translate-x-0.5 transition-transform shrink-0" />
-                  </a>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[14px] font-semibold text-[#222222]">
+                            Chat on WhatsApp
+                          </span>
+                          <span className="text-[11px] text-[#15803D] font-medium">
+                            Direct Desk
+                          </span>
+                        </div>
+                        <p className="text-[12px] text-[#6A6A6A] mt-0.5 truncate">
+                          Instant WhatsApp chat with our Property Manager
+                        </p>
+                      </div>
+                      <ExternalLink className="w-4 h-4 text-[#15803D] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                    </a>
+                  )}
+
+                  {/* Option 4: Chat on Telegram (toggled & configured in /admin) */}
+                  {liveChannels.telegramEnabled &&
+                    (liveChannels.telegramUsername || TELEGRAM_USERNAME) && (
+                      <a
+                        href={telegramHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full text-left flex items-center gap-3 p-3 rounded-[14px] hover:bg-[#F0F9FF] transition-colors cursor-pointer group"
+                      >
+                        <div className="w-11 h-11 rounded-[12px] bg-[#229ED9] text-white flex items-center justify-center shrink-0">
+                          <TelegramGlyph className="w-5 h-5" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-[14px] font-semibold text-[#222222]">
+                              Chat on Telegram
+                            </span>
+                            <span className="text-[11px] text-[#229ED9] font-medium">
+                              @{liveChannels.telegramUsername || TELEGRAM_USERNAME}
+                            </span>
+                          </div>
+                          <p className="text-[12px] text-[#6A6A6A] mt-0.5 truncate">
+                            Fast mobile chat directly with our booking team
+                          </p>
+                        </div>
+                        <ExternalLink className="w-4 h-4 text-[#229ED9] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                      </a>
+                    )}
                 </div>
 
                 {/* Live Agent Direct Express Card */}

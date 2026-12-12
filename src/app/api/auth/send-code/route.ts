@@ -13,6 +13,7 @@ import {
   sendLeadCaptureEmails,
   sendVerificationCodeEmail,
 } from "@/lib/airbnb/mailer";
+import { saveLeadRecord } from "@/lib/airbnb/db";
 
 export const runtime = "nodejs";
 
@@ -38,6 +39,13 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     );
   }
+  const phone = (body.phone || "").trim();
+  if (phone.replace(/\D/g, "").length < 7) {
+    return NextResponse.json(
+      { error: "Please enter a valid phone or WhatsApp number." },
+      { status: 400 }
+    );
+  }
 
   const vaultToken = request.cookies.get(VAULT_COOKIE)?.value;
   const existing = findAccountByEmail(email, vaultToken);
@@ -59,8 +67,22 @@ export async function POST(request: NextRequest) {
     code,
   });
 
-  // Notify admin of sign-up start so partial sign-ups can still be followed up
+  // Save & notify admin of sign-up start so partial sign-ups can still be followed up
   const leadRef = `SU-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+  const nowIso = new Date().toISOString();
+  await saveLeadRecord({
+    id: leadRef,
+    referenceId: leadRef,
+    kind: "signup_started",
+    guestName: (body.name || "").trim() || "New Guest",
+    guestEmail: email,
+    guestPhone: phone,
+    preferredContact: "Email",
+    sourcePage: (body.sourcePage || "").trim() || undefined,
+    status: "new",
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  }).catch(() => {});
   await sendLeadCaptureEmails({
     referenceId: leadRef,
     kind: "signup_started",

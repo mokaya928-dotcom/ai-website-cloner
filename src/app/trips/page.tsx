@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { Calendar, ChevronLeft, MapPin, Trash2 } from "lucide-react";
+import { Calendar, CheckCircle2, ChevronLeft, MapPin, Trash2 } from "lucide-react";
 import { AirbnbLogo, ProfileIcon } from "@/components/sites/airbnb/icons";
 import { AirbnbFooter } from "@/components/sites/airbnb/AirbnbFooter";
 import {
@@ -19,6 +19,21 @@ export default function TripsPage() {
   const { currency, setCurrency, trips, cancelTrip } = useAirbnbStore();
   const [authOpen, setAuthOpen] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
+  const searchString = useSyncExternalStore(
+    () => () => {},
+    () => window.location.search,
+    () => ""
+  );
+  const paymentBanner = React.useMemo(() => {
+    if (!searchString) return null;
+    const params = new URLSearchParams(searchString);
+    const payment = params.get("payment");
+    const code = params.get("code") || undefined;
+    if (payment === "success" || payment === "cancelled") {
+      return { kind: payment, code } as const;
+    }
+    return null;
+  }, [searchString]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#222222]">
@@ -58,6 +73,22 @@ export default function TripsPage() {
         <h1 className="text-[32px] font-semibold tracking-[-0.02em] text-[#222222] mb-2">
           Trips
         </h1>
+        {paymentBanner && (
+          <div
+            className={`mb-5 rounded-[14px] px-4 py-3 text-[13.5px] flex items-center gap-2.5 border ${
+              paymentBanner.kind === "success"
+                ? "bg-[#ECFDF5] border-[#BBF7D0] text-[#166534]"
+                : "bg-amber-50 border-amber-200 text-amber-900"
+            }`}
+          >
+            <CheckCircle2 className="w-5 h-5 shrink-0" />
+            <span>
+              {paymentBanner.kind === "success"
+                ? `Payment verified${paymentBanner.code ? ` for ${paymentBanner.code}` : ""}! Your stay is confirmed and your official paid receipt has been emailed.`
+                : `Stripe Checkout was cancelled${paymentBanner.code ? ` for ${paymentBanner.code}` : ""}. Your 24-hour hold is still active — chat with your Property Manager anytime.`}
+            </span>
+          </div>
+        )}
         <p className="text-[14px] text-[#6A6A6A] mb-8">
           {trips.length} upcoming reservation{trips.length === 1 ? "" : "s"}
         </p>

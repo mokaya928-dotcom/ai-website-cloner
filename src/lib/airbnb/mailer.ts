@@ -455,6 +455,7 @@ export async function sendBookingConfirmationEmails(params: {
   guestName: string;
   guestEmail: string;
   guestPhone?: string;
+  guestLocation?: string;
   preferredContact?: string;
   guestNotes?: string;
   roomTitle: string;
@@ -474,6 +475,7 @@ export async function sendBookingConfirmationEmails(params: {
   const safeTitle = escapeHtml(params.roomTitle);
   const safeCity = escapeHtml(params.city);
   const safePhone = escapeHtml(params.guestPhone?.trim() || "Not provided");
+  const safeLocation = escapeHtml(params.guestLocation?.trim() || "Not provided");
   const safePreferredContact = escapeHtml(
     params.preferredContact?.trim() || "Email / Live Chat"
   );
@@ -491,6 +493,9 @@ export async function sendBookingConfirmationEmails(params: {
     `Balance Due at Check-in: $${params.balanceDueUsd.toLocaleString()} USD`,
     ...(params.guestPhone?.trim()
       ? [`Guest Phone / WhatsApp: ${params.guestPhone.trim()}`]
+      : []),
+    ...(params.guestLocation?.trim()
+      ? [`Guest Home City / State: ${params.guestLocation.trim()}`]
       : []),
     ...(params.preferredContact?.trim()
       ? [`Preferred Contact Method: ${params.preferredContact.trim()}`]
@@ -553,6 +558,7 @@ export async function sendBookingConfirmationEmails(params: {
             <h2 style="margin:0 0 12px;font-size:18px;">New 24h Reservation Hold (${safeCode})</h2>
             <p style="margin:4px 0;font-size:14px;"><strong>Guest:</strong> ${safeGuest} (${escapeHtml(params.guestEmail)})</p>
             <p style="margin:4px 0;font-size:14px;"><strong>Phone / WhatsApp:</strong> ${safePhone}</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Home City / State:</strong> ${safeLocation}</p>
             <p style="margin:4px 0;font-size:14px;"><strong>Preferred Contact:</strong> ${safePreferredContact}</p>
             <p style="margin:4px 0;font-size:14px;"><strong>Listing:</strong> ${safeTitle} (${safeCity})</p>
             <p style="margin:4px 0;font-size:14px;"><strong>Dates:</strong> ${escapeHtml(params.checkInLabel)} &rarr; ${escapeHtml(params.checkOutLabel)}</p>
@@ -619,6 +625,7 @@ export async function sendLeadCaptureEmails(params: {
   guestName: string;
   guestEmail: string;
   guestPhone?: string;
+  guestLocation?: string;
   preferredContact?: string;
   notes?: string;
   roomId?: string;
@@ -639,6 +646,7 @@ export async function sendLeadCaptureEmails(params: {
   const safeName = escapeHtml(params.guestName || "Guest");
   const safeEmail = escapeHtml(params.guestEmail || "Not provided");
   const safePhone = escapeHtml(params.guestPhone?.trim() || "Not provided");
+  const safeLocation = escapeHtml(params.guestLocation?.trim() || "Not provided");
   const safePreferred = escapeHtml(
     params.preferredContact?.trim() || "Email / Phone"
   );
@@ -704,6 +712,7 @@ export async function sendLeadCaptureEmails(params: {
           `Guest Name: ${params.guestName || "Guest"}`,
           `Email: ${params.guestEmail || "Not provided"}`,
           `Phone / WhatsApp: ${params.guestPhone?.trim() || "Not provided"}`,
+          `Home City / State: ${params.guestLocation?.trim() || "Not provided"}`,
           `Preferred Contact: ${params.preferredContact?.trim() || "Email / Phone"}`,
           `Property: ${params.roomTitle ? `${params.roomTitle}${params.city ? ` (${params.city})` : ""}` : "Not selected yet"}`,
           `Dates: ${datesLine}`,
@@ -724,6 +733,7 @@ export async function sendLeadCaptureEmails(params: {
             <div><strong>Name:</strong> ${safeName}</div>
             <div><strong>Email:</strong> ${safeEmail}</div>
             <div><strong>Phone / WhatsApp:</strong> ${safePhone}</div>
+            <div><strong>Home City / State:</strong> ${safeLocation}</div>
             <div><strong>Preferred Contact:</strong> ${safePreferred}</div>
             <div><strong>Listing:</strong> ${safeRoom}${safeCity}</div>
             <div><strong>Dates:</strong> ${escapeHtml(datesLine)}</div>
@@ -777,4 +787,142 @@ export async function sendLeadCaptureEmails(params: {
   }
 
   return { adminMail, guestMail };
+}
+
+export async function sendPaymentLinkEmail(params: {
+  confirmationCode: string;
+  guestName: string;
+  guestEmail: string;
+  roomTitle: string;
+  city: string;
+  checkInLabel: string;
+  checkOutLabel: string;
+  depositPercent: number;
+  depositUsd: number;
+  balanceDueUsd: number;
+  paymentMethod: string;
+  paymentUrl?: string;
+  customInstructions?: string;
+}): Promise<MailResult> {
+  const safeCode = escapeHtml(params.confirmationCode);
+  const safeGuest = escapeHtml(params.guestName);
+  const safeTitle = escapeHtml(params.roomTitle);
+  const safeCity = escapeHtml(params.city);
+  const safeMethod = escapeHtml(params.paymentMethod);
+  const safeUrl = params.paymentUrl ? escapeHtml(params.paymentUrl) : "";
+  const safeCustom = params.customInstructions?.trim()
+    ? escapeHtml(params.customInstructions.trim())
+    : "";
+
+  return sendMailSafe({
+    to: params.guestEmail,
+    subject: `Complete Your ${params.depositPercent}% Deposit (${params.confirmationCode}) — ${params.roomTitle}`,
+    title: "Complete Your Stay Deposit",
+    preheader: `Official ${params.paymentMethod} payment instructions for reservation ${params.confirmationCode} ($${params.depositUsd.toLocaleString()} USD).`,
+    text: [
+      `Hi ${params.guestName},`,
+      "",
+      `Your Property Manager has prepared your official ${params.depositPercent}% deposit instructions for reservation ${params.confirmationCode}:`,
+      `Property: ${params.roomTitle} (${params.city})`,
+      `Dates: ${params.checkInLabel} -> ${params.checkOutLabel}`,
+      `Deposit Due: $${params.depositUsd.toLocaleString()} USD`,
+      `Remaining Balance at Check-in: $${params.balanceDueUsd.toLocaleString()} USD`,
+      `Method: ${params.paymentMethod}`,
+      ...(params.paymentUrl ? ["", `Secure Payment Link: ${params.paymentUrl}`] : []),
+      ...(params.customInstructions?.trim()
+        ? ["", `Payment Instructions:\n${params.customInstructions.trim()}`]
+        : []),
+      "",
+      "Once your deposit clears, you will receive your official Paid Receipt & Check-In Guide.",
+    ].join("\n"),
+    bodyHtml: `
+      <h1 style="margin:0 0 8px;font-size:21px;color:#222222;">Complete Your ${params.depositPercent}% Deposit</h1>
+      <p style="margin:0 0 18px;font-size:14.5px;line-height:22px;color:#484848;">
+        Hi ${safeGuest}, your Property Manager has issued your verified deposit payment instructions for reservation <strong>${safeCode}</strong>.
+      </p>
+      <div style="background:#F7F8FA;border:1px solid #E2E5EC;border-radius:12px;padding:16px;font-size:14px;line-height:24px;margin-bottom:18px;">
+        <div><strong>Property:</strong> ${safeTitle} (${safeCity})</div>
+        <div><strong>Dates:</strong> ${escapeHtml(params.checkInLabel)} &rarr; ${escapeHtml(params.checkOutLabel)}</div>
+        <div><strong>Payment Method:</strong> ${safeMethod}</div>
+        <div><strong>${params.depositPercent}% Deposit Due Now:</strong> <span style="color:#D70466;font-weight:700;">$${params.depositUsd.toLocaleString()} USD</span></div>
+        <div><strong>Balance Due at Check-in:</strong> $${params.balanceDueUsd.toLocaleString()} USD</div>
+      </div>
+      ${
+        safeUrl
+          ? `<div style="margin-bottom:16px;"><a href="${safeUrl}" style="display:inline-block;padding:13px 24px;background-color:#E31C5F;color:#FFFFFF;font-size:14.5px;font-weight:700;text-decoration:none;border-radius:10px;">Pay $${params.depositUsd.toLocaleString()} USD Securely Now</a></div>`
+          : ""
+      }
+      ${
+        safeCustom
+          ? `<div style="background:#F2FBF4;border:1px solid #B7E4C7;border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:21px;color:#1B4332;white-space:pre-wrap;">${safeCustom}</div>`
+          : ""
+      }
+    `,
+  });
+}
+
+export async function sendPaidReceiptEmail(params: {
+  confirmationCode: string;
+  guestName: string;
+  guestEmail: string;
+  roomTitle: string;
+  city: string;
+  checkInLabel: string;
+  checkOutLabel: string;
+  totalUsd: number;
+  amountPaidUsd: number;
+  balanceDueUsd: number;
+  paymentMethod: string;
+  checkInNote?: string;
+}): Promise<MailResult> {
+  const safeCode = escapeHtml(params.confirmationCode);
+  const safeGuest = escapeHtml(params.guestName);
+  const safeTitle = escapeHtml(params.roomTitle);
+  const safeCity = escapeHtml(params.city);
+  const safeNote = escapeHtml(
+    params.checkInNote?.trim() ||
+      "Self check-in begins at 3:00 PM local time. Your smart-lock keypad code & exact door instructions will be delivered 24 hours before arrival."
+  );
+
+  return sendMailSafe({
+    to: params.guestEmail,
+    subject: `PAID RECEIPT & Confirmed Stay (${params.confirmationCode}) — ${params.roomTitle}`,
+    title: "Official Paid Receipt & Confirmed Stay",
+    preheader: `Payment of $${params.amountPaidUsd.toLocaleString()} USD received for ${params.roomTitle} (${params.confirmationCode}).`,
+    text: [
+      `Hi ${params.guestName},`,
+      "",
+      `Thank you! Your payment of $${params.amountPaidUsd.toLocaleString()} USD has been verified and your stay is officially CONFIRMED.`,
+      "",
+      `Confirmation Code: ${params.confirmationCode}`,
+      `Property: ${params.roomTitle} (${params.city})`,
+      `Dates: ${params.checkInLabel} -> ${params.checkOutLabel}`,
+      `Payment Method: ${params.paymentMethod}`,
+      `Amount Paid: $${params.amountPaidUsd.toLocaleString()} USD`,
+      `Remaining Balance at Check-in: $${params.balanceDueUsd.toLocaleString()} USD`,
+      `Total Stay Price: $${params.totalUsd.toLocaleString()} USD`,
+      "",
+      `Check-In Information: ${params.checkInNote?.trim() || "Self check-in begins at 3:00 PM local time. Smart-lock code arrives 24 hours prior."}`,
+    ].join("\n"),
+    bodyHtml: `
+      <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:#ECFDF5;color:#137333;font-size:11.5px;font-weight:700;margin-bottom:10px;">
+        &#10003; PAYMENT VERIFIED &middot; OFFICIAL RECEIPT
+      </div>
+      <h1 style="margin:0 0 8px;font-size:21px;color:#222222;">Your Stay is Confirmed!</h1>
+      <p style="margin:0 0 18px;font-size:14.5px;line-height:22px;color:#484848;">
+        Hi ${safeGuest}, we have received your payment of <strong>$${params.amountPaidUsd.toLocaleString()} USD</strong> for confirmation code <strong>${safeCode}</strong>.
+      </p>
+      <div style="background:#F7F8FA;border:1px solid #E2E5EC;border-radius:12px;padding:16px;font-size:14px;line-height:24px;margin-bottom:18px;">
+        <div><strong>Property:</strong> ${safeTitle} (${safeCity})</div>
+        <div><strong>Dates:</strong> ${escapeHtml(params.checkInLabel)} &rarr; ${escapeHtml(params.checkOutLabel)}</div>
+        <div><strong>Payment Method:</strong> ${escapeHtml(params.paymentMethod)}</div>
+        <div><strong>Amount Paid Today:</strong> <span style="color:#137333;font-weight:700;">$${params.amountPaidUsd.toLocaleString()} USD</span></div>
+        <div><strong>Remaining Balance at Check-in:</strong> $${params.balanceDueUsd.toLocaleString()} USD</div>
+        <div><strong>Total Stay:</strong> $${params.totalUsd.toLocaleString()} USD</div>
+      </div>
+      <div style="background:#F2FBF4;border:1px solid #B7E4C7;border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:21px;color:#1B4332;">
+        <strong>Check-In Guide:</strong> ${safeNote}
+      </div>
+    `,
+  });
 }
