@@ -1153,6 +1153,29 @@ export function TawkChat() {
                     onSubmit={(e) => void submitDirectEmail(e)}
                     className="bg-white rounded-[18px] p-4 border border-[#EBEBEB] shadow-xs space-y-3"
                   >
+                    <div className="flex items-center gap-2.5 pb-2 border-b border-[#F2F2F2]">
+                      <img
+                        src="/sites/airbnb/email/business-avatar.png"
+                        alt="USA Stays Concierge"
+                        className="w-9 h-9 rounded-full shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[13.5px] font-semibold text-[#222222] truncate">
+                            Property Manager Desk
+                          </span>
+                          <img
+                            src="/sites/airbnb/email/verified-badge.png"
+                            alt="Verified Business"
+                            className="w-4 h-4 shrink-0"
+                          />
+                        </div>
+                        <p className="text-[11px] font-medium text-[#1574D8]">
+                          Verified Business · Direct Manager Support
+                        </p>
+                      </div>
+                    </div>
+
                     <div className="grid grid-cols-2 gap-2">
                       <div>
                         <label className="block text-[11px] font-semibold text-[#6A6A6A] mb-1">
@@ -1219,7 +1242,9 @@ export function TawkChat() {
                     >
                       <Mail className="w-4 h-4" />
                       <span>
-                        {emailSending ? "Sending..." : "Send Direct Email"}
+                        {emailSending
+                          ? "Sending..."
+                          : "Message Property Manager"}
                       </span>
                     </button>
 
@@ -1228,7 +1253,7 @@ export function TawkChat() {
                       className="w-full h-9 rounded-[10px] bg-[#F7F7F7] hover:bg-[#EFEFEF] border border-[#EBEBEB] text-[#222222] text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
-                      <span>Open in Your Email App ({SUPPORT_EMAIL})</span>
+                      <span>Open in Email App · Property Manager</span>
                     </a>
                   </form>
                 )}
