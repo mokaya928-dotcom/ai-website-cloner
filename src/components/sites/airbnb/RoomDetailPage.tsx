@@ -138,7 +138,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
   const [promoError, setPromoError] = useState<string | null>(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState(
-    "Credit / Debit Card"
+    "Zelle / Bank Transfer (ACH)"
   );
   const [authReason, setAuthReason] = useState<string | undefined>(undefined);
   const [pendingCheckoutAfterAuth, setPendingCheckoutAfterAuth] = useState(false);
@@ -1050,8 +1050,8 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                 className="w-full h-[50px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 text-white text-[15px] font-semibold transition-opacity cursor-pointer disabled:opacity-60 shadow-sm"
               >
                 {user
-                  ? `Reserve · Pay ${depositPercent}% (${formatPrice(depositKes, currency)})`
-                  : `Create Account & Reserve (${depositPercent}% Deposit)`}
+                  ? `Hold Dates Free · ${depositPercent}% Deposit (${formatPrice(depositKes, currency)})`
+                  : `Sign Up & Hold Dates Free (${depositPercent}% Deposit)`}
               </button>
 
               <button
@@ -1319,7 +1319,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
         </div>
       )}
 
-      {/* Fast 80% Deposit Checkout Modal (requires signed-in account) */}
+      {/* Concierge 24-Hour Free Hold & Verified Property Manager Checkout Modal */}
       {checkoutOpen && user && (
         <div
           className="fixed inset-0 z-[700] bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4"
@@ -1328,18 +1328,34 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Confirm and pay 80% deposit"
+            aria-label="Hold dates free and arrange deposit with Property Manager"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[540px] max-h-[90vh] overflow-y-auto bg-white rounded-[20px] shadow-2xl p-6"
+            className="w-full max-w-[560px] max-h-[90vh] overflow-y-auto bg-white rounded-[20px] shadow-2xl p-6"
           >
             <div className="flex items-center justify-between pb-4 border-b border-[#EBEBEB]">
-              <div>
-                <h3 className="text-[19px] font-semibold text-[#222222]">
-                  Confirm & Pay {depositPercent}% Deposit
-                </h3>
-                <p className="text-[12.5px] text-[#6A6A6A] mt-0.5">
-                  Account: {user.name} ({user.email || user.contact})
-                </p>
+              <div className="flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/sites/airbnb/email/business-avatar.png"
+                  alt="USA Stays Concierge"
+                  className="w-10 h-10 rounded-full shrink-0"
+                />
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <h3 className="text-[18px] font-semibold text-[#222222]">
+                      Hold Dates Free (24h)
+                    </h3>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/sites/airbnb/email/verified-badge.png"
+                      alt="Verified Business"
+                      className="w-4 h-4 shrink-0"
+                    />
+                  </div>
+                  <p className="text-[12.5px] text-[#6A6A6A] mt-0.5">
+                    Guest: {user.name} · No payment taken on this screen
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
@@ -1348,6 +1364,28 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               >
                 <CloseIcon className="w-3.5 h-3.5" />
               </button>
+            </div>
+
+            {/* 3-Step Verified Concierge Trust Strip */}
+            <div className="grid grid-cols-3 gap-2 py-3.5 border-b border-[#EBEBEB] text-center">
+              {[
+                { step: "1", label: "Lock Dates Free", sub: "24-hr written hold" },
+                { step: "2", label: "Chat w/ Manager", sub: "Verified invoice" },
+                { step: "3", label: `${depositPercent}% Deposit`, sub: "Keys & receipt" },
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-[12px] bg-[#F7F8FA] border border-[#EBEBEB] px-2 py-2"
+                >
+                  <div className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#222222] text-white text-[11px] font-bold mb-1">
+                    {item.step}
+                  </div>
+                  <div className="text-[12px] font-semibold text-[#222222]">
+                    {item.label}
+                  </div>
+                  <div className="text-[10.5px] text-[#6A6A6A]">{item.sub}</div>
+                </div>
+              ))}
             </div>
 
             {/* Listing Summary */}
@@ -1373,18 +1411,18 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               </div>
             </div>
 
-            {/* Payment Method Picker */}
+            {/* Preferred Deposit Method for Manager */}
             <div className="py-4 border-b border-[#EBEBEB] space-y-2.5">
               <div className="text-[13.5px] font-semibold text-[#222222] flex items-center gap-2">
                 <CreditCard className="w-4 h-4 text-[#FF385C]" />
-                <span>Choose payment method for {depositPercent}% deposit</span>
+                <span>How would you like the Property Manager to bill your {depositPercent}% deposit?</span>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  "Credit / Debit Card",
-                  "Apple Pay / Google Pay",
-                  "Instant Bank Transfer",
-                  "Customer Support Link",
+                  "Zelle / Bank Transfer (ACH)",
+                  "Official Card Invoice Link",
+                  "PayPal Business Invoice",
+                  "Cash App / Wire via Manager",
                 ].map((method) => (
                   <button
                     key={method}
@@ -1420,17 +1458,17 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                 <span>Total Trip Price</span>
                 <span>{formatPrice(totalKes, currency)}</span>
               </div>
-              <div className="flex justify-between items-center rounded-[12px] bg-[#FFF0F3] border border-[#FFD4DD] px-3.5 py-2.5 mt-2">
+              <div className="flex justify-between items-center rounded-[12px] bg-[#F2FBF4] border border-[#B7E4C7] px-3.5 py-2.5 mt-2">
                 <div>
-                  <div className="text-[14px] font-bold text-[#9F1239]">
-                    Due Now ({depositPercent}% Deposit)
+                  <div className="text-[14px] font-bold text-[#137333]">
+                    Charged Today on Website: $0.00
                   </div>
-                  <div className="text-[11.5px] text-[#9F1239]/80">
-                    Locks your dates & issues instant confirmation code
+                  <div className="text-[11.5px] text-[#1B4332]">
+                    {depositPercent}% deposit ({formatPrice(depositKes, currency)}) is verified directly with your Property Manager
                   </div>
                 </div>
-                <span className="text-[17px] font-bold text-[#9F1239]">
-                  {formatPrice(depositKes, currency)}
+                <span className="text-[15px] font-bold text-[#137333] shrink-0">
+                  24h Free Hold
                 </span>
               </div>
               {balanceKes > 0 && (
@@ -1453,21 +1491,21 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               type="button"
               disabled={reserving}
               onClick={() => void handleConfirmDepositBooking()}
-              className="w-full h-[50px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 text-white text-[15.5px] font-semibold cursor-pointer disabled:opacity-60"
+              className="w-full h-[50px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 text-white text-[15px] font-semibold cursor-pointer disabled:opacity-60"
             >
               {reserving
-                ? "Confirming reservation..."
-                : `Pay ${depositPercent}% Deposit (${formatPrice(depositKes, currency)}) & Confirm`}
+                ? "Locking your 24-hour hold..."
+                : "Hold Dates Free & Connect with Property Manager"}
             </button>
 
             <p className="text-center text-[11.5px] text-[#6A6A6A] mt-3">
-              Protected by AirCover · Free cancellation up to 48 hours before check-in
+              No card stored on site · Official written invoice emailed instantly · Free cancellation up to 48h before check-in
             </p>
           </div>
         </div>
       )}
 
-      {/* In-App Reservation Confirmation Modal (persisted to /trips) */}
+      {/* 24-Hour Reservation Hold Confirmation Modal + 1-Click Live Manager Chat */}
       {bookingConfirmed && (
         <div
           className="fixed inset-0 z-[700] bg-black/50 flex items-center justify-center p-4"
@@ -1477,15 +1515,15 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
             role="dialog"
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[490px] bg-white rounded-[20px] shadow-2xl p-6"
+            className="w-full max-w-[510px] max-h-[90vh] overflow-y-auto bg-white rounded-[20px] shadow-2xl p-6"
           >
             <div className="flex items-center justify-between pb-4 border-b border-[#EBEBEB]">
               <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E6F4EA] text-[#137333] text-[11px] font-bold mb-1">
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-bold mb-1">
                   {bookingConfirmed.status}
                 </span>
                 <h3 className="text-[18px] font-semibold text-[#222222]">
-                  Trip Confirmed ({bookingConfirmed.confirmationCode})
+                  Dates Held for 24 Hours ({bookingConfirmed.confirmationCode})
                 </h3>
               </div>
               <button
@@ -1518,7 +1556,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
 
             <div className="py-4 space-y-2 text-[14px]">
               <div className="flex justify-between">
-                <span className="text-[#6A6A6A]">Booked by</span>
+                <span className="text-[#6A6A6A]">Reserved for</span>
                 <span className="font-medium">
                   {bookingConfirmed.guestName ?? user?.name}
                 </span>
@@ -1530,14 +1568,14 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6A6A6A]">Guests</span>
+                <span className="text-[#6A6A6A]">Preferred Payment</span>
                 <span className="font-medium">
-                  {bookingConfirmed.guests} guest{bookingConfirmed.guests > 1 ? "s" : ""}
+                  {bookingConfirmed.paymentMethod ?? paymentMethod}
                 </span>
               </div>
-              <div className="flex justify-between pt-2 border-t border-[#EBEBEB] font-semibold text-[#137333]">
+              <div className="flex justify-between pt-2 border-t border-[#EBEBEB] font-semibold text-[#9F1239]">
                 <span>
-                  Paid Now ({bookingConfirmed.depositPercent ?? 80}% Deposit)
+                  {bookingConfirmed.depositPercent ?? 80}% Deposit (via Property Manager)
                 </span>
                 <span>{formatPrice(depositKes, currency)}</span>
               </div>
@@ -1555,31 +1593,39 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               </div>
             </div>
 
-            <div className="rounded-[12px] bg-[#F2FBF4] border border-[#B7E4C7] px-4 py-3 text-[12.5px] text-[#1B4332] mb-4">
-              Your {bookingConfirmed.depositPercent ?? 80}% deposit receipt & confirmation code{" "}
-              <strong>{bookingConfirmed.confirmationCode}</strong> are saved in your Trips.
+            <div className="rounded-[12px] bg-[#F2FBF4] border border-[#B7E4C7] px-4 py-3 text-[12.5px] text-[#1B4332] mb-4 space-y-1">
+              <p className="font-semibold">
+                Next Step: Chat directly with your Property Manager to finalize your {bookingConfirmed.depositPercent ?? 80}% deposit.
+              </p>
+              <p>
+                Your written hold summary & code <strong>{bookingConfirmed.confirmationCode}</strong> have been emailed to you and saved in Trips. Nothing has been charged yet.
+              </p>
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <Link
-                href="/trips"
-                className="flex-1 h-[46px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[14.5px] font-semibold flex items-center justify-center hover:opacity-95"
-              >
-                View in Trips
-              </Link>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => {
                   const code = bookingConfirmed.confirmationCode;
+                  const method = bookingConfirmed.paymentMethod ?? paymentMethod;
+                  const depositAmt =
+                    bookingConfirmed.depositUsd ?? bookingConfirmed.totalUsd;
+                  const balanceAmt = bookingConfirmed.balanceDueUsd ?? 0;
                   setBookingConfirmed(null);
                   window.openAirbnbLiveChat?.(
-                    `Hi Customer Support! I just confirmed booking ${code} with an ${depositPercent}% deposit for "${room.fullTitle}".`
+                    `Hi Property Manager! I placed a 24-hour reservation hold (${code}) for "${room.fullTitle}" (${bookingConfirmed.checkInLabel} – ${bookingConfirmed.checkOutLabel}, ${bookingConfirmed.guests} guest${bookingConfirmed.guests > 1 ? "s" : ""}). Preferred payment: ${method}. ${depositPercent}% Deposit: $${depositAmt.toLocaleString()} USD${balanceAmt > 0 ? ` (20% balance $${balanceAmt.toLocaleString()} at check-in)` : ""}. Please share my verified payment instructions!`
                   );
                 }}
-                className="px-4 h-[46px] rounded-full border border-[#222222] text-[#222222] text-[13.5px] font-semibold hover:bg-[#F7F7F7] cursor-pointer"
+                className="flex-1 h-[46px] px-4 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[14px] font-semibold flex items-center justify-center hover:opacity-95 cursor-pointer"
               >
-                Support
+                Chat with Property Manager Now
               </button>
+              <Link
+                href="/trips"
+                className="px-5 h-[46px] rounded-full border border-[#222222] text-[#222222] text-[13.5px] font-semibold hover:bg-[#F7F7F7] flex items-center justify-center"
+              >
+                View Trips
+              </Link>
             </div>
           </div>
         </div>

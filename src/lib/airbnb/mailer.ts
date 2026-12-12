@@ -452,38 +452,44 @@ export async function sendBookingConfirmationEmails(params: {
   const safeCity = escapeHtml(params.city);
 
   const summaryLines = [
-    `Confirmation Code: ${params.confirmationCode}`,
+    `Reservation Hold Code: ${params.confirmationCode}`,
     `Property: ${params.roomTitle} (${params.city})`,
     `Dates: ${params.checkInLabel} -> ${params.checkOutLabel} (${params.nights} nights, ${params.guests} guests)`,
     `Total Trip Price: $${params.totalUsd.toLocaleString()} USD`,
-    `Paid Now (${params.depositPercent}%): $${params.depositUsd.toLocaleString()} USD via ${params.paymentMethod}`,
+    `Charged on Website Today: $0.00 (Free 24-Hour Date Hold)`,
+    `${params.depositPercent}% Deposit (via Property Manager · ${params.paymentMethod}): $${params.depositUsd.toLocaleString()} USD`,
     `Balance Due at Check-in: $${params.balanceDueUsd.toLocaleString()} USD`,
   ];
 
   const guestMail = await sendMailSafe({
     to: params.guestEmail,
-    subject: `Reservation Confirmed (${params.confirmationCode}) — ${params.roomTitle}`,
-    title: "Reservation Confirmed",
-    preheader: `Booking ${params.confirmationCode} confirmed for ${params.roomTitle}.`,
+    subject: `24-Hour Reservation Hold (${params.confirmationCode}) — ${params.roomTitle}`,
+    title: "24-Hour Reservation Hold Confirmed",
+    preheader: `Your dates are held free for 24h (${params.confirmationCode}). Connect with your Property Manager to complete the ${params.depositPercent}% deposit.`,
     text: [
       `Hi ${params.guestName},`,
       "",
-      "Your reservation is confirmed!",
+      "Your dates are now held free for 24 hours — nothing has been charged on the website.",
+      "Next Step: Open Live Chat on the website or reply to your Property Manager to receive your verified payment instructions and finalize your stay.",
       "",
       ...summaryLines,
     ].join("\n"),
     bodyHtml: `
-      <h1 style="margin:0 0 8px;font-size:21px;color:#222222;">Reservation Confirmed</h1>
-      <p style="margin:0 0 18px;font-size:14.5px;color:#484848;">
-        Hi ${safeGuest}, your booking reference is <strong>${safeCode}</strong>.
+      <h1 style="margin:0 0 8px;font-size:21px;color:#222222;">24-Hour Reservation Hold Confirmed</h1>
+      <p style="margin:0 0 18px;font-size:14.5px;line-height:22px;color:#484848;">
+        Hi ${safeGuest}, your dates are now locked free for <strong>24 hours</strong> under hold reference <strong>${safeCode}</strong>. <strong>$0.00 has been charged on the website.</strong>
       </p>
-      <div style="background:#F7F8FA;border:1px solid #E2E5EC;border-radius:12px;padding:16px;font-size:14px;line-height:24px;">
+      <div style="background:#F7F8FA;border:1px solid #E2E5EC;border-radius:12px;padding:16px;font-size:14px;line-height:24px;margin-bottom:18px;">
         <div><strong>Listing:</strong> ${safeTitle} (${safeCity})</div>
         <div><strong>Dates:</strong> ${escapeHtml(params.checkInLabel)} &rarr; ${escapeHtml(params.checkOutLabel)} (${params.nights} nights)</div>
         <div><strong>Guests:</strong> ${params.guests}</div>
-        <div><strong>Total:</strong> $${params.totalUsd.toLocaleString()} USD</div>
-        <div><strong>Paid Now (${params.depositPercent}%):</strong> $${params.depositUsd.toLocaleString()} USD</div>
+        <div><strong>Total Stay:</strong> $${params.totalUsd.toLocaleString()} USD</div>
+        <div><strong>Preferred Method:</strong> ${escapeHtml(params.paymentMethod)}</div>
+        <div><strong>${params.depositPercent}% Deposit (via Property Manager):</strong> $${params.depositUsd.toLocaleString()} USD</div>
         <div><strong>Balance Due at Check-in:</strong> $${params.balanceDueUsd.toLocaleString()} USD</div>
+      </div>
+      <div style="background:#F2FBF4;border:1px solid #B7E4C7;border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:21px;color:#1B4332;">
+        <strong>Next Step:</strong> Open <strong>Customer Support &rarr; Live Chat</strong> on <a href="${escapeHtml(getSiteUrl())}" style="color:#137333;font-weight:700;">${escapeHtml(getSiteUrl().replace(/^https?:\/\//, ""))}</a> and share reference <strong>${safeCode}</strong> so your Property Manager can send your verified ${escapeHtml(params.paymentMethod)} invoice and check-in guide.
       </div>
     `,
   });
@@ -495,21 +501,23 @@ export async function sendBookingConfirmationEmails(params: {
       : await sendMailSafe({
           to: adminEmail,
           replyTo: params.guestEmail,
-          subject: `[New Booking ${params.confirmationCode}] $${params.depositUsd} deposit — ${params.roomTitle}`,
-          title: `New Reservation (${params.confirmationCode})`,
-          preheader: `${params.guestName} booked ${params.roomTitle}.`,
+          subject: `[24h Hold ${params.confirmationCode}] $${params.depositUsd} via ${params.paymentMethod} — ${params.roomTitle}`,
+          title: `New 24-Hour Reservation Hold (${params.confirmationCode})`,
+          preheader: `${params.guestName} held ${params.roomTitle} — ready for manual deposit invoice.`,
           text: [
             `Guest: ${params.guestName} (${params.guestEmail})`,
+            `Action Needed: Contact guest via Live Chat or email with verified ${params.paymentMethod} instructions for $${params.depositUsd} USD.`,
             "",
             ...summaryLines,
           ].join("\n"),
           bodyHtml: `
-            <h2 style="margin:0 0 12px;font-size:18px;">New Reservation (${safeCode})</h2>
+            <h2 style="margin:0 0 12px;font-size:18px;">New 24h Reservation Hold (${safeCode})</h2>
             <p style="margin:4px 0;font-size:14px;"><strong>Guest:</strong> ${safeGuest} (${escapeHtml(params.guestEmail)})</p>
             <p style="margin:4px 0;font-size:14px;"><strong>Listing:</strong> ${safeTitle} (${safeCity})</p>
             <p style="margin:4px 0;font-size:14px;"><strong>Dates:</strong> ${escapeHtml(params.checkInLabel)} &rarr; ${escapeHtml(params.checkOutLabel)}</p>
-            <p style="margin:4px 0;font-size:14px;"><strong>Deposit Paid (${params.depositPercent}%):</strong> $${params.depositUsd.toLocaleString()} USD</p>
-            <p style="margin:4px 0;font-size:14px;"><strong>Balance Due:</strong> $${params.balanceDueUsd.toLocaleString()} USD</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Preferred Payment:</strong> ${escapeHtml(params.paymentMethod)}</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>${params.depositPercent}% Deposit to Collect:</strong> $${params.depositUsd.toLocaleString()} USD</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Balance at Check-in:</strong> $${params.balanceDueUsd.toLocaleString()} USD</p>
           `,
         });
 

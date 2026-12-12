@@ -105,8 +105,8 @@ export async function POST(request: NextRequest) {
         guestEmail,
         status:
           depositPercent === 80
-            ? "Confirmed · 80% Deposit Paid"
-            : "Confirmed · Paid in Full",
+            ? "Dates Held 24h · Pending Manager Deposit"
+            : "Dates Held 24h · Full Payment via Manager",
         createdAt: new Date().toISOString(),
       },
     },

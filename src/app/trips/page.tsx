@@ -94,7 +94,7 @@ export default function TripsPage() {
                 <div className="flex-1 p-5 flex flex-col justify-between gap-3">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E6F4EA] text-[#137333] text-[11px] font-semibold">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-semibold">
                         {trip.status} · {trip.confirmationCode}
                       </span>
                     </div>
@@ -121,8 +121,8 @@ export default function TripsPage() {
                           ${trip.totalUsd.toLocaleString("en-US")} USD total
                         </span>
                         {typeof trip.depositUsd === "number" && (
-                          <div className="text-[12px] text-[#137333] font-medium mt-0.5">
-                            Paid ({trip.depositPercent ?? 80}% deposit): $
+                          <div className="text-[12px] text-[#9F1239] font-medium mt-0.5">
+                            {trip.depositPercent ?? 80}% deposit via Manager: $
                             {trip.depositUsd.toLocaleString("en-US")}
                             {typeof trip.balanceDueUsd === "number" &&
                               trip.balanceDueUsd > 0 && (
@@ -144,6 +144,17 @@ export default function TripsPage() {
                         <span>Cancel</span>
                       </button>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        window.openAirbnbLiveChat?.(
+                          `Hi Property Manager! Following up on reservation hold ${trip.confirmationCode} for "${trip.roomTitle}" (${trip.checkInLabel} – ${trip.checkOutLabel}). Preferred method: ${trip.paymentMethod ?? "Zelle / Bank Transfer"}. Ready to complete my ${trip.depositPercent ?? 80}% deposit ($${(trip.depositUsd ?? trip.totalUsd).toLocaleString()} USD).`
+                        );
+                      }}
+                      className="w-full h-9 rounded-[10px] bg-[#222222] hover:bg-black text-white text-[12.5px] font-semibold cursor-pointer transition-colors"
+                    >
+                      Chat with Property Manager to Complete Deposit
+                    </button>
                   </div>
                 </div>
               </div>
