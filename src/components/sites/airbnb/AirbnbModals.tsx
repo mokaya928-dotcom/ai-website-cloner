@@ -5,32 +5,42 @@ import Link from "next/link";
 import { CloseIcon } from "./icons";
 import { HOST_FIGURINE_ICON } from "@/data/airbnb/catalog";
 import { CURRENCIES } from "@/lib/airbnb/currency";
-import { useAirbnbStore } from "./AirbnbStoreProvider";
+import { useAirbnbStore, type LocalUser } from "./AirbnbStoreProvider";
 import type { CurrencyOption } from "@/types/airbnb";
 
 interface AuthModalProps {
   open: boolean;
   onClose: () => void;
+  reason?: string;
+  onAuthenticated?: (user: LocalUser) => void;
 }
 
-export function AuthModal({ open, onClose }: AuthModalProps) {
+export function AuthModal({
+  open,
+  onClose,
+  reason,
+  onAuthenticated,
+}: AuthModalProps) {
   const { user, signIn, signOut } = useAirbnbStore();
+  const [mode, setMode] = useState<"signup" | "login">("signup");
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
 
   if (!open) return null;
 
   return (
     <div
-      className="fixed inset-0 z-[700] bg-black/50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[700] bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Log in or sign up"
+        aria-label="Create account or log in"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[568px] bg-white rounded-[16px] shadow-2xl overflow-hidden"
+        className="w-full max-w-[520px] bg-white rounded-[20px] shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
       >
         <div className="relative flex items-center justify-center h-[64px] border-b border-[#EBEBEB] px-6">
           <button
@@ -42,20 +52,63 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
             <CloseIcon className="w-3.5 h-3.5" />
           </button>
           <span className="text-[16px] font-semibold text-[#222222]">
-            {user ? "Your account" : "Log in or sign up"}
+            {user
+              ? "Your account"
+              : mode === "signup"
+                ? "Create your account"
+                : "Log in to your account"}
           </span>
         </div>
 
         <div className="p-6">
-          <h2 className="text-[22px] font-semibold text-[#222222] mb-5">
-            {user ? `Welcome back, ${user.name}` : "Welcome to Airbnb"}
+          {reason && !user && (
+            <div className="mb-4 rounded-[12px] bg-[#FFF0F3] border border-[#FFD4DD] px-4 py-3 text-[13px] text-[#9F1239] font-medium">
+              {reason}
+            </div>
+          )}
+
+          {!user && (
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-[12px] bg-[#F2F2F2] mb-5">
+              <button
+                type="button"
+                onClick={() => setMode("signup")}
+                className={`h-9 rounded-[9px] text-[13.5px] font-semibold transition-all cursor-pointer ${
+                  mode === "signup"
+                    ? "bg-white text-[#222222] shadow-xs"
+                    : "text-[#6A6A6A] hover:text-[#222222]"
+                }`}
+              >
+                Create Account
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("login")}
+                className={`h-9 rounded-[9px] text-[13.5px] font-semibold transition-all cursor-pointer ${
+                  mode === "login"
+                    ? "bg-white text-[#222222] shadow-xs"
+                    : "text-[#6A6A6A] hover:text-[#222222]"
+                }`}
+              >
+                Log In
+              </button>
+            </div>
+          )}
+
+          <h2 className="text-[21px] font-semibold text-[#222222] mb-4">
+            {user
+              ? `Welcome back, ${user.name}`
+              : mode === "signup"
+                ? "Join Airbnb USA in 15 seconds"
+                : "Welcome back"}
           </h2>
 
           {user ? (
             <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F7F7F7] p-5 text-[14px] text-[#222222] space-y-3">
               <p className="font-semibold">Signed in as {user.name}</p>
               <p className="text-[#6A6A6A]">
-                Contact: {user.contact}. Your wishlists, currency preference, and booked trips are saved automatically in this browser.
+                Email / Contact: {user.email || user.contact}. Your wishlists,
+                currency preference, and booked trips are saved automatically in
+                this browser.
               </p>
               <div className="flex items-center gap-3 pt-2">
                 <Link
@@ -88,48 +141,106 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                signIn({
-                  name: name.trim() || "Traveler",
-                  contact: phone.trim() || "+1 (555) 010-2026",
-                });
+                const cleanEmail = email.trim();
+                const derivedName =
+                  name.trim() ||
+                  (cleanEmail.includes("@")
+                    ? cleanEmail.split("@")[0]
+                    : "Traveler");
+                const newUser: LocalUser = {
+                  name: derivedName,
+                  contact: cleanEmail || phone.trim() || "+1 (555) 010-2026",
+                  email: cleanEmail || undefined,
+                  phone: phone.trim() || undefined,
+                };
+                signIn(newUser);
                 onClose();
+                onAuthenticated?.(newUser);
               }}
               className="space-y-4"
             >
-              <div className="rounded-[8px] border border-[#B0B0B0] overflow-hidden">
-                <div className="px-3.5 py-2.5 border-b border-[#B0B0B0]">
-                  <div className="text-[12px] text-[#6A6A6A]">Your name</div>
+              <div className="rounded-[12px] border border-[#B0B0B0] overflow-hidden divide-y divide-[#DDDDDD]">
+                {mode === "signup" && (
+                  <div className="px-3.5 py-2.5">
+                    <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
+                      Full name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Alex Morgan"
+                      className="w-full text-[15px] text-[#222222] placeholder:text-[#999999] focus:outline-none mt-0.5"
+                    />
+                  </div>
+                )}
+
+                <div className="px-3.5 py-2.5">
+                  <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
+                    Email address * (for booking confirmation & deposit receipt)
+                  </label>
                   <input
-                    type="text"
+                    type="email"
                     required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Morgan"
-                    className="w-full text-[15px] text-[#222222] placeholder:text-[#6A6A6A] focus:outline-none mt-0.5"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="alex@example.com"
+                    className="w-full text-[15px] text-[#222222] placeholder:text-[#999999] focus:outline-none mt-0.5"
                   />
                 </div>
-                <div className="px-3.5 py-2.5 border-b border-[#B0B0B0]">
-                  <div className="text-[12px] text-[#6A6A6A]">Country/Region</div>
-                  <div className="text-[15px] text-[#222222]">United States (+1)</div>
-                </div>
-                <div className="px-3.5 py-3">
+
+                {mode === "signup" && (
+                  <div className="px-3.5 py-2.5">
+                    <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
+                      Phone number (United States +1)
+                    </label>
+                    <input
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+1 (555) 234-5678"
+                      className="w-full text-[15px] text-[#222222] placeholder:text-[#999999] focus:outline-none mt-0.5"
+                    />
+                  </div>
+                )}
+
+                <div className="px-3.5 py-2.5">
+                  <label className="block text-[11.5px] font-medium text-[#6A6A6A]">
+                    Password *
+                  </label>
                   <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Phone number or email"
-                    className="w-full text-[15px] text-[#222222] placeholder:text-[#6A6A6A] focus:outline-none"
+                    type="password"
+                    required
+                    minLength={4}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder={
+                      mode === "signup"
+                        ? "Create a password (4+ chars)"
+                        : "Enter your password"
+                    }
+                    className="w-full text-[15px] text-[#222222] placeholder:text-[#999999] focus:outline-none mt-0.5"
                   />
                 </div>
               </div>
-              <p className="text-[12px] leading-[16px] text-[#6A6A6A]">
-                Your session, wishlists, and booked trips stay saved locally across pages and refreshes.
+
+              <p className="text-[12px] leading-[17px] text-[#6A6A6A]">
+                Your account secures your 80% deposit reservation, confirmation
+                code, wishlists, and trip receipts across devices and refreshes.
               </p>
+
               <button
                 type="submit"
-                className="w-full h-[48px] rounded-[8px] bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[16px] font-semibold cursor-pointer hover:opacity-95 transition-opacity"
+                className="w-full h-[48px] rounded-[10px] bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[15.5px] font-semibold cursor-pointer hover:opacity-95 transition-opacity"
               >
-                Continue
+                {mode === "signup"
+                  ? reason
+                    ? "Create Account & Continue to 80% Deposit"
+                    : "Create Account"
+                  : reason
+                    ? "Log In & Continue to 80% Deposit"
+                    : "Log In"}
               </button>
             </form>
           )}

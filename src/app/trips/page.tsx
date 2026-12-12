@@ -114,18 +114,36 @@ export default function TripsPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-[#EBEBEB]">
-                    <span className="text-[15px] font-semibold text-[#222222]">
-                      ${trip.totalUsd.toLocaleString("en-US")} USD
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => cancelTrip(trip.id)}
-                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#C13515] hover:underline cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      <span>Cancel</span>
-                    </button>
+                  <div className="pt-3 border-t border-[#EBEBEB] space-y-2">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="text-[15px] font-semibold text-[#222222]">
+                          ${trip.totalUsd.toLocaleString("en-US")} USD total
+                        </span>
+                        {typeof trip.depositUsd === "number" && (
+                          <div className="text-[12px] text-[#137333] font-medium mt-0.5">
+                            Paid ({trip.depositPercent ?? 80}% deposit): $
+                            {trip.depositUsd.toLocaleString("en-US")}
+                            {typeof trip.balanceDueUsd === "number" &&
+                              trip.balanceDueUsd > 0 && (
+                                <span className="text-[#6A6A6A]">
+                                  {" "}
+                                  · Balance at check-in: $
+                                  {trip.balanceDueUsd.toLocaleString("en-US")}
+                                </span>
+                              )}
+                          </div>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => cancelTrip(trip.id)}
+                        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#C13515] hover:underline cursor-pointer shrink-0"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Cancel</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>

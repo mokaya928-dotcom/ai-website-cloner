@@ -12,7 +12,6 @@ import {
   MessageSquare,
   Share,
   Sparkles,
-  Tag,
   Wifi,
   Utensils,
   Laptop,
@@ -26,6 +25,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Award,
+  CreditCard,
+  Lock,
+  ShieldCheck,
+  UserCheck,
+  Zap,
 } from "lucide-react";
 import {
   AirbnbLogo,
@@ -50,7 +54,7 @@ import {
   HOST_FIGURINE_ICON,
 } from "@/data/airbnb/catalog";
 import { formatPrice } from "@/lib/airbnb/currency";
-import { useAirbnbStore, type SavedTrip } from "./AirbnbStoreProvider";
+import { useAirbnbStore, type LocalUser, type SavedTrip } from "./AirbnbStoreProvider";
 import type {
   ListingItem,
   RoomDetail,
@@ -114,7 +118,7 @@ function LaurelIcon({ flip = false }: { flip?: boolean }) {
 }
 
 export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
-  const { currency, setCurrency, wishlistedIds, toggleWishlist, addTrip } =
+  const { currency, setCurrency, wishlistedIds, toggleWishlist, addTrip, user } =
     useAirbnbStore();
   const saved = wishlistedIds.has(room.id);
   const [shareCopied, setShareCopied] = useState(false);
@@ -126,6 +130,19 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
   const [adults, setAdults] = useState(1);
   const [children, setChildren] = useState(0);
   const [infants, setInfants] = useState(0);
+
+  // Fast-booking deposit, promo & checkout state
+  const [depositPercent, setDepositPercent] = useState<80 | 100>(80);
+  const [promoInput, setPromoInput] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
+  const [promoError, setPromoError] = useState<string | null>(null);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState(
+    "Credit / Debit Card"
+  );
+  const [authReason, setAuthReason] = useState<string | undefined>(undefined);
+  const [pendingCheckoutAfterAuth, setPendingCheckoutAfterAuth] = useState(false);
+  const [bookingError, setBookingError] = useState<string | null>(null);
 
   // Modals & UI state
   const [showStickyNav, setShowStickyNav] = useState(false);
@@ -146,8 +163,48 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
 
   const nights = checkOut && checkOut > checkIn ? checkOut - checkIn : 2;
   const nightlyKes = Math.round(room.priceKes / 2);
-  const totalKes = nightlyKes * nights;
+  const subtotalKes = nightlyKes * nights;
+  const lengthDiscountRate = nights >= 28 ? 0.2 : nights >= 7 ? 0.1 : 0;
+  const promoDiscountRate = appliedPromo ? 0.1 : 0;
+  const totalDiscountRate = Math.min(0.3, lengthDiscountRate + promoDiscountRate);
+  const discountKes = Math.round(subtotalKes * totalDiscountRate);
+  const totalKes = Math.max(nightlyKes, subtotalKes - discountKes);
+  const depositKes = Math.round((totalKes * depositPercent) / 100);
+  const balanceKes = Math.max(0, totalKes - depositKes);
   const totalGuests = adults + children;
+
+  const handleApplyPromo = () => {
+    const code = promoInput.trim().toUpperCase();
+    if (!code) return;
+    if (["WELCOME10", "USA10", "SAVE10", "FASTBOOK"].includes(code)) {
+      setAppliedPromo(code);
+      setPromoError(null);
+    } else {
+      setAppliedPromo(null);
+      setPromoError("Try WELCOME10 for an instant 10% off.");
+    }
+  };
+
+  const startReserveFlow = () => {
+    setBookingError(null);
+    if (!user) {
+      setAuthReason(
+        `Create a free account (or log in) to confirm "${room.fullTitle}" with an 80% deposit.`
+      );
+      setPendingCheckoutAfterAuth(true);
+      setAuthOpen(true);
+      return;
+    }
+    setCheckoutOpen(true);
+  };
+
+  const handleAuthenticated = (signedInUser: LocalUser) => {
+    if (pendingCheckoutAfterAuth && signedInUser) {
+      setPendingCheckoutAfterAuth(false);
+      setAuthReason(undefined);
+      setCheckoutOpen(true);
+    }
+  };
 
   const handleDaySelect = (dayIdx: number) => {
     if (dayIdx < 11) return;
@@ -172,10 +229,18 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
     if (found) toggleWishlist(found);
   };
 
-  const handleReserve = async () => {
+  const handleConfirmDepositBooking = async () => {
+    if (!user) {
+      setCheckoutOpen(false);
+      startReserveFlow();
+      return;
+    }
     setReserving(true);
+    setBookingError(null);
     try {
       const totalUsd = Math.max(1, Math.round(totalKes / 129));
+      const discountUsd = Math.round(discountKes / 129);
+      const guestEmail = user.email || user.contact;
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -189,13 +254,49 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
           nights,
           guests: totalGuests,
           totalUsd,
+          depositPercent,
+          discountUsd,
+          promoCode: appliedPromo ?? undefined,
+          paymentMethod,
+          guestName: user.name,
+          guestEmail,
         }),
       });
       if (res.ok) {
         const data = (await res.json()) as { booking: SavedTrip };
         addTrip(data.booking);
+        setCheckoutOpen(false);
         setBookingConfirmed(data.booking);
+        // Notify live Customer Support inbox immediately of confirmed booking
+        if (typeof window !== "undefined") {
+          const tawk = (
+            window as Window & {
+              Tawk_API?: {
+                addEvent?: (
+                  name: string,
+                  meta?: Record<string, string>,
+                  cb?: () => void
+                ) => void;
+              };
+            }
+          ).Tawk_API;
+          tawk?.addEvent?.(
+            "booking-confirmed",
+            {
+              code: data.booking.confirmationCode,
+              listing: room.fullTitle.slice(0, 100),
+              deposit: `${depositPercent}% ($${data.booking.depositUsd ?? totalUsd})`,
+              guest: `${user.name} (${guestEmail})`,
+            },
+            () => {}
+          );
+        }
+      } else {
+        const err = (await res.json()) as { error?: string };
+        setBookingError(err.error || "Could not complete reservation.");
       }
+    } catch {
+      setBookingError("Network error while confirming reservation.");
     } finally {
       setReserving(false);
     }
@@ -347,10 +448,10 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                 <button
                   type="button"
                   disabled={reserving}
-                  onClick={() => void handleReserve()}
+                  onClick={startReserveFlow}
                   className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[14px] font-semibold cursor-pointer disabled:opacity-60"
                 >
-                  {reserving ? "Booking..." : "Reserve"}
+                  {user ? `Reserve (${depositPercent}%)` : "Sign up & Reserve"}
                 </button>
               </div>
             </div>
@@ -692,27 +793,59 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
 
           {/* RIGHT COLUMN: Sticky Reservation Card */}
           <aside className="hidden lg:block sticky top-[148px]">
-            {/* "Prices include all fees" pill banner */}
-            <div className="flex items-center justify-center gap-2.5 py-3.5 px-5 mb-5 rounded-[12px] bg-white border border-[#EBEBEB] shadow-[0_6px_16px_rgba(0,0,0,0.08)]">
-              <Tag className="w-5 h-5 text-[#FF385C] fill-[#FF385C]/20" />
-              <span className="text-[14px] font-medium text-[#222222]">
-                Prices include all fees
+            {/* "80% deposit locks dates" pill banner */}
+            <div className="flex items-center justify-center gap-2.5 py-3 px-4 mb-4 rounded-[12px] bg-white border border-[#EBEBEB] shadow-[0_6px_16px_rgba(0,0,0,0.08)]">
+              <Zap className="w-4 h-4 text-[#FF385C] fill-[#FF385C]/20 shrink-0" />
+              <span className="text-[13.5px] font-medium text-[#222222]">
+                Instant confirm with <strong>80% deposit</strong> · All fees included
               </span>
             </div>
 
             {/* Booking Widget */}
-            <div className="rounded-[12px] border border-[#DDDDDD] bg-white shadow-[0_6px_16px_rgba(0,0,0,0.12)] p-6">
-              <div className="flex items-baseline gap-1.5 mb-5">
-                <span className="text-[22px] font-semibold underline decoration-[1.5px] underline-offset-4 text-[#222222]">
-                  {formatPrice(totalKes, currency)}
-                </span>
-                <span className="text-[15px] text-[#222222]">
-                  for {nights} night{nights > 1 ? "s" : ""}
-                </span>
+            <div className="rounded-[16px] border border-[#DDDDDD] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.12)] p-6">
+              <div className="flex items-baseline justify-between gap-2 mb-3">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-[22px] font-semibold underline decoration-[1.5px] underline-offset-4 text-[#222222]">
+                    {formatPrice(totalKes, currency)}
+                  </span>
+                  <span className="text-[14.5px] text-[#6A6A6A]">
+                    for {nights} night{nights > 1 ? "s" : ""}
+                  </span>
+                </div>
+                {discountKes > 0 && (
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#E6F4EA] text-[#137333]">
+                    -{Math.round(totalDiscountRate * 100)}% OFF
+                  </span>
+                )}
+              </div>
+
+              {/* 1-Click Fast Stay Presets */}
+              <div className="flex items-center gap-1.5 mb-3.5">
+                {[
+                  { label: "2 nights", n: 2 },
+                  { label: "3 nights", n: 3 },
+                  { label: "7 nights (-10%)", n: 7 },
+                ].map((preset) => {
+                  const active = nights === preset.n;
+                  return (
+                    <button
+                      key={preset.n}
+                      type="button"
+                      onClick={() => setCheckOut(checkIn + preset.n)}
+                      className={`flex-1 py-1.5 px-2 rounded-[8px] text-[11.5px] font-semibold border transition-colors cursor-pointer ${
+                        active
+                          ? "bg-[#222222] text-white border-[#222222]"
+                          : "bg-[#FAFAFA] text-[#222222] border-[#E5E5E5] hover:border-[#222222]"
+                      }`}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Check-in / Checkout / Guests Grid */}
-              <div className="rounded-[8px] border border-[#B0B0B0] mb-4">
+              <div className="rounded-[10px] border border-[#B0B0B0] mb-3.5">
                 <div className="grid grid-cols-2 border-b border-[#B0B0B0]">
                   <div className="p-3 border-r border-[#B0B0B0]">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-[#222222]">
@@ -802,45 +935,181 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                 </div>
               </div>
 
+              {/* 80% Deposit Payment Plan Selector */}
+              <div className="rounded-[12px] border border-[#EBEBEB] bg-[#FAFAFA] p-2.5 mb-3.5 space-y-1.5">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#6A6A6A] px-1">
+                  Payment Schedule
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDepositPercent(80)}
+                  className={`w-full text-left px-3 py-2 rounded-[10px] border transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                    depositPercent === 80
+                      ? "bg-white border-[#222222] shadow-xs"
+                      : "bg-transparent border-transparent hover:bg-white/70"
+                  }`}
+                >
+                  <div>
+                    <div className="text-[13px] font-semibold text-[#222222] flex items-center gap-1.5">
+                      <span>80% Deposit to Confirm</span>
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#FFF0F3] text-[#D70466]">
+                        Fastest
+                      </span>
+                    </div>
+                    <div className="text-[11.5px] text-[#6A6A6A]">
+                      20% ({formatPrice(Math.round(totalKes * 0.2), currency)}) due at check-in
+                    </div>
+                  </div>
+                  <span className="text-[13.5px] font-bold text-[#222222]">
+                    {formatPrice(Math.round(totalKes * 0.8), currency)}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDepositPercent(100)}
+                  className={`w-full text-left px-3 py-2 rounded-[10px] border transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                    depositPercent === 100
+                      ? "bg-white border-[#222222] shadow-xs"
+                      : "bg-transparent border-transparent hover:bg-white/70"
+                  }`}
+                >
+                  <div>
+                    <div className="text-[13px] font-semibold text-[#222222]">
+                      Pay 100% in Full
+                    </div>
+                    <div className="text-[11.5px] text-[#6A6A6A]">
+                      Nothing due at check-in
+                    </div>
+                  </div>
+                  <span className="text-[13.5px] font-bold text-[#222222]">
+                    {formatPrice(totalKes, currency)}
+                  </span>
+                </button>
+              </div>
+
+              {/* Promo Code Box */}
+              <div className="mb-3.5">
+                <div className="flex gap-1.5">
+                  <input
+                    type="text"
+                    value={promoInput}
+                    onChange={(e) => setPromoInput(e.target.value)}
+                    placeholder="Promo code (try WELCOME10)"
+                    className="flex-1 h-9 px-3 rounded-[8px] border border-[#DDDDDD] text-[12.5px] text-[#222222] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#222222]"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleApplyPromo}
+                    className="px-3.5 h-9 rounded-[8px] bg-[#222222] hover:bg-black text-white text-[12px] font-semibold cursor-pointer"
+                  >
+                    Apply
+                  </button>
+                </div>
+                {appliedPromo && (
+                  <div className="text-[11.5px] text-[#137333] font-medium mt-1">
+                    Code <strong>{appliedPromo}</strong> applied — 10% instant savings!
+                  </div>
+                )}
+                {promoError && (
+                  <div className="text-[11.5px] text-[#C13515] mt-1">
+                    {promoError}
+                  </div>
+                )}
+              </div>
+
+              {/* Account Status Banner */}
+              <div
+                className={`mb-3 px-3 py-2 rounded-[10px] text-[12px] flex items-center gap-2 ${
+                  user
+                    ? "bg-[#ECFDF5] text-[#166534] border border-[#BBF7D0]"
+                    : "bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA]"
+                }`}
+              >
+                {user ? (
+                  <>
+                    <UserCheck className="w-4 h-4 shrink-0" />
+                    <span className="truncate">
+                      Signed in as <strong>{user.name}</strong> · Ready to book
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Lock className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      Free account required before reserving (takes 15s)
+                    </span>
+                  </>
+                )}
+              </div>
+
               {/* Pink Gradient Reserve Button */}
               <button
                 type="button"
                 disabled={reserving}
-                onClick={() => void handleReserve()}
-                className="w-full h-[48px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 text-white text-[16px] font-semibold transition-opacity cursor-pointer disabled:opacity-60"
+                onClick={startReserveFlow}
+                className="w-full h-[50px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 text-white text-[15px] font-semibold transition-opacity cursor-pointer disabled:opacity-60 shadow-sm"
               >
-                {reserving ? "Booking..." : "Reserve"}
+                {user
+                  ? `Reserve · Pay ${depositPercent}% (${formatPrice(depositKes, currency)})`
+                  : `Create Account & Reserve (${depositPercent}% Deposit)`}
               </button>
 
               <button
                 type="button"
                 onClick={() =>
                   window.openAirbnbLiveChat?.(
-                    `Hi! I have a question before booking "${room.fullTitle}" (${formatReadableDate(checkIn)} – ${formatReadableDate(checkOut ?? checkIn + 2)}).`
+                    `Hi! I have a question before paying the ${depositPercent}% deposit for "${room.fullTitle}" (${formatReadableDate(checkIn)} – ${formatReadableDate(checkOut ?? checkIn + 2)}).`
                   )
                 }
-                className="w-full mt-2.5 h-[42px] rounded-full border border-[#DDDDDD] hover:border-[#222222] text-[#222222] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full mt-2.5 h-[42px] rounded-full border border-[#DDDDDD] hover:border-[#222222] text-[#222222] text-[13.5px] font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
-                <span>Chat with us before booking</span>
+                <span>Chat with Customer Support before booking</span>
               </button>
 
-              <p className="text-center text-[14px] text-[#222222] mt-3.5">
-                You won&apos;t be charged yet
-              </p>
+              {/* Trust Badges */}
+              <div className="mt-3.5 flex items-center justify-center gap-3 text-[11.5px] text-[#6A6A6A]">
+                <span className="inline-flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#22C55E]" />
+                  AirCover
+                </span>
+                <span>·</span>
+                <span>48h free cancel</span>
+                <span>·</span>
+                <span>Instant code</span>
+              </div>
 
-              {/* Price Breakdown */}
-              <div className="mt-5 pt-5 border-t border-[#EBEBEB] space-y-2.5 text-[14px]">
+              {/* Price & 80% Deposit Breakdown */}
+              <div className="mt-4 pt-4 border-t border-[#EBEBEB] space-y-2 text-[13.5px]">
                 <div className="flex justify-between">
                   <span className="underline text-[#222222]">
                     {formatPrice(nightlyKes, currency)} × {nights} nights
                   </span>
-                  <span>{formatPrice(totalKes, currency)}</span>
+                  <span>{formatPrice(subtotalKes, currency)}</span>
                 </div>
-                <div className="flex justify-between font-semibold text-[15px] pt-3 border-t border-[#EBEBEB]">
+                {discountKes > 0 && (
+                  <div className="flex justify-between text-[#137333] font-medium">
+                    <span>
+                      Savings ({appliedPromo ? `${appliedPromo} + ` : ""}
+                      {nights >= 7 ? "Long-stay" : "Promo"})
+                    </span>
+                    <span>−{formatPrice(discountKes, currency)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between font-semibold text-[14.5px] pt-2.5 border-t border-[#EBEBEB]">
                   <span>Total (all fees included)</span>
                   <span>{formatPrice(totalKes, currency)}</span>
                 </div>
+                <div className="flex justify-between font-bold text-[14.5px] text-[#D70466]">
+                  <span>Due today ({depositPercent}% deposit)</span>
+                  <span>{formatPrice(depositKes, currency)}</span>
+                </div>
+                {balanceKes > 0 && (
+                  <div className="flex justify-between text-[12.5px] text-[#6A6A6A]">
+                    <span>Remaining 20% due at check-in</span>
+                    <span>{formatPrice(balanceKes, currency)}</span>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -944,22 +1213,25 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
       </main>
 
       {/* Mobile Sticky Reserve Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#EBEBEB] px-6 py-3.5 flex items-center justify-between">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#EBEBEB] px-5 py-3 flex items-center justify-between gap-3">
         <div>
-          <div className="text-[16px] font-semibold underline">
-            {formatPrice(totalKes, currency)}
+          <div className="text-[15px] font-bold text-[#222222]">
+            {formatPrice(depositKes, currency)}{" "}
+            <span className="text-[12px] font-medium text-[#D70466]">
+              ({depositPercent}% deposit)
+            </span>
           </div>
-          <div className="text-[13px] text-[#6A6A6A]">
-            {formatReadableDate(checkIn)} – {formatReadableDate(checkOut ?? checkIn + 2)}
+          <div className="text-[12px] text-[#6A6A6A]">
+            {formatReadableDate(checkIn)} – {formatReadableDate(checkOut ?? checkIn + 2)} · Total {formatPrice(totalKes, currency)}
           </div>
         </div>
         <button
           type="button"
           disabled={reserving}
-          onClick={() => void handleReserve()}
-          className="px-7 py-3 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[15px] font-semibold cursor-pointer disabled:opacity-60"
+          onClick={startReserveFlow}
+          className="px-6 py-3 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[14px] font-semibold cursor-pointer disabled:opacity-60 shrink-0"
         >
-          {reserving ? "Booking..." : "Reserve"}
+          {user ? "Reserve" : "Sign up & Book"}
         </button>
       </div>
 
@@ -1047,6 +1319,154 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
         </div>
       )}
 
+      {/* Fast 80% Deposit Checkout Modal (requires signed-in account) */}
+      {checkoutOpen && user && (
+        <div
+          className="fixed inset-0 z-[700] bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4"
+          onClick={() => setCheckoutOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Confirm and pay 80% deposit"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[540px] max-h-[90vh] overflow-y-auto bg-white rounded-[20px] shadow-2xl p-6"
+          >
+            <div className="flex items-center justify-between pb-4 border-b border-[#EBEBEB]">
+              <div>
+                <h3 className="text-[19px] font-semibold text-[#222222]">
+                  Confirm & Pay {depositPercent}% Deposit
+                </h3>
+                <p className="text-[12.5px] text-[#6A6A6A] mt-0.5">
+                  Account: {user.name} ({user.email || user.contact})
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCheckoutOpen(false)}
+                className="w-8 h-8 rounded-full hover:bg-[#F7F7F7] flex items-center justify-center cursor-pointer"
+              >
+                <CloseIcon className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Listing Summary */}
+            <div className="flex items-center gap-3.5 py-4 border-b border-[#EBEBEB]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={room.photos[0]}
+                alt={room.fullTitle}
+                className="w-20 h-20 rounded-[12px] object-cover shrink-0"
+              />
+              <div className="min-w-0">
+                <div className="text-[14.5px] font-semibold text-[#222222] line-clamp-2">
+                  {room.fullTitle}
+                </div>
+                <div className="text-[12.5px] text-[#6A6A6A] mt-0.5">
+                  {formatReadableDate(checkIn)} – {formatReadableDate(checkOut ?? checkIn + 2)} · {totalGuests} guest{totalGuests > 1 ? "s" : ""}
+                </div>
+                <div className="inline-flex items-center gap-1 text-[12.5px] font-medium mt-1">
+                  <StarIcon className="w-2.5 h-2.5" />
+                  <span>{room.rating}</span>
+                  <span className="text-[#6A6A6A]">({room.reviewCount} reviews)</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Payment Method Picker */}
+            <div className="py-4 border-b border-[#EBEBEB] space-y-2.5">
+              <div className="text-[13.5px] font-semibold text-[#222222] flex items-center gap-2">
+                <CreditCard className="w-4 h-4 text-[#FF385C]" />
+                <span>Choose payment method for {depositPercent}% deposit</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  "Credit / Debit Card",
+                  "Apple Pay / Google Pay",
+                  "Instant Bank Transfer",
+                  "Customer Support Link",
+                ].map((method) => (
+                  <button
+                    key={method}
+                    type="button"
+                    onClick={() => setPaymentMethod(method)}
+                    className={`px-3 py-2.5 rounded-[10px] border text-left text-[12.5px] font-semibold transition-colors cursor-pointer ${
+                      paymentMethod === method
+                        ? "border-[#222222] bg-[#F7F7F7] text-[#222222]"
+                        : "border-[#DDDDDD] text-[#6A6A6A] hover:border-[#222222]"
+                    }`}
+                  >
+                    {method}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Deposit Schedule Summary */}
+            <div className="py-4 space-y-2 text-[14px]">
+              <div className="flex justify-between">
+                <span className="text-[#6A6A6A]">
+                  {formatPrice(nightlyKes, currency)} × {nights} nights
+                </span>
+                <span>{formatPrice(subtotalKes, currency)}</span>
+              </div>
+              {discountKes > 0 && (
+                <div className="flex justify-between text-[#137333] font-medium">
+                  <span>Discount applied</span>
+                  <span>−{formatPrice(discountKes, currency)}</span>
+                </div>
+              )}
+              <div className="flex justify-between font-semibold pt-2 border-t border-[#EBEBEB]">
+                <span>Total Trip Price</span>
+                <span>{formatPrice(totalKes, currency)}</span>
+              </div>
+              <div className="flex justify-between items-center rounded-[12px] bg-[#FFF0F3] border border-[#FFD4DD] px-3.5 py-2.5 mt-2">
+                <div>
+                  <div className="text-[14px] font-bold text-[#9F1239]">
+                    Due Now ({depositPercent}% Deposit)
+                  </div>
+                  <div className="text-[11.5px] text-[#9F1239]/80">
+                    Locks your dates & issues instant confirmation code
+                  </div>
+                </div>
+                <span className="text-[17px] font-bold text-[#9F1239]">
+                  {formatPrice(depositKes, currency)}
+                </span>
+              </div>
+              {balanceKes > 0 && (
+                <div className="flex justify-between text-[13px] text-[#6A6A6A] px-1">
+                  <span>Remaining 20% balance (due at check-in)</span>
+                  <span className="font-semibold text-[#222222]">
+                    {formatPrice(balanceKes, currency)}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {bookingError && (
+              <div className="mb-3 rounded-[10px] bg-[#FEF2F2] border border-[#FECACA] px-3.5 py-2.5 text-[13px] text-[#B91C1C]">
+                {bookingError}
+              </div>
+            )}
+
+            <button
+              type="button"
+              disabled={reserving}
+              onClick={() => void handleConfirmDepositBooking()}
+              className="w-full h-[50px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 text-white text-[15.5px] font-semibold cursor-pointer disabled:opacity-60"
+            >
+              {reserving
+                ? "Confirming reservation..."
+                : `Pay ${depositPercent}% Deposit (${formatPrice(depositKes, currency)}) & Confirm`}
+            </button>
+
+            <p className="text-center text-[11.5px] text-[#6A6A6A] mt-3">
+              Protected by AirCover · Free cancellation up to 48 hours before check-in
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* In-App Reservation Confirmation Modal (persisted to /trips) */}
       {bookingConfirmed && (
         <div
@@ -1057,12 +1477,17 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
             role="dialog"
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[480px] bg-white rounded-[16px] shadow-2xl p-6"
+            className="w-full max-w-[490px] bg-white rounded-[20px] shadow-2xl p-6"
           >
             <div className="flex items-center justify-between pb-4 border-b border-[#EBEBEB]">
-              <h3 className="text-[18px] font-semibold text-[#222222]">
-                Trip Confirmed ({bookingConfirmed.confirmationCode})
-              </h3>
+              <div>
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E6F4EA] text-[#137333] text-[11px] font-bold mb-1">
+                  {bookingConfirmed.status}
+                </span>
+                <h3 className="text-[18px] font-semibold text-[#222222]">
+                  Trip Confirmed ({bookingConfirmed.confirmationCode})
+                </h3>
+              </div>
               <button
                 type="button"
                 onClick={() => setBookingConfirmed(null)}
@@ -1072,7 +1497,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               </button>
             </div>
 
-            <div className="flex items-center gap-4 py-5 border-b border-[#EBEBEB]">
+            <div className="flex items-center gap-4 py-4 border-b border-[#EBEBEB]">
               <img
                 src={room.photos[0]}
                 alt={room.fullTitle}
@@ -1093,6 +1518,12 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
 
             <div className="py-4 space-y-2 text-[14px]">
               <div className="flex justify-between">
+                <span className="text-[#6A6A6A]">Booked by</span>
+                <span className="font-medium">
+                  {bookingConfirmed.guestName ?? user?.name}
+                </span>
+              </div>
+              <div className="flex justify-between">
                 <span className="text-[#6A6A6A]">Dates</span>
                 <span className="font-medium">
                   {bookingConfirmed.checkInLabel} – {bookingConfirmed.checkOutLabel}
@@ -1104,36 +1535,66 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                   {bookingConfirmed.guests} guest{bookingConfirmed.guests > 1 ? "s" : ""}
                 </span>
               </div>
-              <div className="flex justify-between pt-2 border-t border-[#EBEBEB] text-[15px] font-semibold">
-                <span>Total</span>
+              <div className="flex justify-between pt-2 border-t border-[#EBEBEB] font-semibold text-[#137333]">
+                <span>
+                  Paid Now ({bookingConfirmed.depositPercent ?? 80}% Deposit)
+                </span>
+                <span>{formatPrice(depositKes, currency)}</span>
+              </div>
+              {balanceKes > 0 && (
+                <div className="flex justify-between text-[13px] text-[#6A6A6A]">
+                  <span>Remaining 20% due at check-in</span>
+                  <span className="font-semibold text-[#222222]">
+                    {formatPrice(balanceKes, currency)}
+                  </span>
+                </div>
+              )}
+              <div className="flex justify-between text-[15px] font-semibold pt-1">
+                <span>Total Stay</span>
                 <span>{formatPrice(totalKes, currency)}</span>
               </div>
             </div>
 
-            <div className="rounded-[10px] bg-[#F2FBF4] border border-[#B7E4C7] px-4 py-3 text-[13px] text-[#1B4332] mb-5">
-              Saved to your Trips via <code className="font-mono">/api/bookings</code> — persists across refreshes.
+            <div className="rounded-[12px] bg-[#F2FBF4] border border-[#B7E4C7] px-4 py-3 text-[12.5px] text-[#1B4332] mb-4">
+              Your {bookingConfirmed.depositPercent ?? 80}% deposit receipt & confirmation code{" "}
+              <strong>{bookingConfirmed.confirmationCode}</strong> are saved in your Trips.
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <Link
                 href="/trips"
-                className="flex-1 h-[46px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[15px] font-semibold flex items-center justify-center hover:opacity-95"
+                className="flex-1 h-[46px] rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[14.5px] font-semibold flex items-center justify-center hover:opacity-95"
               >
                 View in Trips
               </Link>
               <button
                 type="button"
-                onClick={() => setBookingConfirmed(null)}
-                className="px-6 h-[46px] rounded-full border border-[#222222] text-[#222222] text-[15px] font-semibold hover:bg-[#F7F7F7] cursor-pointer"
+                onClick={() => {
+                  const code = bookingConfirmed.confirmationCode;
+                  setBookingConfirmed(null);
+                  window.openAirbnbLiveChat?.(
+                    `Hi Customer Support! I just confirmed booking ${code} with an ${depositPercent}% deposit for "${room.fullTitle}".`
+                  );
+                }}
+                className="px-4 h-[46px] rounded-full border border-[#222222] text-[#222222] text-[13.5px] font-semibold hover:bg-[#F7F7F7] cursor-pointer"
               >
-                Done
+                Support
               </button>
             </div>
           </div>
         </div>
       )}
 
-      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
+      <AuthModal
+        open={authOpen}
+        reason={authReason}
+        onAuthenticated={handleAuthenticated}
+        onClose={() => {
+          setAuthOpen(false);
+          setAuthReason(undefined);
+          setPendingCheckoutAfterAuth(false);
+        }}
+      />
       <LanguageCurrencyModal
         open={currencyOpen}
         currency={currency}

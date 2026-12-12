@@ -10,6 +10,12 @@ interface BookingRequest {
   nights?: number;
   guests?: number;
   totalUsd?: number;
+  depositPercent?: number;
+  promoCode?: string;
+  discountUsd?: number;
+  paymentMethod?: string;
+  guestName?: string;
+  guestEmail?: string;
 }
 
 export async function POST(request: NextRequest) {
@@ -27,6 +33,19 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const guestName = body.guestName?.trim() || "";
+  const guestEmail = body.guestEmail?.trim() || "";
+  if (!guestName || !guestEmail) {
+    return NextResponse.json(
+      { error: "Please create an account or sign in before reserving." },
+      { status: 401 }
+    );
+  }
+
+  const totalUsd = Math.max(1, Math.round(body.totalUsd ?? 450));
+  const depositPercent = body.depositPercent === 100 ? 100 : 80;
+  const depositUsd = Math.round((totalUsd * depositPercent) / 100);
+  const balanceDueUsd = Math.max(0, totalUsd - depositUsd);
   const confirmationCode = `HM${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
 
   return NextResponse.json(
@@ -43,8 +62,19 @@ export async function POST(request: NextRequest) {
         checkOutLabel: body.checkOutLabel ?? "Dec 20, 2026",
         nights: body.nights ?? 2,
         guests: body.guests ?? 2,
-        totalUsd: body.totalUsd ?? 450,
-        status: "Confirmed",
+        totalUsd,
+        depositPercent,
+        depositUsd,
+        balanceDueUsd,
+        discountUsd: Math.max(0, Math.round(body.discountUsd ?? 0)),
+        promoCode: body.promoCode?.trim().toUpperCase() || undefined,
+        paymentMethod: body.paymentMethod?.trim() || "Card (80% Deposit)",
+        guestName,
+        guestEmail,
+        status:
+          depositPercent === 80
+            ? "Confirmed · 80% Deposit Paid"
+            : "Confirmed · Paid in Full",
         createdAt: new Date().toISOString(),
       },
     },

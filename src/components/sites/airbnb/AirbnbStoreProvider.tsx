@@ -22,6 +22,14 @@ export interface SavedTrip {
   nights: number;
   guests: number;
   totalUsd: number;
+  depositPercent?: number;
+  depositUsd?: number;
+  balanceDueUsd?: number;
+  discountUsd?: number;
+  promoCode?: string;
+  paymentMethod?: string;
+  guestName?: string;
+  guestEmail?: string;
   status: string;
   createdAt: string;
 }
@@ -29,6 +37,8 @@ export interface SavedTrip {
 export interface LocalUser {
   name: string;
   contact: string;
+  email?: string;
+  phone?: string;
 }
 
 interface PersistedState {

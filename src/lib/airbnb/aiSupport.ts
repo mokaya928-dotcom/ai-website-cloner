@@ -330,7 +330,7 @@ export function generateAiSupportReply(input: AiChatRequest): AiChatResponse {
   ) {
     return {
       reply:
-        "Every booking includes **AirCover protection** (booking protection, check-in guarantee, and 24/7 support) plus **free cancellation up to 48 hours before check-in** on most stays. You're only charged once you confirm your reservation. Have a specific billing or cancellation question? Our live agent can assist immediately.",
+        "Every booking requires a quick free account and is confirmed instantly with an **80% deposit** (the remaining **20%** is due at check-in, or you can pay 100% upfront). Use promo code **WELCOME10** for 10% off—plus every stay includes **AirCover protection** and **free cancellation up to 48 hours before check-in**. Need help with a deposit or billing question? Our live agent can assist right away.",
       recommendations: [],
       quickReplies: [
         "Browse US stays",
