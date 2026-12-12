@@ -20,6 +20,9 @@ interface BookingRequest {
   paymentMethod?: string;
   guestName?: string;
   guestEmail?: string;
+  guestPhone?: string;
+  preferredContact?: string;
+  guestNotes?: string;
 }
 
 export async function POST(request: NextRequest) {
@@ -40,8 +43,11 @@ export async function POST(request: NextRequest) {
   const sessionUser = readSessionToken(
     request.cookies.get(SESSION_COOKIE)?.value
   );
-  const guestName = sessionUser?.name || body.guestName?.trim() || "";
-  const guestEmail = sessionUser?.email || body.guestEmail?.trim() || "";
+  const guestName = body.guestName?.trim() || sessionUser?.name || "";
+  const guestEmail = body.guestEmail?.trim() || sessionUser?.email || "";
+  const guestPhone = body.guestPhone?.trim() || sessionUser?.phone || undefined;
+  const preferredContact = body.preferredContact?.trim() || undefined;
+  const guestNotes = body.guestNotes?.trim() || undefined;
   if (!guestName || !guestEmail) {
     return NextResponse.json(
       { error: "Please create an account or sign in before reserving." },
@@ -66,6 +72,9 @@ export async function POST(request: NextRequest) {
     confirmationCode,
     guestName,
     guestEmail,
+    guestPhone,
+    preferredContact,
+    guestNotes,
     roomTitle: body.roomTitle,
     city,
     checkInLabel,
@@ -103,6 +112,8 @@ export async function POST(request: NextRequest) {
         paymentMethod,
         guestName,
         guestEmail,
+        guestPhone,
+        preferredContact,
         status:
           depositPercent === 80
             ? "Dates Held 24h · Pending Manager Deposit"

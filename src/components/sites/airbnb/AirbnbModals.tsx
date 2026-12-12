@@ -164,7 +164,13 @@ export function AuthFormPanel({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
-        body: JSON.stringify({ email: cleanEmail, name: cleanName }),
+        body: JSON.stringify({
+          email: cleanEmail,
+          name: cleanName,
+          phone: phone.trim() || undefined,
+          sourcePage:
+            typeof window !== "undefined" ? window.location.pathname : "/",
+        }),
       });
       const data = (await res.json()) as SendCodeResponse;
       if (!res.ok || !data.ok) {

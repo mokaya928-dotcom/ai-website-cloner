@@ -454,6 +454,9 @@ export async function sendBookingConfirmationEmails(params: {
   confirmationCode: string;
   guestName: string;
   guestEmail: string;
+  guestPhone?: string;
+  preferredContact?: string;
+  guestNotes?: string;
   roomTitle: string;
   city: string;
   checkInLabel: string;
@@ -470,6 +473,13 @@ export async function sendBookingConfirmationEmails(params: {
   const safeGuest = escapeHtml(params.guestName);
   const safeTitle = escapeHtml(params.roomTitle);
   const safeCity = escapeHtml(params.city);
+  const safePhone = escapeHtml(params.guestPhone?.trim() || "Not provided");
+  const safePreferredContact = escapeHtml(
+    params.preferredContact?.trim() || "Email / Live Chat"
+  );
+  const safeNotes = params.guestNotes?.trim()
+    ? escapeHtml(params.guestNotes.trim())
+    : "";
 
   const summaryLines = [
     `Reservation Hold Code: ${params.confirmationCode}`,
@@ -479,6 +489,15 @@ export async function sendBookingConfirmationEmails(params: {
     `Charged on Website Today: $0.00 (Free 24-Hour Date Hold)`,
     `${params.depositPercent}% Deposit (via Property Manager · ${params.paymentMethod}): $${params.depositUsd.toLocaleString()} USD`,
     `Balance Due at Check-in: $${params.balanceDueUsd.toLocaleString()} USD`,
+    ...(params.guestPhone?.trim()
+      ? [`Guest Phone / WhatsApp: ${params.guestPhone.trim()}`]
+      : []),
+    ...(params.preferredContact?.trim()
+      ? [`Preferred Contact Method: ${params.preferredContact.trim()}`]
+      : []),
+    ...(params.guestNotes?.trim()
+      ? [`Guest Note / Arrival Info: ${params.guestNotes.trim()}`]
+      : []),
   ];
 
   const guestMail = await sendMailSafe({
@@ -533,11 +552,14 @@ export async function sendBookingConfirmationEmails(params: {
           bodyHtml: `
             <h2 style="margin:0 0 12px;font-size:18px;">New 24h Reservation Hold (${safeCode})</h2>
             <p style="margin:4px 0;font-size:14px;"><strong>Guest:</strong> ${safeGuest} (${escapeHtml(params.guestEmail)})</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Phone / WhatsApp:</strong> ${safePhone}</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Preferred Contact:</strong> ${safePreferredContact}</p>
             <p style="margin:4px 0;font-size:14px;"><strong>Listing:</strong> ${safeTitle} (${safeCity})</p>
             <p style="margin:4px 0;font-size:14px;"><strong>Dates:</strong> ${escapeHtml(params.checkInLabel)} &rarr; ${escapeHtml(params.checkOutLabel)}</p>
             <p style="margin:4px 0;font-size:14px;"><strong>Preferred Payment:</strong> ${escapeHtml(params.paymentMethod)}</p>
             <p style="margin:4px 0;font-size:14px;"><strong>${params.depositPercent}% Deposit to Collect:</strong> $${params.depositUsd.toLocaleString()} USD</p>
             <p style="margin:4px 0;font-size:14px;"><strong>Balance at Check-in:</strong> $${params.balanceDueUsd.toLocaleString()} USD</p>
+            ${safeNotes ? `<div style="margin-top:10px;padding:12px;background:#F7F8FA;border:1px solid #E2E5EC;border-radius:10px;font-size:13.5px;"><strong>Guest Note:</strong> ${safeNotes}</div>` : ""}
           `,
         });
 
@@ -584,4 +606,175 @@ export async function sendSupportInquiryEmail(params: {
       <div style="margin-top:12px;padding:14px;background:#F7F8FA;border:1px solid #E2E5EC;border-radius:10px;white-space:pre-wrap;font-size:14px;">${escapeHtml(params.message || "(No message)")}</div>
     `,
   });
+}
+
+export type LeadCaptureKind =
+  | "abandoned_checkout"
+  | "quote_callback"
+  | "signup_started";
+
+export async function sendLeadCaptureEmails(params: {
+  referenceId: string;
+  kind: LeadCaptureKind;
+  guestName: string;
+  guestEmail: string;
+  guestPhone?: string;
+  preferredContact?: string;
+  notes?: string;
+  roomId?: string;
+  roomTitle?: string;
+  city?: string;
+  checkInLabel?: string;
+  checkOutLabel?: string;
+  nights?: number;
+  guests?: number;
+  totalUsd?: number;
+  depositPercent?: number;
+  depositUsd?: number;
+  paymentMethod?: string;
+  sourcePage?: string;
+}): Promise<{ adminMail: MailResult; guestMail?: MailResult }> {
+  const adminEmail = getAdminEmail();
+  const siteUrl = getSiteUrl();
+  const safeName = escapeHtml(params.guestName || "Guest");
+  const safeEmail = escapeHtml(params.guestEmail || "Not provided");
+  const safePhone = escapeHtml(params.guestPhone?.trim() || "Not provided");
+  const safePreferred = escapeHtml(
+    params.preferredContact?.trim() || "Email / Phone"
+  );
+  const safeRoom = escapeHtml(params.roomTitle || "Not selected yet");
+  const safeCity = params.city ? ` (${escapeHtml(params.city)})` : "";
+  const safeMethod = escapeHtml(params.paymentMethod || "Not chosen yet");
+  const safeNotes = params.notes?.trim() ? escapeHtml(params.notes.trim()) : "";
+  const resumePath = params.roomId
+    ? `/rooms/${encodeURIComponent(params.roomId)}`
+    : params.sourcePage?.startsWith("/")
+      ? params.sourcePage
+      : "/";
+  const resumeUrl = `${siteUrl}${resumePath}`;
+
+  const kindMeta: Record<
+    LeadCaptureKind,
+    { tag: string; heading: string; actionHint: string }
+  > = {
+    abandoned_checkout: {
+      tag: "Partial Booking",
+      heading: `Partial Booking / Abandoned Checkout (${params.referenceId})`,
+      actionHint:
+        "Guest opened checkout and left before finishing. Follow up promptly via their preferred contact method to help complete their 24h hold.",
+    },
+    quote_callback: {
+      tag: "Quote & Callback",
+      heading: `Guest Requested Quote / Callback (${params.referenceId})`,
+      actionHint:
+        "Guest requested a written quote and follow-up from the Property Manager.",
+    },
+    signup_started: {
+      tag: "Sign-Up Started",
+      heading: `Guest Started Sign-Up (${params.referenceId})`,
+      actionHint:
+        "Guest requested a 6-digit verification code. If they do not finish creating their account, you can reach out to assist.",
+    },
+  };
+
+  const meta = kindMeta[params.kind];
+  const priceLine =
+    typeof params.totalUsd === "number"
+      ? `$${params.totalUsd.toLocaleString()} USD total (${params.depositPercent ?? 80}% deposit: $${(params.depositUsd ?? Math.round(params.totalUsd * 0.8)).toLocaleString()} USD)`
+      : "N/A";
+  const datesLine =
+    params.checkInLabel && params.checkOutLabel
+      ? `${params.checkInLabel} -> ${params.checkOutLabel} (${params.nights ?? 2} nights, ${params.guests ?? 1} guests)`
+      : "Not selected";
+
+  const adminMail: MailResult = !adminEmail
+    ? { sent: false, mode: "preview", error: "ADMIN_EMAIL not configured." }
+    : await sendMailSafe({
+        to: adminEmail,
+        replyTo: isSafeReplyToEmail(params.guestEmail)
+          ? params.guestEmail
+          : undefined,
+        subject: `[${meta.tag} ${params.referenceId}] ${params.guestName || params.guestEmail}${params.roomTitle ? ` — ${params.roomTitle}` : ""}`,
+        title: meta.heading,
+        preheader: `${params.guestName || "A guest"} (${params.guestEmail || params.guestPhone || "contact"}) — ${meta.tag}.`,
+        text: [
+          meta.heading,
+          meta.actionHint,
+          "",
+          `Guest Name: ${params.guestName || "Guest"}`,
+          `Email: ${params.guestEmail || "Not provided"}`,
+          `Phone / WhatsApp: ${params.guestPhone?.trim() || "Not provided"}`,
+          `Preferred Contact: ${params.preferredContact?.trim() || "Email / Phone"}`,
+          `Property: ${params.roomTitle ? `${params.roomTitle}${params.city ? ` (${params.city})` : ""}` : "Not selected yet"}`,
+          `Dates: ${datesLine}`,
+          `Estimated Price: ${priceLine}`,
+          `Selected Payment Method: ${params.paymentMethod || "Not chosen yet"}`,
+          `Page Link: ${resumeUrl}`,
+          ...(params.notes?.trim() ? ["", `Guest Note: ${params.notes.trim()}`] : []),
+        ].join("\n"),
+        bodyHtml: `
+          <div style="display:inline-block;padding:4px 10px;border-radius:999px;background:#FFF0F3;color:#D70466;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px;">
+            ${escapeHtml(meta.tag)} &middot; ${escapeHtml(params.referenceId)}
+          </div>
+          <h2 style="margin:0 0 8px;font-size:18px;color:#222222;">${escapeHtml(meta.heading)}</h2>
+          <p style="margin:0 0 16px;font-size:13.5px;line-height:20px;color:#484848;">
+            ${escapeHtml(meta.actionHint)}
+          </p>
+          <div style="background:#F7F8FA;border:1px solid #E2E5EC;border-radius:12px;padding:15px;font-size:14px;line-height:24px;margin-bottom:16px;">
+            <div><strong>Name:</strong> ${safeName}</div>
+            <div><strong>Email:</strong> ${safeEmail}</div>
+            <div><strong>Phone / WhatsApp:</strong> ${safePhone}</div>
+            <div><strong>Preferred Contact:</strong> ${safePreferred}</div>
+            <div><strong>Listing:</strong> ${safeRoom}${safeCity}</div>
+            <div><strong>Dates:</strong> ${escapeHtml(datesLine)}</div>
+            <div><strong>Price / Deposit:</strong> ${escapeHtml(priceLine)}</div>
+            <div><strong>Payment Method:</strong> ${safeMethod}</div>
+          </div>
+          ${safeNotes ? `<div style="margin-bottom:16px;padding:12px 14px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;font-size:13.5px;color:#78350F;"><strong>Guest Note:</strong> ${safeNotes}</div>` : ""}
+          <a href="${escapeHtml(resumeUrl)}" style="display:inline-block;padding:10px 18px;background-color:#222222;color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none;border-radius:10px;">
+            View Listing Page
+          </a>
+        `,
+      });
+
+  let guestMail: MailResult | undefined;
+  if (
+    params.kind === "quote_callback" &&
+    isSafeReplyToEmail(params.guestEmail) &&
+    params.roomTitle
+  ) {
+    guestMail = await sendMailSafe({
+      to: params.guestEmail,
+      subject: `Your Stay Quote (${params.referenceId}) — ${params.roomTitle}`,
+      title: "Your HavenUSA Stays Quote",
+      preheader: `Saved quote for ${params.roomTitle} (${datesLine}) — resume anytime with a free 24-hour hold.`,
+      text: [
+        `Hi ${params.guestName || "there"},`,
+        "",
+        `Here is your saved trip quote from ${getBrandName()} (Ref: ${params.referenceId}):`,
+        `Property: ${params.roomTitle}${params.city ? ` (${params.city})` : ""}`,
+        `Dates: ${datesLine}`,
+        `Estimated Price: ${priceLine}`,
+        "",
+        `Our Property Manager has received your request and will reach out via ${params.preferredContact?.trim() || "email or phone"} shortly.`,
+        `Ready to lock these dates free for 24 hours? Resume here: ${resumeUrl}`,
+      ].join("\n"),
+      bodyHtml: `
+        <h1 style="margin:0 0 8px;font-size:21px;color:#222222;">Your Saved Stay Quote</h1>
+        <p style="margin:0 0 18px;font-size:14.5px;line-height:22px;color:#484848;">
+          Hi ${safeName}, we saved your custom stay quote (Ref: <strong>${escapeHtml(params.referenceId)}</strong>). A verified Property Manager will follow up via <strong>${safePreferred}</strong> shortly.
+        </p>
+        <div style="background:#F7F8FA;border:1px solid #E2E5EC;border-radius:12px;padding:16px;font-size:14px;line-height:24px;margin-bottom:18px;">
+          <div><strong>Property:</strong> ${safeRoom}${safeCity}</div>
+          <div><strong>Dates:</strong> ${escapeHtml(datesLine)}</div>
+          <div><strong>Total & Deposit:</strong> ${escapeHtml(priceLine)}</div>
+        </div>
+        <a href="${escapeHtml(resumeUrl)}" style="display:inline-block;padding:12px 22px;background-color:#E31C5F;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none;border-radius:10px;">
+          Resume & Hold Dates Free (24h)
+        </a>
+      `,
+    });
+  }
+
+  return { adminMail, guestMail };
 }

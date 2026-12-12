@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Check,
@@ -26,6 +26,7 @@ import {
   ChevronRight,
   Award,
   Lock,
+  PhoneCall,
   ShieldCheck,
   UserCheck,
   Zap,
@@ -36,6 +37,7 @@ import {
   PaymentMethodIcon,
   PaymentMethodsPicker,
 } from "./PaymentMethodsPicker";
+import { CONTACT_CHANNELS, QuoteCallbackModal } from "./QuoteCallbackModal";
 import {
   AirbnbLogo,
   CloseIcon,
@@ -142,10 +144,18 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
   const [promoError, setPromoError] = useState<string | null>(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState(PAYMENT_METHODS[0].value);
+  const [checkoutName, setCheckoutName] = useState("");
+  const [checkoutEmail, setCheckoutEmail] = useState("");
+  const [checkoutPhone, setCheckoutPhone] = useState("");
+  const [preferredContact, setPreferredContact] = useState<string>("Text / SMS");
+  const [guestNotes, setGuestNotes] = useState("");
   const [authReason, setAuthReason] = useState<string | undefined>(undefined);
   const [pendingCheckoutAfterAuth, setPendingCheckoutAfterAuth] = useState(false);
   const [bookingError, setBookingError] = useState<string | null>(null);
+  const abandonedSentRef = useRef(false);
+  const checkoutConfirmedRef = useRef(false);
 
   // Modals & UI state
   const [showStickyNav, setShowStickyNav] = useState(false);
@@ -188,6 +198,110 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
     }
   };
 
+  const openCheckoutForUser = useCallback(
+    (activeUser: LocalUser) => {
+      abandonedSentRef.current = false;
+      checkoutConfirmedRef.current = false;
+      setCheckoutName((prev) => prev || activeUser.name || "");
+      setCheckoutEmail(
+        (prev) =>
+          prev ||
+          activeUser.email ||
+          (activeUser.contact?.includes("@") ? activeUser.contact : "") ||
+          ""
+      );
+      setCheckoutPhone((prev) => prev || activeUser.phone || "");
+      setCheckoutOpen(true);
+    },
+    []
+  );
+
+  const sendAbandonedCheckoutLead = useCallback(
+    (useBeacon = false) => {
+      if (abandonedSentRef.current || checkoutConfirmedRef.current) return;
+      const finalName = (checkoutName || user?.name || "").trim();
+      const finalEmail = (
+        checkoutEmail ||
+        user?.email ||
+        (user?.contact?.includes("@") ? user.contact : "") ||
+        ""
+      ).trim();
+      const finalPhone = (checkoutPhone || user?.phone || "").trim();
+      if (!finalEmail && finalPhone.length < 7) return;
+
+      abandonedSentRef.current = true;
+      const totalUsd = Math.max(1, Math.round(totalKes / 129));
+      const payload = JSON.stringify({
+        kind: "abandoned_checkout",
+        guestName: finalName || "Website Guest",
+        guestEmail: finalEmail,
+        guestPhone: finalPhone || undefined,
+        preferredContact,
+        notes: guestNotes.trim() || undefined,
+        roomId: room.id,
+        roomTitle: room.fullTitle,
+        city: `${room.city}, ${room.country}`,
+        checkInLabel: formatReadableDate(checkIn),
+        checkOutLabel: formatReadableDate(checkOut ?? checkIn + 2),
+        nights,
+        guests: totalGuests,
+        totalUsd,
+        depositPercent,
+        depositUsd: Math.round((totalUsd * depositPercent) / 100),
+        paymentMethod,
+        sourcePage:
+          typeof window !== "undefined"
+            ? window.location.pathname
+            : `/rooms/${room.id}`,
+      });
+
+      if (useBeacon && typeof navigator !== "undefined" && navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: "application/json" });
+        navigator.sendBeacon("/api/leads", blob);
+        return;
+      }
+
+      fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true,
+      }).catch(() => {});
+    },
+    [
+      checkIn,
+      checkOut,
+      checkoutEmail,
+      checkoutName,
+      checkoutPhone,
+      depositPercent,
+      guestNotes,
+      nights,
+      paymentMethod,
+      preferredContact,
+      room.city,
+      room.country,
+      room.fullTitle,
+      room.id,
+      totalGuests,
+      totalKes,
+      user,
+    ]
+  );
+
+  const handleCloseCheckout = useCallback(() => {
+    sendAbandonedCheckoutLead(false);
+    setCheckoutOpen(false);
+  }, [sendAbandonedCheckoutLead]);
+
+  // Capture partial booking if guest closes or navigates away while checkout is open
+  useEffect(() => {
+    if (!checkoutOpen) return;
+    const onPageHide = () => sendAbandonedCheckoutLead(true);
+    window.addEventListener("pagehide", onPageHide);
+    return () => window.removeEventListener("pagehide", onPageHide);
+  }, [checkoutOpen, sendAbandonedCheckoutLead]);
+
   const startReserveFlow = () => {
     setBookingError(null);
     if (!user) {
@@ -198,14 +312,14 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
       setAuthOpen(true);
       return;
     }
-    setCheckoutOpen(true);
+    openCheckoutForUser(user);
   };
 
   const handleAuthenticated = (signedInUser: LocalUser) => {
     if (pendingCheckoutAfterAuth && signedInUser) {
       setPendingCheckoutAfterAuth(false);
       setAuthReason(undefined);
-      setCheckoutOpen(true);
+      openCheckoutForUser(signedInUser);
     }
   };
 
@@ -243,7 +357,14 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
     try {
       const totalUsd = Math.max(1, Math.round(totalKes / 129));
       const discountUsd = Math.round(discountKes / 129);
-      const guestEmail = user.email || user.contact;
+      const guestName = (checkoutName || user.name || "").trim();
+      const guestEmail = (
+        checkoutEmail ||
+        user.email ||
+        user.contact ||
+        ""
+      ).trim();
+      const guestPhone = (checkoutPhone || user.phone || "").trim();
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -261,12 +382,16 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
           discountUsd,
           promoCode: appliedPromo ?? undefined,
           paymentMethod,
-          guestName: user.name,
+          guestName,
           guestEmail,
+          guestPhone: guestPhone || undefined,
+          preferredContact,
+          guestNotes: guestNotes.trim() || undefined,
         }),
       });
       if (res.ok) {
         const data = (await res.json()) as { booking: SavedTrip };
+        checkoutConfirmedRef.current = true;
         addTrip(data.booking);
         setCheckoutOpen(false);
         setBookingConfirmed(data.booking);
@@ -1070,6 +1195,15 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                 <span>Chat with Customer Support before booking</span>
               </button>
 
+              <button
+                type="button"
+                onClick={() => setQuoteModalOpen(true)}
+                className="w-full mt-2 h-[40px] rounded-full bg-[#F7F7F7] hover:bg-[#EFEFEF] border border-[#E5E5E5] text-[#222222] text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <PhoneCall className="w-3.5 h-3.5 text-[#FF385C]" />
+                <span>Email me this quote / Request callback</span>
+              </button>
+
               {/* Trust Badges */}
               <div className="mt-3.5 flex items-center justify-center gap-3 text-[11.5px] text-[#6A6A6A]">
                 <span className="inline-flex items-center gap-1">
@@ -1237,14 +1371,23 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
             {formatReadableDate(checkIn)} – {formatReadableDate(checkOut ?? checkIn + 2)} · Total {formatPrice(totalKes, currency)}
           </div>
         </div>
-        <button
-          type="button"
-          disabled={reserving}
-          onClick={startReserveFlow}
-          className="px-6 py-3 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[14px] font-semibold cursor-pointer disabled:opacity-60 shrink-0"
-        >
-          {user ? "Reserve" : "Sign up & Book"}
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setQuoteModalOpen(true)}
+            className="px-3.5 py-3 rounded-full border border-[#DDDDDD] bg-[#F7F7F7] text-[#222222] text-[13px] font-semibold cursor-pointer"
+          >
+            Quote
+          </button>
+          <button
+            type="button"
+            disabled={reserving}
+            onClick={startReserveFlow}
+            className="px-5 py-3 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white text-[14px] font-semibold cursor-pointer disabled:opacity-60"
+          >
+            {user ? "Reserve" : "Sign up & Book"}
+          </button>
+        </div>
       </div>
 
       <AirbnbFooter
@@ -1335,7 +1478,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
       {checkoutOpen && user && (
         <div
           className="fixed inset-0 z-[700] bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4"
-          onClick={() => setCheckoutOpen(false)}
+          onClick={handleCloseCheckout}
         >
           <div
             role="dialog"
@@ -1371,7 +1514,7 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
               </div>
               <button
                 type="button"
-                onClick={() => setCheckoutOpen(false)}
+                onClick={handleCloseCheckout}
                 className="w-8 h-8 rounded-full hover:bg-[#F7F7F7] flex items-center justify-center cursor-pointer"
               >
                 <CloseIcon className="w-3.5 h-3.5" />
@@ -1419,6 +1562,91 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
                   <StarIcon className="w-2.5 h-2.5" />
                   <span>{room.rating}</span>
                   <span className="text-[#6A6A6A]">({room.reviewCount} reviews)</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Guest Contact Details for Property Manager Follow-Up */}
+            <div className="py-4 border-b border-[#EBEBEB] space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[13.5px] font-semibold text-[#222222]">
+                  Your Contact Details (for invoice &amp; check-in)
+                </span>
+                <span className="text-[11px] text-[#6A6A6A]">
+                  Private · Manager only
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#484848] mb-1">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    value={checkoutName}
+                    onChange={(e) => setCheckoutName(e.target.value)}
+                    placeholder="Your full name"
+                    className="w-full h-9 px-3 rounded-[9px] border border-[#D4D4D4] text-[13px] text-[#222222] focus:outline-none focus:border-[#222222]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#484848] mb-1">
+                    Phone / SMS / WhatsApp
+                  </label>
+                  <input
+                    type="tel"
+                    value={checkoutPhone}
+                    onChange={(e) => setCheckoutPhone(e.target.value)}
+                    placeholder="+1 (555) 234-5678"
+                    className="w-full h-9 px-3 rounded-[9px] border border-[#D4D4D4] text-[13px] text-[#222222] focus:outline-none focus:border-[#222222]"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#484848] mb-1">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    value={checkoutEmail}
+                    onChange={(e) => setCheckoutEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full h-9 px-3 rounded-[9px] border border-[#D4D4D4] text-[13px] text-[#222222] focus:outline-none focus:border-[#222222]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#484848] mb-1">
+                    Arrival Time / Note (optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={guestNotes}
+                    onChange={(e) => setGuestNotes(e.target.value)}
+                    placeholder="e.g. Arriving ~4 PM, need parking"
+                    className="w-full h-9 px-3 rounded-[9px] border border-[#D4D4D4] text-[13px] text-[#222222] focus:outline-none focus:border-[#222222]"
+                  />
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] font-semibold text-[#484848] mb-1.5">
+                  Preferred way to reach you:
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {CONTACT_CHANNELS.map((channel) => (
+                    <button
+                      key={channel}
+                      type="button"
+                      onClick={() => setPreferredContact(channel)}
+                      className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold border transition-colors cursor-pointer ${
+                        preferredContact === channel
+                          ? "bg-[#222222] text-white border-[#222222]"
+                          : "bg-white text-[#484848] border-[#DDDDDD] hover:border-[#222222]"
+                      }`}
+                    >
+                      {channel}
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
@@ -1648,6 +1876,26 @@ export function RoomDetailPage({ room, relatedListings }: RoomDetailPageProps) {
         currency={currency}
         onSelectCurrency={setCurrency}
         onClose={() => setCurrencyOpen(false)}
+      />
+      <QuoteCallbackModal
+        open={quoteModalOpen}
+        onClose={() => setQuoteModalOpen(false)}
+        user={user}
+        roomId={room.id}
+        roomTitle={room.fullTitle}
+        roomImage={room.photos[0]}
+        rating={room.rating}
+        reviewCount={room.reviewCount}
+        city={`${room.city}, ${room.country}`}
+        checkInLabel={formatReadableDate(checkIn)}
+        checkOutLabel={formatReadableDate(checkOut ?? checkIn + 2)}
+        nights={nights}
+        guests={totalGuests}
+        totalUsd={Math.max(1, Math.round(totalKes / 129))}
+        totalFormatted={formatPrice(totalKes, currency)}
+        depositPercent={depositPercent}
+        depositFormatted={formatPrice(depositKes, currency)}
+        paymentMethod={paymentMethod}
       />
       <BecomeHostModal open={hostOpen} onClose={() => setHostOpen(false)} />
     </div>

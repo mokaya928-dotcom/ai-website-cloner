@@ -31,6 +31,8 @@ export interface SavedTrip {
   paymentMethod?: string;
   guestName?: string;
   guestEmail?: string;
+  guestPhone?: string;
+  preferredContact?: string;
   status: string;
   createdAt: string;
 }

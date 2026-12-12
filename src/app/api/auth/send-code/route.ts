@@ -9,13 +9,18 @@ import {
   isValidEmail,
   normalizeEmail,
 } from "@/lib/airbnb/auth";
-import { sendVerificationCodeEmail } from "@/lib/airbnb/mailer";
+import {
+  sendLeadCaptureEmails,
+  sendVerificationCodeEmail,
+} from "@/lib/airbnb/mailer";
 
 export const runtime = "nodejs";
 
 interface SendCodePayload {
   email?: string;
   name?: string;
+  phone?: string;
+  sourcePage?: string;
 }
 
 export async function POST(request: NextRequest) {
@@ -53,6 +58,18 @@ export async function POST(request: NextRequest) {
     name: body.name,
     code,
   });
+
+  // Notify admin of sign-up start so partial sign-ups can still be followed up
+  const leadRef = `SU-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+  await sendLeadCaptureEmails({
+    referenceId: leadRef,
+    kind: "signup_started",
+    guestName: (body.name || "").trim() || "New Guest",
+    guestEmail: email,
+    guestPhone: (body.phone || "").trim() || undefined,
+    preferredContact: "Email",
+    sourcePage: (body.sourcePage || "").trim() || undefined,
+  }).catch(() => {});
 
   const responsePayload = mail.sent
     ? {
