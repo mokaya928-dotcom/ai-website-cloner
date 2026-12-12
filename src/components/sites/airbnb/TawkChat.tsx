@@ -68,7 +68,7 @@ const DEFAULT_TAWK_WIDGET_ID = "1k9jgq4ej";
 
 const SUPPORT_EMAIL =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() ||
-  "marrenrobare928@gmail.com";
+  "support@usastays-concierge.com";
 const TELEGRAM_USERNAME = (
   process.env.NEXT_PUBLIC_TELEGRAM_USERNAME?.trim() || "usastays_support"
 ).replace(/^@/, "");

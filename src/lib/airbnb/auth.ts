@@ -55,7 +55,7 @@ function getAuthSecret(): string {
   return (
     process.env.AUTH_SECRET?.trim() ||
     process.env.SMTP_PASS?.trim() ||
-    "airbnb-usa-auth-secret-marrenrobare928-v1"
+    "usa-stays-concierge-auth-secret-v1"
   );
 }
 

@@ -1,34 +1,74 @@
+import crypto from "crypto";
+import fs from "fs";
+import path from "path";
 import nodemailer from "nodemailer";
 
-export const DEFAULT_ADMIN_EMAIL = "marrenrobare928@gmail.com";
+const DEFAULT_BRAND_NAME = "USA Stays Concierge";
+const DEFAULT_PUBLIC_SUPPORT = "support@usastays-concierge.com";
+const DEFAULT_SITE_URL = "https://airbnb-usa-stays.vercel.app";
 
 export interface MailResult {
   sent: boolean;
-  mode: "smtp" | "preview";
-  from: string;
+  mode: "resend" | "smtp" | "preview";
   error?: string;
 }
 
-export function getSenderEmail(): string {
-  return process.env.SMTP_USER?.trim() || DEFAULT_ADMIN_EMAIL;
+function getBrandName(): string {
+  return process.env.SMTP_FROM_NAME?.trim() || DEFAULT_BRAND_NAME;
 }
 
-export function getAdminEmail(): string {
-  return process.env.ADMIN_EMAIL?.trim() || getSenderEmail();
+export function getPublicSupportEmail(): string {
+  return (
+    process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || DEFAULT_PUBLIC_SUPPORT
+  );
+}
+
+function getSiteUrl(): string {
+  return (
+    process.env.NEXT_PUBLIC_APP_URL?.trim() || DEFAULT_SITE_URL
+  ).replace(/\/+$/, "");
+}
+
+function getSmtpUser(): string {
+  return process.env.SMTP_USER?.trim() || "";
 }
 
 function getSmtpPassword(): string {
   return (process.env.SMTP_PASS || "").replace(/\s+/g, "").trim();
 }
 
+function getSmtpFromAddress(): string {
+  return process.env.SMTP_FROM_EMAIL?.trim() || getSmtpUser();
+}
+
+function getAdminEmail(): string {
+  return process.env.ADMIN_EMAIL?.trim() || getSmtpUser();
+}
+
+function getResendApiKey(): string {
+  return process.env.RESEND_API_KEY?.trim() || "";
+}
+
+function getResendFrom(): string {
+  return process.env.EMAIL_FROM?.trim() || "";
+}
+
 export function isSmtpConfigured(): boolean {
-  return Boolean(getSenderEmail() && getSmtpPassword());
+  return Boolean(getSmtpUser() && getSmtpPassword());
+}
+
+export function isResendConfigured(): boolean {
+  return Boolean(getResendApiKey() && getResendFrom());
+}
+
+export function isEmailDeliveryConfigured(): boolean {
+  return isResendConfigured() || isSmtpConfigured();
 }
 
 function createTransporter() {
   const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
   const port = Number(process.env.SMTP_PORT || "465");
-  const user = getSenderEmail();
+  const user = getSmtpUser();
   const pass = getSmtpPassword();
 
   return nodemailer.createTransport({
@@ -51,48 +91,227 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+function getInlineBrandAttachments(): Array<{
+  filename: string;
+  content: Buffer;
+  cid: string;
+  contentType: string;
+}> {
+  const baseDir = path.join(
+    process.cwd(),
+    "public",
+    "sites",
+    "airbnb",
+    "email"
+  );
+  const files = [
+    { file: "business-avatar.png", cid: "business-avatar" },
+    { file: "verified-badge.png", cid: "verified-badge" },
+  ];
+
+  const out: Array<{
+    filename: string;
+    content: Buffer;
+    cid: string;
+    contentType: string;
+  }> = [];
+
+  for (const item of files) {
+    try {
+      const fullPath = path.join(baseDir, item.file);
+      if (fs.existsSync(fullPath)) {
+        out.push({
+          filename: item.file,
+          content: fs.readFileSync(fullPath),
+          cid: item.cid,
+          contentType: "image/png",
+        });
+      }
+    } catch {
+      // fallback gracefully if file unavailable
+    }
+  }
+  return out;
+}
+
+function buildBusinessEmailHtml(params: {
+  preheader: string;
+  title: string;
+  bodyHtml: string;
+  useCidImages: boolean;
+}): string {
+  const brand = escapeHtml(getBrandName());
+  const publicSupport = escapeHtml(getPublicSupportEmail());
+  const siteUrl = getSiteUrl();
+  const avatarSrc = params.useCidImages
+    ? "cid:business-avatar"
+    : `${siteUrl}/sites/airbnb/email/business-avatar.png`;
+  const badgeSrc = params.useCidImages
+    ? "cid:verified-badge"
+    : `${siteUrl}/sites/airbnb/email/verified-badge.png`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(params.title)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F5F5F7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#222222;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${escapeHtml(params.preheader)}</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F5F5F7;padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E6E6EA;border-radius:18px;overflow:hidden;">
+          <tr>
+            <td style="padding:22px 26px;border-bottom:1px solid #F0F0F2;background-color:#FFFFFF;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td valign="middle" style="padding-right:12px;">
+                    <img src="${avatarSrc}" alt="${brand}" width="44" height="44" style="display:block;width:44px;height:44px;border-radius:50%;border:1px solid #F2D3DB;" />
+                  </td>
+                  <td valign="middle">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td valign="middle" style="font-size:16px;font-weight:700;color:#222222;line-height:20px;">
+                          ${brand}
+                        </td>
+                        <td valign="middle" style="padding-left:6px;">
+                          <img src="${badgeSrc}" alt="Verified Business" width="17" height="17" style="display:block;width:17px;height:17px;" />
+                        </td>
+                      </tr>
+                    </table>
+                    <div style="font-size:12px;color:#1574D8;font-weight:600;margin-top:2px;">
+                      Verified Business Account &middot; United States
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:26px;">
+              ${params.bodyHtml}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:18px 26px;background-color:#FAFAFB;border-top:1px solid #F0F0F2;font-size:12px;line-height:18px;color:#6E6E73;">
+              <strong style="color:#222222;">${brand}</strong> &middot; Official Guest Services<br />
+              Need assistance? Visit <a href="${escapeHtml(siteUrl)}" style="color:#1574D8;text-decoration:none;">${escapeHtml(siteUrl.replace(/^https?:\/\//, ""))}</a> or contact ${publicSupport}.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
 async function sendMailSafe(options: {
   to: string;
   subject: string;
   text: string;
-  html: string;
+  title: string;
+  preheader: string;
+  bodyHtml: string;
   replyTo?: string;
+  includeBrandAttachments?: boolean;
 }): Promise<MailResult> {
-  const fromEmail = getSenderEmail();
-  const fromName = process.env.SMTP_FROM_NAME?.trim() || "Airbnb USA Stays";
+  const brandName = getBrandName();
+  const entityRef = crypto.randomUUID();
 
+  // 1. Prefer Resend HTTP API when configured (best custom-domain inbox deliverability)
+  if (isResendConfigured()) {
+    try {
+      const html = buildBusinessEmailHtml({
+        preheader: options.preheader,
+        title: options.title,
+        bodyHtml: options.bodyHtml,
+        useCidImages: false,
+      });
+
+      const fromField = getResendFrom().includes("<")
+        ? getResendFrom()
+        : `${brandName} <${getResendFrom()}>`;
+
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${getResendApiKey()}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: fromField,
+          to: [options.to],
+          reply_to: options.replyTo || getPublicSupportEmail(),
+          subject: options.subject,
+          text: options.text,
+          html,
+          headers: {
+            "X-Entity-Ref-ID": entityRef,
+          },
+        }),
+      });
+
+      if (res.ok) {
+        return { sent: true, mode: "resend" };
+      }
+      const errText = await res.text();
+      console.error("[mailer] Resend API failed:", errText);
+    } catch (err) {
+      console.error("[mailer] Resend API error:", err);
+    }
+  }
+
+  // 2. Fallback to SMTP (Gmail / custom domain SMTP)
   if (!isSmtpConfigured()) {
     return {
       sent: false,
       mode: "preview",
-      from: fromEmail,
-      error: "SMTP_PASS is not configured yet.",
+      error: "Email delivery credentials are not configured.",
     };
   }
 
   try {
+    const attachments =
+      options.includeBrandAttachments !== false
+        ? getInlineBrandAttachments()
+        : [];
+    const useCidImages = attachments.length === 2;
+
+    const html = buildBusinessEmailHtml({
+      preheader: options.preheader,
+      title: options.title,
+      bodyHtml: options.bodyHtml,
+      useCidImages,
+    });
+
     const transporter = createTransporter();
     await transporter.sendMail({
-      from: `"${fromName}" <${fromEmail}>`,
+      from: `"${brandName}" <${getSmtpFromAddress()}>`,
       to: options.to,
-      replyTo: options.replyTo || fromEmail,
+      replyTo: options.replyTo || `"${brandName}" <${getPublicSupportEmail()}>`,
       subject: options.subject,
       text: options.text,
-      html: options.html,
+      html,
+      attachments,
+      headers: {
+        "X-Entity-Ref-ID": entityRef,
+        "Auto-Submitted": "auto-generated",
+      },
     });
     return {
       sent: true,
       mode: "smtp",
-      from: fromEmail,
     };
   } catch (err) {
     const message =
-      err instanceof Error ? err.message : "Failed to send email via Gmail SMTP";
-    console.error("[mailer] Gmail SMTP send failed:", message);
+      err instanceof Error ? err.message : "Failed to send email via SMTP";
+    console.error("[mailer] SMTP send failed:", message);
     return {
       sent: false,
       mode: "preview",
-      from: fromEmail,
       error: message,
     };
   }
@@ -103,42 +322,49 @@ export async function sendVerificationCodeEmail(params: {
   name?: string;
   code: string;
 }): Promise<MailResult> {
-  const displayName = params.name?.trim() || "Traveler";
+  const brand = getBrandName();
+  const displayName = params.name?.trim() || "Guest";
   const safeName = escapeHtml(displayName);
   const safeCode = escapeHtml(params.code);
 
-  const subject = `${params.code} is your Airbnb USA Stays verification code`;
+  const subject = `Your 6-digit verification code: ${params.code}`;
   const text = [
     `Hi ${displayName},`,
     "",
-    `Your 6-digit verification code to create your Airbnb USA Stays account is: ${params.code}`,
+    `Your verification code for ${brand} is: ${params.code}`,
     "",
-    "This code expires in 10 minutes. If you did not request this, you can safely ignore this email.",
+    "Enter this code on the sign-up screen within 10 minutes to verify your account.",
+    "If you did not request this code, you can safely ignore this message.",
     "",
-    `Support: ${getAdminEmail()}`,
+    `${brand} · Official Guest Services`,
+    `Support: ${getPublicSupportEmail()}`,
   ].join("\n");
 
-  const html = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 520px; margin: 0 auto; padding: 28px; color: #222222; border: 1px solid #ebebeb; border-radius: 16px;">
-      <div style="font-size: 20px; font-weight: 700; color: #FF385C; margin-bottom: 14px;">Airbnb USA Stays</div>
-      <h2 style="margin: 0 0 10px; font-size: 20px;">Verify your email address</h2>
-      <p style="margin: 0 0 18px; color: #555555; font-size: 14px; line-height: 1.5;">
-        Hi ${safeName}, enter the 6-digit code below to finish creating your account and unlock 80% deposit fast booking.
-      </p>
-      <div style="background: #F7F7F7; border: 1px solid #DDDDDD; border-radius: 12px; padding: 18px; text-align: center; font-size: 32px; font-weight: 700; letter-spacing: 8px; color: #222222; margin-bottom: 18px;">
+  const bodyHtml = `
+    <h1 style="margin:0 0 10px;font-size:21px;line-height:28px;color:#222222;">Confirm your email address</h1>
+    <p style="margin:0 0 20px;font-size:14.5px;line-height:22px;color:#484848;">
+      Hi ${safeName}, enter this 6-digit security code to finish creating your verified account and access 80% deposit booking.
+    </p>
+    <div style="background-color:#F7F8FA;border:1px solid #E2E5EC;border-radius:14px;padding:20px;text-align:center;margin-bottom:20px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#6E6E73;margin-bottom:8px;">
+        One-Time Verification Code
+      </div>
+      <div style="font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:34px;font-weight:700;letter-spacing:9px;color:#111111;">
         ${safeCode}
       </div>
-      <p style="margin: 0; color: #717171; font-size: 12.5px; line-height: 1.5;">
-        This code expires in 10 minutes. Need help? Reply directly to ${escapeHtml(getAdminEmail())}.
-      </p>
     </div>
+    <p style="margin:0;font-size:13px;line-height:20px;color:#6E6E73;">
+      This code expires in <strong>10 minutes</strong>. For your security, never share this code with anyone.
+    </p>
   `;
 
   return sendMailSafe({
     to: params.toEmail,
     subject,
+    title: "Verify your email address",
+    preheader: `Use code ${params.code} within 10 minutes to confirm your account.`,
     text,
-    html,
+    bodyHtml,
   });
 }
 
@@ -147,57 +373,57 @@ export async function sendAccountCreatedEmails(params: {
   email: string;
   phone?: string;
 }): Promise<{ guestMail: MailResult; adminMail: MailResult }> {
+  const brand = getBrandName();
   const safeName = escapeHtml(params.name);
   const safeEmail = escapeHtml(params.email);
   const safePhone = escapeHtml(params.phone || "Not provided");
 
   const guestMail = await sendMailSafe({
     to: params.email,
-    subject: "Welcome to Airbnb USA Stays — Your account is ready",
+    subject: `Welcome to ${brand} — Account Confirmed`,
+    title: `Welcome to ${brand}`,
+    preheader: "Your verified guest account is active and ready for booking.",
     text: [
       `Hi ${params.name},`,
       "",
-      "Your Airbnb USA Stays account has been verified and created.",
-      "You can now save wishlists, reserve stays across 28 US cities with our 80% deposit fast-booking checkout, and view your receipts anytime under Trips.",
+      `Your ${brand} account has been verified and activated.`,
+      "You can now reserve homes across 28 US cities with 80% deposit checkout, save wishlists, and view your receipts under Trips.",
       "",
-      `Questions? Reply to ${getAdminEmail()}.`,
+      `Support: ${getPublicSupportEmail()}`,
     ].join("\n"),
-    html: `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 520px; margin: 0 auto; padding: 28px; color: #222222; border: 1px solid #ebebeb; border-radius: 16px;">
-        <div style="font-size: 20px; font-weight: 700; color: #FF385C; margin-bottom: 14px;">Airbnb USA Stays</div>
-        <h2 style="margin: 0 0 10px; font-size: 20px;">Welcome, ${safeName}!</h2>
-        <p style="margin: 0 0 14px; color: #555555; font-size: 14px; line-height: 1.6;">
-          Your account (<strong>${safeEmail}</strong>) is verified and ready. You can now reserve verified US homes with 80% deposit checkout, save wishlists, and track trips.
-        </p>
-        <p style="margin: 0; color: #717171; font-size: 12.5px;">
-          Customer Support: ${escapeHtml(getAdminEmail())}
-        </p>
-      </div>
+    bodyHtml: `
+      <h1 style="margin:0 0 10px;font-size:21px;line-height:28px;color:#222222;">Welcome, ${safeName}!</h1>
+      <p style="margin:0 0 16px;font-size:14.5px;line-height:22px;color:#484848;">
+        Your guest account (<strong>${safeEmail}</strong>) is verified and ready. You can now explore 224 verified Superhost stays across 28 US cities, save wishlists, and confirm reservations with 80% deposit checkout.
+      </p>
+      <a href="${escapeHtml(getSiteUrl())}" style="display:inline-block;padding:12px 22px;background-color:#E31C5F;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none;border-radius:10px;">
+        Explore US Stays
+      </a>
     `,
   });
 
   const adminEmail = getAdminEmail();
   const adminMail =
-    adminEmail.toLowerCase() === params.email.toLowerCase()
+    !adminEmail || adminEmail.toLowerCase() === params.email.toLowerCase()
       ? guestMail
       : await sendMailSafe({
           to: adminEmail,
           replyTo: params.email,
-          subject: `[New Account] ${params.name} (${params.email})`,
+          subject: `[New Verified Account] ${params.name}`,
+          title: "New Guest Account Registered",
+          preheader: `${params.name} (${params.email}) just created a verified account.`,
           text: [
-            "A new guest created an account on Airbnb USA:",
+            `A new guest created an account on ${brand}:`,
             `Name: ${params.name}`,
             `Email: ${params.email}`,
             `Phone: ${params.phone || "Not provided"}`,
             `Created At: ${new Date().toISOString()}`,
           ].join("\n"),
-          html: `
-            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 520px; padding: 20px; border: 1px solid #ebebeb; border-radius: 12px;">
-              <h3 style="margin: 0 0 12px; color: #222222;">New Account Created</h3>
-              <p style="margin: 4px 0;"><strong>Name:</strong> ${safeName}</p>
-              <p style="margin: 4px 0;"><strong>Email:</strong> ${safeEmail}</p>
-              <p style="margin: 4px 0;"><strong>Phone:</strong> ${safePhone}</p>
-            </div>
+          bodyHtml: `
+            <h2 style="margin:0 0 12px;font-size:18px;color:#222222;">New Guest Account Registered</h2>
+            <p style="margin:4px 0;font-size:14px;"><strong>Name:</strong> ${safeName}</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Email:</strong> ${safeEmail}</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Phone:</strong> ${safePhone}</p>
           `,
         });
 
@@ -236,47 +462,54 @@ export async function sendBookingConfirmationEmails(params: {
 
   const guestMail = await sendMailSafe({
     to: params.guestEmail,
-    subject: `Booking Confirmed (${params.confirmationCode}) — ${params.roomTitle}`,
-    text: [`Hi ${params.guestName},`, "", "Your reservation is confirmed!", "", ...summaryLines].join("\n"),
-    html: `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; padding: 28px; color: #222222; border: 1px solid #ebebeb; border-radius: 16px;">
-        <div style="font-size: 20px; font-weight: 700; color: #FF385C; margin-bottom: 12px;">Airbnb USA Stays</div>
-        <h2 style="margin: 0 0 8px;">Reservation Confirmed</h2>
-        <p style="margin: 0 0 16px; color: #555555;">Hi ${safeGuest}, your booking reference is <strong>${safeCode}</strong>.</p>
-        <div style="background: #F7F7F7; border-radius: 12px; padding: 16px; font-size: 14px; line-height: 1.7;">
-          <div><strong>Listing:</strong> ${safeTitle} (${safeCity})</div>
-          <div><strong>Dates:</strong> ${escapeHtml(params.checkInLabel)} &rarr; ${escapeHtml(params.checkOutLabel)} (${params.nights} nights)</div>
-          <div><strong>Guests:</strong> ${params.guests}</div>
-          <div><strong>Total:</strong> $${params.totalUsd.toLocaleString()} USD</div>
-          <div><strong>Deposit Paid (${params.depositPercent}%):</strong> $${params.depositUsd.toLocaleString()} USD</div>
-          <div><strong>Balance Due at Check-in:</strong> $${params.balanceDueUsd.toLocaleString()} USD</div>
-        </div>
+    subject: `Reservation Confirmed (${params.confirmationCode}) — ${params.roomTitle}`,
+    title: "Reservation Confirmed",
+    preheader: `Booking ${params.confirmationCode} confirmed for ${params.roomTitle}.`,
+    text: [
+      `Hi ${params.guestName},`,
+      "",
+      "Your reservation is confirmed!",
+      "",
+      ...summaryLines,
+    ].join("\n"),
+    bodyHtml: `
+      <h1 style="margin:0 0 8px;font-size:21px;color:#222222;">Reservation Confirmed</h1>
+      <p style="margin:0 0 18px;font-size:14.5px;color:#484848;">
+        Hi ${safeGuest}, your booking reference is <strong>${safeCode}</strong>.
+      </p>
+      <div style="background:#F7F8FA;border:1px solid #E2E5EC;border-radius:12px;padding:16px;font-size:14px;line-height:24px;">
+        <div><strong>Listing:</strong> ${safeTitle} (${safeCity})</div>
+        <div><strong>Dates:</strong> ${escapeHtml(params.checkInLabel)} &rarr; ${escapeHtml(params.checkOutLabel)} (${params.nights} nights)</div>
+        <div><strong>Guests:</strong> ${params.guests}</div>
+        <div><strong>Total:</strong> $${params.totalUsd.toLocaleString()} USD</div>
+        <div><strong>Paid Now (${params.depositPercent}%):</strong> $${params.depositUsd.toLocaleString()} USD</div>
+        <div><strong>Balance Due at Check-in:</strong> $${params.balanceDueUsd.toLocaleString()} USD</div>
       </div>
     `,
   });
 
   const adminEmail = getAdminEmail();
   const adminMail =
-    adminEmail.toLowerCase() === params.guestEmail.toLowerCase()
+    !adminEmail || adminEmail.toLowerCase() === params.guestEmail.toLowerCase()
       ? guestMail
       : await sendMailSafe({
           to: adminEmail,
           replyTo: params.guestEmail,
           subject: `[New Booking ${params.confirmationCode}] $${params.depositUsd} deposit — ${params.roomTitle}`,
+          title: `New Reservation (${params.confirmationCode})`,
+          preheader: `${params.guestName} booked ${params.roomTitle}.`,
           text: [
             `Guest: ${params.guestName} (${params.guestEmail})`,
             "",
             ...summaryLines,
           ].join("\n"),
-          html: `
-            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; padding: 20px; border: 1px solid #ebebeb; border-radius: 12px;">
-              <h3 style="margin: 0 0 12px;">New Reservation (${safeCode})</h3>
-              <p style="margin: 4px 0;"><strong>Guest:</strong> ${safeGuest} (${escapeHtml(params.guestEmail)})</p>
-              <p style="margin: 4px 0;"><strong>Listing:</strong> ${safeTitle} (${safeCity})</p>
-              <p style="margin: 4px 0;"><strong>Dates:</strong> ${escapeHtml(params.checkInLabel)} &rarr; ${escapeHtml(params.checkOutLabel)}</p>
-              <p style="margin: 4px 0;"><strong>Deposit Paid (${params.depositPercent}%):</strong> $${params.depositUsd.toLocaleString()} USD</p>
-              <p style="margin: 4px 0;"><strong>Balance Due:</strong> $${params.balanceDueUsd.toLocaleString()} USD</p>
-            </div>
+          bodyHtml: `
+            <h2 style="margin:0 0 12px;font-size:18px;">New Reservation (${safeCode})</h2>
+            <p style="margin:4px 0;font-size:14px;"><strong>Guest:</strong> ${safeGuest} (${escapeHtml(params.guestEmail)})</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Listing:</strong> ${safeTitle} (${safeCity})</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Dates:</strong> ${escapeHtml(params.checkInLabel)} &rarr; ${escapeHtml(params.checkOutLabel)}</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Deposit Paid (${params.depositPercent}%):</strong> $${params.depositUsd.toLocaleString()} USD</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Balance Due:</strong> $${params.balanceDueUsd.toLocaleString()} USD</p>
           `,
         });
 
@@ -290,10 +523,21 @@ export async function sendSupportInquiryEmail(params: {
   email: string;
   message: string;
 }): Promise<MailResult> {
+  const adminEmail = getAdminEmail();
+  if (!adminEmail) {
+    return {
+      sent: false,
+      mode: "preview",
+      error: "ADMIN_EMAIL not configured.",
+    };
+  }
+
   return sendMailSafe({
-    to: getAdminEmail(),
+    to: adminEmail,
     replyTo: params.email,
     subject: `[Support ${params.referenceId}] ${params.topic} — ${params.name}`,
+    title: `Support Inquiry (${params.referenceId})`,
+    preheader: `New message from ${params.name} regarding ${params.topic}.`,
     text: [
       `Reference: ${params.referenceId}`,
       `Topic: ${params.topic}`,
@@ -301,13 +545,11 @@ export async function sendSupportInquiryEmail(params: {
       "",
       params.message || "(No message body provided)",
     ].join("\n"),
-    html: `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 540px; padding: 20px; border: 1px solid #ebebeb; border-radius: 12px;">
-        <h3 style="margin: 0 0 10px;">Support Inquiry (${escapeHtml(params.referenceId)})</h3>
-        <p style="margin: 4px 0;"><strong>Topic:</strong> ${escapeHtml(params.topic)}</p>
-        <p style="margin: 4px 0;"><strong>From:</strong> ${escapeHtml(params.name)} (${escapeHtml(params.email)})</p>
-        <div style="margin-top: 12px; padding: 12px; background: #F7F7F7; border-radius: 8px; white-space: pre-wrap;">${escapeHtml(params.message || "(No message)")}</div>
-      </div>
+    bodyHtml: `
+      <h2 style="margin:0 0 10px;font-size:18px;">Support Inquiry (${escapeHtml(params.referenceId)})</h2>
+      <p style="margin:4px 0;font-size:14px;"><strong>Topic:</strong> ${escapeHtml(params.topic)}</p>
+      <p style="margin:4px 0;font-size:14px;"><strong>From:</strong> ${escapeHtml(params.name)} (${escapeHtml(params.email)})</p>
+      <div style="margin-top:12px;padding:14px;background:#F7F8FA;border:1px solid #E2E5EC;border-radius:10px;white-space:pre-wrap;font-size:14px;">${escapeHtml(params.message || "(No message)")}</div>
     `,
   });
 }

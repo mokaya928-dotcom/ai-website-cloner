@@ -108,7 +108,6 @@ export function AuthFormPanel({
   });
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
   const [previewCode, setPreviewCode] = useState<string | null>(null);
-  const [senderEmail, setSenderEmail] = useState<string>("marrenrobare928@gmail.com");
 
   const handleGoogleContinue = () => {
     setError(null);
@@ -173,7 +172,6 @@ export function AuthFormPanel({
         return;
       }
 
-      if (data.sender) setSenderEmail(data.sender);
       setPreviewCode(
         data.deliveryMode === "preview" && data.previewCode
           ? data.previewCode
@@ -387,7 +385,11 @@ export function AuthFormPanel({
               <div className="space-y-1">
                 <p>{infoMessage}</p>
                 <p className="text-[12px] text-[#6A6A6A]">
-                  Sender: <span className="font-medium text-[#222222]">{senderEmail}</span>
+                  Sent by{" "}
+                  <span className="font-semibold text-[#222222]">
+                    USA Stays Concierge
+                  </span>{" "}
+                  · Check Inbox or Spam if it takes a moment.
                 </p>
               </div>
             </div>
@@ -612,7 +614,7 @@ export function AuthFormPanel({
             <ShieldCheck className="w-4 h-4 text-[#222222] shrink-0 mt-0.5" />
             <span>
               {mode === "signup"
-                ? "We'll email a 6-digit verification code via Gmail SMTP (marrenrobare928@gmail.com) and hash your password securely on the server."
+                ? "We'll email a 6-digit verification code to confirm your account and encrypt your password securely on the server."
                 : "Signed sessions are protected with encrypted HTTP-only cookies and scrypt password verification."}
             </span>
           </div>

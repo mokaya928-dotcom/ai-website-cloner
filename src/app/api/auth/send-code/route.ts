@@ -58,16 +58,14 @@ export async function POST(request: NextRequest) {
     ? {
         ok: true,
         deliveryMode: "smtp" as const,
-        sender: mail.from,
-        message: `We sent a 6-digit verification code to ${email} from ${mail.from}.`,
+        message: `We sent a 6-digit verification code to ${email}.`,
       }
     : {
         ok: true,
         deliveryMode: "preview" as const,
-        sender: mail.from,
         previewCode: code,
-        message: `Gmail SMTP is in preview mode (add SMTP_PASS for ${mail.from} in .env.local to send live emails). Use the preview code below to finish sign-up.`,
-        smtpError: mail.error,
+        message:
+          "Email delivery is in preview mode. Use the verification code below to finish sign-up.",
       };
 
   const response = NextResponse.json(responsePayload, { status: 200 });
