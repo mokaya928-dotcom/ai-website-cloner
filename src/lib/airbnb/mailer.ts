@@ -4,7 +4,6 @@ import path from "path";
 import nodemailer from "nodemailer";
 
 const DEFAULT_BRAND_NAME = "USA Stays Concierge";
-const DEFAULT_PUBLIC_SUPPORT = "support@usastays-concierge.com";
 const DEFAULT_SITE_URL = "https://airbnb-usa-stays.vercel.app";
 
 export interface MailResult {
@@ -17,10 +16,29 @@ function getBrandName(): string {
   return process.env.SMTP_FROM_NAME?.trim() || DEFAULT_BRAND_NAME;
 }
 
-export function getPublicSupportEmail(): string {
-  return (
-    process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || DEFAULT_PUBLIC_SUPPORT
-  );
+function isSafeReplyToEmail(email: string | undefined): boolean {
+  if (!email) return false;
+  const trimmed = email.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return false;
+  const domain = trimmed.split("@")[1] || "";
+  if (
+    domain.endsWith(".local") ||
+    domain.endsWith(".localhost") ||
+    domain.endsWith(".invalid") ||
+    domain.endsWith(".test") ||
+    domain === "example.com" ||
+    domain === "usastays-concierge.com"
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function getConfiguredReplyTo(explicit?: string): string | undefined {
+  if (isSafeReplyToEmail(explicit)) return explicit?.trim();
+  const envReplyTo = process.env.SMTP_REPLY_TO?.trim();
+  if (isSafeReplyToEmail(envReplyTo)) return envReplyTo;
+  return undefined;
 }
 
 function getSiteUrl(): string {
@@ -141,7 +159,6 @@ function buildBusinessEmailHtml(params: {
   useCidImages: boolean;
 }): string {
   const brand = escapeHtml(getBrandName());
-  const publicSupport = escapeHtml(getPublicSupportEmail());
   const siteUrl = getSiteUrl();
   const avatarSrc = params.useCidImages
     ? "cid:business-avatar"
@@ -197,7 +214,7 @@ function buildBusinessEmailHtml(params: {
           <tr>
             <td style="padding:18px 26px;background-color:#FAFAFB;border-top:1px solid #F0F0F2;font-size:12px;line-height:18px;color:#6E6E73;">
               <strong style="color:#222222;">${brand}</strong> &middot; Official Guest Services<br />
-              Need assistance? Visit <a href="${escapeHtml(siteUrl)}" style="color:#1574D8;text-decoration:none;">${escapeHtml(siteUrl.replace(/^https?:\/\//, ""))}</a> or contact ${publicSupport}.
+              Need assistance? Visit <a href="${escapeHtml(siteUrl)}" style="color:#1574D8;text-decoration:none;">${escapeHtml(siteUrl.replace(/^https?:\/\//, ""))}</a> &middot; 24/7 Live Property Manager Support.
             </td>
           </tr>
         </table>
@@ -220,6 +237,7 @@ async function sendMailSafe(options: {
 }): Promise<MailResult> {
   const brandName = getBrandName();
   const entityRef = crypto.randomUUID();
+  const safeReplyTo = getConfiguredReplyTo(options.replyTo);
 
   // 1. Prefer Resend HTTP API when configured (best custom-domain inbox deliverability)
   if (isResendConfigured()) {
@@ -235,23 +253,25 @@ async function sendMailSafe(options: {
         ? getResendFrom()
         : `${brandName} <${getResendFrom()}>`;
 
+      const resendPayload: Record<string, unknown> = {
+        from: fromField,
+        to: [options.to],
+        subject: options.subject,
+        text: options.text,
+        html,
+        headers: {
+          "X-Entity-Ref-ID": entityRef,
+        },
+      };
+      if (safeReplyTo) resendPayload.reply_to = safeReplyTo;
+
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${getResendApiKey()}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          from: fromField,
-          to: [options.to],
-          reply_to: options.replyTo || getPublicSupportEmail(),
-          subject: options.subject,
-          text: options.text,
-          html,
-          headers: {
-            "X-Entity-Ref-ID": entityRef,
-          },
-        }),
+        body: JSON.stringify(resendPayload),
       });
 
       if (res.ok) {
@@ -291,7 +311,7 @@ async function sendMailSafe(options: {
     await transporter.sendMail({
       from: `"${brandName}" <${getSmtpFromAddress()}>`,
       to: options.to,
-      replyTo: options.replyTo || `"${brandName}" <${getPublicSupportEmail()}>`,
+      ...(safeReplyTo ? { replyTo: safeReplyTo } : {}),
       subject: options.subject,
       text: options.text,
       html,
@@ -337,7 +357,7 @@ export async function sendVerificationCodeEmail(params: {
     "If you did not request this code, you can safely ignore this message.",
     "",
     `${brand} · Official Guest Services`,
-    `Support: ${getPublicSupportEmail()}`,
+    `Website: ${getSiteUrl()}`,
   ].join("\n");
 
   const bodyHtml = `
@@ -389,7 +409,7 @@ export async function sendAccountCreatedEmails(params: {
       `Your ${brand} account has been verified and activated.`,
       "You can now reserve homes across 28 US cities with 80% deposit checkout, save wishlists, and view your receipts under Trips.",
       "",
-      `Support: ${getPublicSupportEmail()}`,
+      `Website: ${getSiteUrl()}`,
     ].join("\n"),
     bodyHtml: `
       <h1 style="margin:0 0 10px;font-size:21px;line-height:28px;color:#222222;">Welcome, ${safeName}!</h1>
@@ -540,23 +560,27 @@ export async function sendSupportInquiryEmail(params: {
     };
   }
 
+  const guestContactLabel = isSafeReplyToEmail(params.email)
+    ? params.email
+    : "Live Chat Guest (not signed in)";
+
   return sendMailSafe({
     to: adminEmail,
-    replyTo: params.email,
+    replyTo: isSafeReplyToEmail(params.email) ? params.email : undefined,
     subject: `[Support ${params.referenceId}] ${params.topic} — ${params.name}`,
     title: `Support Inquiry (${params.referenceId})`,
     preheader: `New message from ${params.name} regarding ${params.topic}.`,
     text: [
       `Reference: ${params.referenceId}`,
       `Topic: ${params.topic}`,
-      `From: ${params.name} <${params.email}>`,
+      `From: ${params.name} (${guestContactLabel})`,
       "",
       params.message || "(No message body provided)",
     ].join("\n"),
     bodyHtml: `
       <h2 style="margin:0 0 10px;font-size:18px;">Support Inquiry (${escapeHtml(params.referenceId)})</h2>
       <p style="margin:4px 0;font-size:14px;"><strong>Topic:</strong> ${escapeHtml(params.topic)}</p>
-      <p style="margin:4px 0;font-size:14px;"><strong>From:</strong> ${escapeHtml(params.name)} (${escapeHtml(params.email)})</p>
+      <p style="margin:4px 0;font-size:14px;"><strong>From:</strong> ${escapeHtml(params.name)} (${escapeHtml(guestContactLabel)})</p>
       <div style="margin-top:12px;padding:14px;background:#F7F8FA;border:1px solid #E2E5EC;border-radius:10px;white-space:pre-wrap;font-size:14px;">${escapeHtml(params.message || "(No message)")}</div>
     `,
   });

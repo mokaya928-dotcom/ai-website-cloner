@@ -23,8 +23,9 @@ export async function POST(request: NextRequest) {
   const name = body.name?.trim() || "Guest";
   const email = body.email?.trim() || "";
   const message = body.message?.trim() || "";
+  const isLiveHandoff = /live handoff|customer support/i.test(topic);
 
-  if (!email || !email.includes("@")) {
+  if (!isLiveHandoff && (!email || !email.includes("@"))) {
     return NextResponse.json(
       { error: "Please enter a valid email address." },
       { status: 400 }

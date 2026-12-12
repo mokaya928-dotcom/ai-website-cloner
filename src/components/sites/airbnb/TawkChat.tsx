@@ -494,7 +494,7 @@ export function TawkChat() {
         body: JSON.stringify({
           topic: `Customer Support Live Handoff (${page})`,
           name: finalName,
-          email: finalEmail || "guest@customer-support.local",
+          email: finalEmail,
           message: summary,
         }),
       });
@@ -535,7 +535,7 @@ export function TawkChat() {
     setEmailSending(true);
 
     const senderName = effectiveName || "Website Guest";
-    const senderEmail = effectiveEmail || "guest@customer-support.local";
+    const senderEmail = effectiveEmail;
     const subject =
       emailSubject.trim() || `Direct Email Inquiry (${pathname || "/"})`;
 
